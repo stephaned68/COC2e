@@ -1,12 +1,11 @@
 ---
 // src/components/TabCapacites.astro
 import VoieCard from './VoieCard.astro';
-
-const VOIES = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
+import { VOIES_INDICES } from '../data/coc2e';
 ---
 
 <div class="voies-grid">
-  {VOIES.map((v) => (
+  {VOIES_INDICES.map((v) => (
     <VoieCard voieIndex={v} />
   ))}
 </div>
@@ -15,6 +14,8 @@ const VOIES = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
   .voies-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
+    gap: 10px;
+    align-items: start;
   }
 </style>
+

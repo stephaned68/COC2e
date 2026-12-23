@@ -199,23 +199,26 @@ on('clicked:repeating_armes:arme-btn', async (eventInfo) => {
     damageFormula = dmgParts.join(' + ');
   }
 
-  // Combine range (if distance) and special text for the chat description
-  const notes: string[] = [];
-  if (attackType === 'atd' && rangeText !== '') {
-    notes.push(`Portée : ${rangeText}`);
-  }
-  if (specialText !== '') {
-    notes.push(specialText);
+ // Format signed attack bonus next to weapon name (e.g. "Pistolet lourd (+3)")
+  let subtitleLeft = weaponName;
+  if (baseBonus !== null) {
+    const signedBonus = baseBonus >= 0 ? `+${baseBonus}` : `${baseBonus}`;
+    subtitleLeft = `${weaponName} (${signedBonus})`;
   }
 
+  // Range goes cleanly to the right side of the subtitle for ranged attacks
+  const subtitleRight =
+    attackType === 'atd' && rangeText !== '' ? `Portée : ${rangeText}` : undefined;
+
   rollDice({
-    subtitle: weaponName,
+    subtitle: subtitleLeft,
+    subtitleRight,
     baseBonus,
     bonusLabel,
     applyHealthPenalty: false, // ATC and ATD already include malus_sante
     critThreshold,
     damage: damageFormula,
     critDamageBonus,
-    specialText: notes.join(' — '),
+    specialText,
   });
 });

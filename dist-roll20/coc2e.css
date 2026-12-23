@@ -765,8 +765,11 @@ button[type=action].weapon-roll-btn {
   align-items: center;
   justify-content: center;
 }
-button[type=action].weapon-roll-btn .material-icons {
-  font-size: 18px;
+button[type=action].weapon-roll-btn .d20-icon {
+  font-family: "dicefontd20";
+  font-size: 20px;
+  font-weight: normal;
+  line-height: 1;
 }
 
 .weapon-name-input {
@@ -915,74 +918,148 @@ button[type=action].gear-btn .material-icons {
   field-sizing: content;
   overflow-y: auto;
   border-color: var(--color-primary);
-}.voie-card {
+}
+.voie-card {
   border: 1px solid var(--color-primary);
   border-radius: 4px;
   background: var(--color-bg-card);
-  padding: 6px;
+  padding: 8px;
 }
 
 .voie-header {
   display: flex;
   align-items: center;
   gap: 6px;
-  border-bottom: 2px solid var(--color-primary);
-  padding-bottom: 4px;
-  margin-bottom: 6px;
-}
-.voie-header .voie-num {
   background: var(--color-primary);
   color: var(--color-bg-card);
+  padding: 4px 6px;
+  border-radius: 3px;
+  margin-bottom: 8px;
+}
+.voie-header .voie-num {
   font-weight: 800;
   font-size: 0.8em;
+  background: rgba(255, 255, 255, 0.2);
   padding: 2px 6px;
   border-radius: 3px;
 }
-.voie-header input {
+.voie-header .voie-name-input {
   flex: 1;
+  width: 100% !important;
+  min-width: 0;
+  background: var(--color-bg-card);
+  color: var(--color-text);
   border: none;
+  border-radius: 2px;
+  padding: 3px 6px;
   font-weight: 700;
-  font-size: 0.95em;
+  font-size: 0.9em;
+  margin: 0;
+}
+
+.voie-rangs {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.rang-details {
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.rang-details[open] {
+  border-color: var(--color-primary);
+}
+.rang-details[open] .rang-arrow::before {
+  content: "▼";
+}
+
+summary.rang-summary {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 6px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  /* Masque le marqueur natif du navigateur */
+}
+summary.rang-summary::-webkit-details-marker {
+  display: none;
+}
+
+.rang-arrow {
+  font-size: 0.7em;
+  color: var(--color-primary);
+  width: 12px;
+  text-align: center;
+}
+.rang-arrow::before {
+  content: "▶";
+}
+
+.rang-check {
+  margin: 0 !important;
+  cursor: pointer;
+  accent-color: var(--color-primary);
+}
+
+.rang-num {
+  font-weight: 800;
+  font-size: 0.85em;
+  color: var(--color-primary);
+  min-width: 12px;
+  text-align: center;
+}
+
+.rang-titre {
+  flex: 1;
+  width: 100% !important;
+  min-width: 0;
+  height: 24px;
+  margin: 0;
+  padding: 2px 5px;
+  font-weight: 600;
+  font-size: 0.85em;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  background: var(--color-bg-card);
   color: var(--color-text);
 }
 
-.rang-bloc {
-  margin-bottom: 6px;
-  padding-bottom: 4px;
-  border-bottom: 1px dashed var(--color-border);
+button[type=action].rang-chat-btn {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  flex-shrink: 0;
 }
-.rang-bloc:last-child {
-  border-bottom: none;
-  margin-bottom: 0;
-}
-.rang-bloc textarea {
-  width: 100%;
-  box-sizing: border-box;
-  margin-top: 3px;
-  font-size: 0.82em;
-  resize: vertical;
-  border: 1px solid var(--color-border);
-  border-radius: 3px;
+button[type=action].rang-chat-btn .material-icons {
+  font-size: 14px;
 }
 
-.rang-top {
-  display: flex;
-  align-items: center;
-  gap: 4px;
+.rang-body {
+  padding: 6px;
+  border-top: 1px dashed var(--color-border);
+  background: var(--color-bg-card);
 }
-.rang-top .rang-num {
-  font-weight: 700;
-  font-size: 0.85em;
-  color: var(--color-text-muted);
-}
-.rang-top .rang-titre {
-  flex: 1;
-  font-weight: 600;
-  font-size: 0.88em;
+
+.rang-desc-textarea {
+  width: 100% !important;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 4px 6px;
+  font-size: 0.82em;
+  line-height: 1.35;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  resize: vertical;
 }.voies-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: 10px;
+  align-items: start;
 }.panel {
   border: 1px solid #334155;
   border-radius: 4px;
@@ -1012,7 +1089,12 @@ button[type=action].gear-btn .material-icons {
 }
 .equip-row .eq-notes {
   flex: 1;
-}.sheet-rolltemplate-coc2 .sheet-tpl-container {
+}
+.withoutavatars .sheet-rolltemplate-coc2 {
+  margin-left: -7px;
+}
+
+.sheet-rolltemplate-coc2 .sheet-tpl-container {
   border: 1px solid var(--color-primary);
   border-radius: 4px;
   background: var(--color-bg-card);
@@ -1028,23 +1110,39 @@ button[type=action].gear-btn .material-icons {
   font-weight: 800;
   font-size: 1.05em;
 }
-.sheet-rolltemplate-coc2 .sheet-tpl-subtitle {
+.sheet-rolltemplate-coc2 .sheet-tpl-sub-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 2px;
   font-size: 0.85em;
-  opacity: 0.9;
+  opacity: 0.92;
+}
+.sheet-rolltemplate-coc2 .sheet-tpl-subtitle-left {
+  font-weight: 600;
+  text-align: left;
+}
+.sheet-rolltemplate-coc2 .sheet-tpl-subtitle-right {
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
 }
 .sheet-rolltemplate-coc2 .sheet-tpl-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* Espace garanti entre Résultat, Bannière Critique, Dégâts et Description */
   padding: 8px 10px;
 }
 .sheet-rolltemplate-coc2 .sheet-tpl-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 4px;
+  margin: 0; /* Remplacé par gap: 8px sur .sheet-tpl-body */
 }
 .sheet-rolltemplate-coc2 .sheet-tpl-capacite {
   font-weight: 700;
   color: var(--color-primary);
-  margin-bottom: 4px;
 }
 .sheet-rolltemplate-coc2 .sheet-tpl-desc {
   font-size: 0.9em;
@@ -1060,12 +1158,30 @@ button[type=action].gear-btn .material-icons {
   letter-spacing: 0.05em;
   padding: 2px 6px;
   border-radius: 3px;
-  margin-bottom: 6px;
 }
 .sheet-rolltemplate-coc2 .sheet-tpl-crit-bonus {
   font-weight: 800;
   color: var(--color-success);
   margin-left: 3px;
+}
+.sheet-rolltemplate-coc2 .inlinerollresult {
+  display: inline-block;
+  padding: 2px 6px;
+  line-height: 1.2;
+  background-color: var(--color-bg-card);
+  border: 2px var(--color-primary) solid;
+  border-radius: 25%;
+  font-weight: 900;
+}
+.sheet-rolltemplate-coc2 .inlinerollresult.fullcrit,
+.sheet-rolltemplate-coc2 .inlinerollresult.fullfail {
+  color: var(--color-bg-card);
+}
+.sheet-rolltemplate-coc2 .inlinerollresult.fullcrit {
+  background-color: var(--color-success);
+}
+.sheet-rolltemplate-coc2 .inlinerollresult.fullfail {
+  background-color: var(--color-danger);
 }
 .coc2,
 .sheet-rolltemplate-coc2 {

@@ -2,10 +2,15 @@
 import { toInt } from './utils';
 
 export interface RollOptions {
+  /** subtitle */
   subtitle: string;
+  /** Optional right-aligned text in the header (e.g., weapon range) */
+  subtitleRight?: string;
   /** Optional base numeric modifier (null if no attack roll is needed, e.g., pure area damage) */
   baseBonus?: number | null;
+  /** Optional bonus label for roll tooltip */
   bonusLabel?: string;
+  /** Optional penalty due to wounds */
   applyHealthPenalty?: boolean;
   /** Critical success threshold on d20 (default: 20 -> cs>=20) */
   critThreshold?: number;
@@ -15,7 +20,9 @@ export interface RollOptions {
   critDamageBonus?: number;
   /** Optional special text displayed in the chat roll template */
   specialText?: string;
+  /** Optional flag to send result to turn tracker */
   useTracker?: boolean;
+  /** Optional flag to ask for a misc. bonus */
   askModifier?: boolean;
 }
 
@@ -26,6 +33,7 @@ export interface RollOptions {
 export function rollDice(options: RollOptions): void {
   const {
     subtitle,
+    subtitleRight,
     baseBonus = 0,
     bonusLabel = 'Bonus',
     applyHealthPenalty = true,
@@ -56,6 +64,10 @@ export function rollDice(options: RollOptions): void {
       `{{title=${charName}}}`,
       `{{subtitle=${subtitle}${modeSuffix}}}`,
     ];
+
+    if (subtitleRight && subtitleRight.trim() !== '') {
+      blocks.push(`{{subright=${subtitleRight.trim()}}}`);
+    }
 
     if (baseBonus !== null) {
       const terms: string[] = [diceWithCrit, `${baseBonus}[${bonusLabel}]`];
