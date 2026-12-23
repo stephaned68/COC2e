@@ -61,6 +61,8 @@ export interface COC2StaticAttributes extends COC2CaracAttributes {
   av_points_positifs: Roll20Number; // Somme des coûts > 0 (max 5)
   av_solde: Roll20Number;           // Somme algébrique totale (doit être = 0)
   av_equilibre: 'ok' | 'desequilibre' | 'depassement';
+
+  bdm: Roll20Number;
 }
 
 // Structure d'une ligne de repeating_avantages
@@ -68,6 +70,20 @@ export interface COC2AvantageRow {
   av_nom: string;
   av_cout: Roll20Number; // -3 à +3 (non nul)
   av_effet: string;
+}
+
+// Structure d'une ligne de repeating_armes
+export interface COC2ArmeRow {
+  'arme-nom': string;
+  'arme-type': 'none' | 'atc' | 'atd';
+  'arme-atk-bonus': Roll20Number;
+  'arme-crit': Roll20Number;
+  'arme-dm': string;
+  'arme-dm-bonus': Roll20Number;
+  'arme-crit-bonus': Roll20Number;
+  'arme-portee': string;
+  'arme-special': string;
+  'arme-options-open': '0' | '1';
 }
 
 export type COC2Attributes = COC2StaticAttributes & COC2VoiesAttributes;

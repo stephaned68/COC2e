@@ -188,30 +188,141 @@ import { PALIERS_SANTE } from '../data/coc2e';
       </div>
     </fieldset>
   </div>
-
-
   <!-- 4. Section répétable : Armes & Attaques -->
   <div class="panel full-width">
-    <h3>Armes & Attaques</h3>
+    <div class="panel-header-with-stats">
+      <h3>Armes & Attaques</h3>
+      <div class="av-summary-badges">
+        <span class="av-badge" title="Bonus de Dommages au Contact (égal à la Force, ajouté automatiquement aux attaques au contact)">
+          BDM (Contact) :
+          <input type="hidden" class="signed-val" name="attr_bdm" value="0" />
+          <span name="attr_bdm" class="av-val av-solde-val"></span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Ligne d'en-têtes alignée sur la grille des lignes répétables -->
+    <div class="weapons-header-row">
+      <span></span>
+      <span class="col-left">Arme</span>
+      <span>Attaque</span>
+      <span title="Seuil de réussite critique sur le d20">Crit.</span>
+      <span title="Dés + Bonus divers + Bonus critique">DM</span>
+      <span>Portée</span>
+      <span></span>
+    </div>
+
     <fieldset class="repeating_armes">
-      <div class="rep-line">
-        <input type="text" name="attr_arme_nom" placeholder="Nom de l'arme..." class="input-med" />
-        <select name="attr_arme_carac">
-          <option value="@{atc}">ATC (Contact)</option>
-          <option value="@{atd}">ATD (Distance)</option>
-        </select>
-        <input type="text" name="attr_arme_degats" placeholder="Dégâts (ex: 1d8+2)" class="input-small" />
-        <input type="text" name="attr_arme_portee" placeholder="Portée / Munitions / Spécial" class="grow" />
-        <button
-          type="roll"
-          name="roll_arme"
-          value="&{template:coc2} {{title=@{character_name}}} {{subtitle=@{arme_nom}}} {{roll=[[1d20 + @{arme_carac} + ?{Modificateur|0}]]}} {{degats=[[@{arme_degats}]]}}"
-        >
-          🎲 Attaquer
-        </button>
+      <div class="weapon-item">
+        <!-- Ligne principale sans labels redondants -->
+        <div class="weapon-main-row">
+          <button
+            type="action"
+            name="act_arme-btn"
+            class="cbt-btn weapon-roll-btn"
+            title="Lancer l'attaque et les dégâts"
+          >
+            <span class="material-icons">casino</span>
+          </button>
+
+          <input
+            type="text"
+            name="attr_arme-nom"
+            placeholder="Nom de l'arme..."
+            class="weapon-name-input"
+          />
+
+          <!-- Type d'attaque + Bonus divers -->
+          <div class="weapon-subbox" title="Type d'attaque et bonus divers">
+            <select name="attr_arme-type" class="weapon-type-select">
+              <option value="none">-</option>
+              <option value="atc" selected>Contact</option>
+              <option value="atd">Distance</option>
+            </select>
+            <input
+              type="number"
+              name="attr_arme-atk-bonus"
+              value="0"
+              class="weapon-num-sm"
+              title="Bonus divers à l'attaque"
+            />
+          </div>
+
+          <!-- Seuil Critique -->
+          <div class="weapon-subbox" title="Seuil de réussite critique sur le d20 (20 par défaut)">
+            <input
+              type="number"
+              name="attr_arme-crit"
+              value="20"
+              min="2"
+              max="20"
+              class="weapon-num-sm"
+            />
+          </div>
+
+          <!-- Dommages (Dés + Bonus divers + Bonus Critique) -->
+          <div class="weapon-subbox" title="Dés de dommages, bonus divers et bonus critique">
+            <input
+              type="text"
+              name="attr_arme-dm"
+              placeholder="1d8"
+              class="weapon-dmg-input"
+              title="Dés de dommages (ex: 1d8, 2d6)"
+            />
+            <span class="subbox-sep">+</span>
+            <input
+              type="number"
+              name="attr_arme-dm-bonus"
+              value="0"
+              class="weapon-num-sm"
+              title="Bonus divers aux dommages"
+            />
+            <span class="subbox-sep">Crit:</span>
+            <input
+              type="number"
+              name="attr_arme-crit-bonus"
+              value="0"
+              class="weapon-num-sm"
+              title="Bonus de dommages ajouté en cas de critique"
+            />
+          </div>
+
+          <!-- Portée -->
+          <div class="weapon-subbox" title="Portée de l'arme à distance">
+            <input
+              type="text"
+              name="attr_arme-portee"
+              placeholder="20 m"
+              class="weapon-range-input"
+            />
+          </div>
+
+          <!-- Engrenage -->
+          <button
+            type="action"
+            name="act_arme-toggle-btn"
+            class="gear-btn"
+            title="Afficher / Masquer les effets spéciaux"
+          >
+            <span class="material-icons">settings</span>
+          </button>
+        </div>
+
+        <!-- Deuxième ligne dépliable : Spécial -->
+        <input type="hidden" class="weapon-options-state" name="attr_arme-options-open" value="0" />
+        <div class="weapon-special-row">
+          <label class="special-label">Spécial :</label>
+          <textarea
+            name="attr_arme-special"
+            rows="1"
+            placeholder="Effets spéciaux, munitions, propriétés..."
+            class="weapon-special-textarea"
+          ></textarea>
+        </div>
       </div>
     </fieldset>
   </div>
+
 </div>
 
 <style is:global lang="scss">
@@ -607,5 +718,209 @@ import { PALIERS_SANTE } from '../data/coc2e';
   .av-val {
     font-weight: 800;
   }
-  
+
+  /* ========================================================================
+     SECTION ARMES & ATTAQUES
+     ======================================================================== */
+  /* ========================================================================
+     SECTION ARMES & ATTAQUES
+     ======================================================================== */
+  .weapons-header-row,
+  .weapon-main-row {
+    display: grid;
+    grid-template-columns: 32px minmax(140px, 1fr) 130px 48px 186px 68px 30px;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .weapons-header-row {
+    padding: 0 7px 4px 7px; /* 6px padding + 1px border de .weapon-item */
+    margin-bottom: 4px;
+    border-bottom: 2px solid var(--color-primary);
+    font-size: 0.72em;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    text-align: center;
+
+    .col-left {
+      text-align: left;
+    }
+  }
+
+  .weapon-item {
+    background: var(--color-bg-subtle);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: 5px 6px;
+    margin-bottom: 6px;
+    box-sizing: border-box;
+  }
+
+  button[type="action"].weapon-roll-btn {
+    width: 32px;
+    height: 28px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    .material-icons {
+      font-size: 18px;
+    }
+  }
+
+  .weapon-name-input {
+    width: 100% !important;
+    min-width: 0;
+    box-sizing: border-box;
+    font-weight: 700;
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    padding: 4px 6px;
+    margin: 0;
+  }
+
+  .weapon-subbox {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    padding: 2px 4px;
+    box-sizing: border-box;
+    width: 100%;
+
+    .subbox-sep {
+      font-size: 0.75em;
+      font-weight: 700;
+      color: var(--color-text-muted);
+    }
+  }
+
+  .weapon-type-select {
+    flex: 1;
+    width: auto !important;
+    min-width: 0;
+    height: 24px;
+    margin: 0;
+    font-weight: 700;
+    font-size: 0.82em;
+    border: 1px solid var(--color-border);
+    border-radius: 2px;
+    padding: 1px 2px;
+  }
+
+  .weapon-num-sm {
+    width: 38px !important;
+    height: 24px;
+    margin: 0;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.85em;
+    border: 1px solid var(--color-border);
+    border-radius: 2px;
+    padding: 1px 2px;
+  }
+
+  .weapon-dmg-input {
+    width: 48px !important;
+    height: 24px;
+    margin: 0;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.85em;
+    border: 1px solid var(--color-border);
+    border-radius: 2px;
+    padding: 1px 2px;
+  }
+
+  .weapon-range-input {
+    width: 100% !important;
+    min-width: 0;
+    height: 24px;
+    margin: 0;
+    text-align: center;
+    font-size: 0.82em;
+    border: 1px solid var(--color-border);
+    border-radius: 2px;
+    padding: 1px 4px;
+  }
+
+  button[type="action"].gear-btn {
+    width: 30px;
+    height: 28px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-bg-card);
+    color: var(--color-primary);
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--color-primary);
+      color: var(--color-bg-card);
+    }
+
+    .material-icons {
+      font-size: 17px;
+    }
+  }
+
+  /* Deuxième ligne dépliable : Spécial */
+  .weapon-special-row {
+    display: none;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--color-border);
+
+    label.special-label {
+      display: inline-block;
+      width: auto !important;
+      margin: 0;
+      padding: 4px 0 0 0;
+      font-size: 0.78em;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      white-space: nowrap;
+    }
+  }
+
+  .weapon-options-state[value="1"] + .weapon-special-row {
+    display: flex;
+  }
+
+  .weapon-special-textarea {
+    flex: 1;
+    width: 100% !important;
+    box-sizing: border-box;
+    height: 26px !important;
+    min-height: 26px !important;
+    margin: 0;
+    line-height: 1.35;
+    padding: 3px 6px;
+    font-size: 0.85em;
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    resize: none;
+    overflow: hidden;
+    transition: height 0.15s ease;
+
+    &:focus {
+      height: auto !important;
+      min-height: 64px !important;
+      field-sizing: content;
+      overflow-y: auto;
+      border-color: var(--color-primary);
+    }
+  }
+
 </style>

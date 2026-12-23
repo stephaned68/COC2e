@@ -1,5 +1,5 @@
 // src/workers/combat.ts
-import { getAttrsAsync, toInt } from './utils';
+import { getAttrsAsync, rptAttr, rptParse, toInt, toStr } from './utils';
 import { rollDice } from './rolls';
 
 /**
@@ -46,6 +46,7 @@ async function updateCombatStats(): Promise<void> {
     atd: atdTotal,
     def_base: defBase,
     def: defTotal,
+    bdm: str,
   });
 }
 
@@ -90,5 +91,131 @@ on('clicked:roll_atd', async () => {
     subtitle: 'Attaque à distance (ATD)',
     baseBonus: toInt(values.atd),
     bonusLabel: 'ATD',
+  });
+});
+
+/* ==========================================================================
+   REPEATING WEAPONS / ATTACKS
+   ========================================================================== */
+
+// Toggle "Spécial" second row via gear button
+on('clicked:repeating_armes:arme-toggle-btn', async (eventInfo) => {
+  const { section, rowId } = rptParse(eventInfo.sourceAttribute);
+  if (!section || !rowId) return;
+
+  const toggleAttr = rptAttr(section, 'arme-options-open', rowId);
+  const values = await getAttrsAsync([toggleAttr]);
+  const isOpen = toInt(values[toggleAttr], 0) === 1;
+
+  setAttrs({
+    [toggleAttr]: isOpen ? '0' : '1',
+  });
+});
+
+// Auto-suggest max die value as critical bonus when typing damage dice (e.g. "1d8" -> 8, "2d6" -> 12)
+on('change:repeating_armes:arme-dm', async (eventInfo) => {
+  if (eventInfo.sourceType !== 'player') return;
+  const { section, rowId } = rptParse(eventInfo.sourceAttribute);
+  if (!section || !rowId) return;
+
+  const dmgAttr = rptAttr(section, 'arme-dm', rowId);
+  const critBonusAttr = rptAttr(section, 'arme-crit-bonus', rowId);
+  const values = await getAttrsAsync([dmgAttr]);
+  const formula = toStr(values[dmgAttr]).trim();
+
+  const match = formula.match(/^(\d+)d(\d+)/i);
+  if (match) {
+    const diceCount = toInt(match[1], 1);
+    const dieFaces = toInt(match[2], 0);
+    setAttrs({
+      [critBonusAttr]: diceCount * dieFaces,
+    });
+  }
+});
+
+// Execute weapon attack & damage roll
+on('clicked:repeating_armes:arme-btn', async (eventInfo) => {
+  const { section, rowId } = rptParse(eventInfo.sourceAttribute);
+  if (!section || !rowId) return;
+
+  const nameAttr = rptAttr(section, 'arme-nom', rowId);
+  const typeAttr = rptAttr(section, 'arme-type', rowId);
+  const atkBonusAttr = rptAttr(section, 'arme-atk-bonus', rowId);
+  const critThreshAttr = rptAttr(section, 'arme-crit', rowId);
+  const dmgAttr = rptAttr(section, 'arme-dm', rowId);
+  const dmgBonusAttr = rptAttr(section, 'arme-dm-bonus', rowId);
+  const critBonusAttr = rptAttr(section, 'arme-crit-bonus', rowId);
+  const rangeAttr = rptAttr(section, 'arme-portee', rowId);
+  const specialAttr = rptAttr(section, 'arme-special', rowId);
+
+  const values = await getAttrsAsync([
+    nameAttr,
+    typeAttr,
+    atkBonusAttr,
+    critThreshAttr,
+    dmgAttr,
+    dmgBonusAttr,
+    critBonusAttr,
+    rangeAttr,
+    specialAttr,
+    'atc',
+    'atd',
+    'bdm',
+  ]);
+
+  const weaponName = toStr(values[nameAttr], 'Attaque');
+  const attackType = toStr(values[typeAttr], 'atc');
+  const atkMisc = toInt(values[atkBonusAttr], 0);
+  const critThreshold = toInt(values[critThreshAttr], 20);
+  const baseDice = toStr(values[dmgAttr]).trim();
+  const dmgMisc = toInt(values[dmgBonusAttr], 0);
+  const critDamageBonus = toInt(values[critBonusAttr], 0);
+  const rangeText = toStr(values[rangeAttr]).trim();
+  const specialText = toStr(values[specialAttr]).trim();
+
+  // Attack bonus calculation (none / ATC / ATD)
+  let baseBonus: number | null = null;
+  let bonusLabel = 'Attaque';
+
+  if (attackType === 'atc') {
+    baseBonus = toInt(values.atc) + atkMisc;
+    bonusLabel = 'ATC';
+  } else if (attackType === 'atd') {
+    baseBonus = toInt(values.atd) + atkMisc;
+    bonusLabel = 'ATD';
+  }
+
+  // Damage formula construction (adds BDM only for melee 'atc')
+  let damageFormula: string | undefined;
+  if (baseDice !== '') {
+    const dmgParts: string[] = [baseDice];
+    if (attackType === 'atc') {
+      const bdm = toInt(values.bdm, 0);
+      if (bdm !== 0) dmgParts.push(`${bdm}[BDM]`);
+    }
+    if (dmgMisc !== 0) {
+      dmgParts.push(`${dmgMisc}[Bonus]`);
+    }
+    damageFormula = dmgParts.join(' + ');
+  }
+
+  // Combine range (if distance) and special text for the chat description
+  const notes: string[] = [];
+  if (attackType === 'atd' && rangeText !== '') {
+    notes.push(`Portée : ${rangeText}`);
+  }
+  if (specialText !== '') {
+    notes.push(specialText);
+  }
+
+  rollDice({
+    subtitle: weaponName,
+    baseBonus,
+    bonusLabel,
+    applyHealthPenalty: false, // ATC and ATD already include malus_sante
+    critThreshold,
+    damage: damageFormula,
+    critDamageBonus,
+    specialText: notes.join(' — '),
   });
 });

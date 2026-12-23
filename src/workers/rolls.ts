@@ -2,19 +2,20 @@
 import { toInt } from './utils';
 
 export interface RollOptions {
-  /** Subtitle displayed in the chat template (e.g., "Test de Force") */
   subtitle: string;
-  /** Base numeric modifier (e.g., FOR, ATC, ATD, or Initiative) */
-  baseBonus: number;
-  /** Label shown on hover in the Roll20 inline roll (e.g., "Force", "ATC") */
-  bonusLabel: string;
-  /** Apply the health scale penalty automatically (default: true) */
+  /** Optional base numeric modifier (null if no attack roll is needed, e.g., pure area damage) */
+  baseBonus?: number | null;
+  bonusLabel?: string;
   applyHealthPenalty?: boolean;
-  /** Optional damage formula (e.g., "1d8+2") */
+  /** Critical success threshold on d20 (default: 20 -> cs>=20) */
+  critThreshold?: number;
+  /** Base damage formula (e.g., "1d8+2") */
   damage?: string;
-  /** Send result to the Roll20 Turn Tracker (default: false) */
+  /** Bonus damage added automatically on a critical hit (e.g., 8 for 1d8) */
+  critDamageBonus?: number;
+  /** Optional special text displayed in the chat roll template */
+  specialText?: string;
   useTracker?: boolean;
-  /** Prompt for a situational modifier via ?{Modificateur|0} (default: true) */
   askModifier?: boolean;
 }
 
@@ -25,45 +26,94 @@ export interface RollOptions {
 export function rollDice(options: RollOptions): void {
   const {
     subtitle,
-    baseBonus,
-    bonusLabel,
+    baseBonus = 0,
+    bonusLabel = 'Bonus',
     applyHealthPenalty = true,
+    critThreshold = 20,
     damage,
+    critDamageBonus = 0,
+    specialText,
     useTracker = false,
     askModifier = true,
   } = options;
 
   getAttrs(['character_name', 'mode_de', 'malus_sante'], (values) => {
     const charName = values.character_name || 'Personnage';
-    const diceExpr = values.mode_de || '1d20';
+    const baseDice = values.mode_de || '1d20';
 
     const modeSuffix =
-      diceExpr === '2d20kh1'
+      baseDice === '2d20kh1'
         ? ' (Dé bonus)'
-        : diceExpr === '2d20kl1'
+        : baseDice === '2d20kl1'
           ? ' (Dé malus)'
           : '';
 
-    const terms: string[] = [diceExpr, `${baseBonus}[${bonusLabel}]`];
+    // Apply Roll20 critical fail (1) and critical success threshold (cs>X)
+    const diceWithCrit = `${baseDice}cf1cs>${critThreshold}`;
 
-    if (applyHealthPenalty) {
-      const healthPenalty = toInt(values.malus_sante);
-      if (healthPenalty !== 0) {
-        terms.push(`${healthPenalty}[Santé]`);
+    const blocks: string[] = [
+      `&{template:coc2}`,
+      `{{title=${charName}}}`,
+      `{{subtitle=${subtitle}${modeSuffix}}}`,
+    ];
+
+    if (baseBonus !== null) {
+      const terms: string[] = [diceWithCrit, `${baseBonus}[${bonusLabel}]`];
+
+      if (applyHealthPenalty) {
+        const healthPenalty = toInt(values.malus_sante);
+        if (healthPenalty !== 0) {
+          termesPush(terms, `${healthPenalty}[Santé]`);
+        }
+      }
+
+      if (askModifier) {
+        terms.push('?{Modificateur|0}[Mod.]');
+      }
+
+      const trackerSuffix = useTracker ? ' &{tracker}' : '';
+      blocks.push(`{{roll=[[${terms.join(' + ')}${trackerSuffix}]]}}`);
+    }
+
+    if (damage) {
+      blocks.push(`{{degats=[[${damage}]]}}`);
+      if (critDamageBonus > 0) {
+        blocks.push(`{{critbonus=[[0]]}}`);
       }
     }
 
-    if (askModifier) {
-      terms.push('?{Modificateur|0}[Mod.]');
+    if (specialText && specialText.trim() !== '') {
+      blocks.push(`{{desc=${specialText.trim()}}}`);
     }
 
-    const trackerSuffix = useTracker ? ' &{tracker}' : '';
-    const damageBlock = damage ? ` {{degats=[[${damage}]]}}` : '';
+    startRoll(blocks.join(' '), (results) => {
+      const rollData = results.results.roll;
+      let isCrit = false;
 
-    const rollFormula = `&{template:coc2} {{title=${charName}}} {{subtitle=${subtitle}${modeSuffix}}} {{roll=[[${terms.join(' + ')}${trackerSuffix}]]}}${damageBlock}`;
+      if (rollData && Array.isArray(rollData.dice) && rollData.dice.length > 0) {
+        const keptDie =
+          baseDice === '2d20kh1'
+            ? Math.max(...rollData.dice)
+            : baseDice === '2d20kl1'
+              ? Math.min(...rollData.dice)
+              : rollData.dice[0];
+        isCrit = keptDie >= critThreshold;
+      }
 
-    startRoll(rollFormula, (results) => {
-      finishRoll(results.rollId);
+      const computed: Record<string, number> = {
+        roll: isCrit ? 1 : 0,
+      };
+
+      if (damage && critDamageBonus > 0) {
+        computed.critbonus = isCrit ? critDamageBonus : 0;
+      }
+
+      finishRoll(results.rollId, computed);
     });
+
   });
+}
+
+function termesPush(arr: string[], val: string): void {
+  arr.push(val);
 }

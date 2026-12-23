@@ -718,6 +718,203 @@ button[type=action].chat-icon-btn .material-icons {
 
 .av-val {
   font-weight: 800;
+}
+
+/* ========================================================================
+   SECTION ARMES & ATTAQUES
+   ======================================================================== */
+/* ========================================================================
+   SECTION ARMES & ATTAQUES
+   ======================================================================== */
+.weapons-header-row,
+.weapon-main-row {
+  display: grid;
+  grid-template-columns: 32px minmax(140px, 1fr) 130px 48px 186px 68px 30px;
+  align-items: center;
+  gap: 6px;
+}
+
+.weapons-header-row {
+  padding: 0 7px 4px 7px; /* 6px padding + 1px border de .weapon-item */
+  margin-bottom: 4px;
+  border-bottom: 2px solid var(--color-primary);
+  font-size: 0.72em;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+.weapons-header-row .col-left {
+  text-align: left;
+}
+
+.weapon-item {
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 5px 6px;
+  margin-bottom: 6px;
+  box-sizing: border-box;
+}
+
+button[type=action].weapon-roll-btn {
+  width: 32px;
+  height: 28px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+button[type=action].weapon-roll-btn .material-icons {
+  font-size: 18px;
+}
+
+.weapon-name-input {
+  width: 100% !important;
+  min-width: 0;
+  box-sizing: border-box;
+  font-weight: 700;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  padding: 4px 6px;
+  margin: 0;
+}
+
+.weapon-subbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  padding: 2px 4px;
+  box-sizing: border-box;
+  width: 100%;
+}
+.weapon-subbox .subbox-sep {
+  font-size: 0.75em;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.weapon-type-select {
+  flex: 1;
+  width: auto !important;
+  min-width: 0;
+  height: 24px;
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.82em;
+  border: 1px solid var(--color-border);
+  border-radius: 2px;
+  padding: 1px 2px;
+}
+
+.weapon-num-sm {
+  width: 38px !important;
+  height: 24px;
+  margin: 0;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.85em;
+  border: 1px solid var(--color-border);
+  border-radius: 2px;
+  padding: 1px 2px;
+}
+
+.weapon-dmg-input {
+  width: 48px !important;
+  height: 24px;
+  margin: 0;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.85em;
+  border: 1px solid var(--color-border);
+  border-radius: 2px;
+  padding: 1px 2px;
+}
+
+.weapon-range-input {
+  width: 100% !important;
+  min-width: 0;
+  height: 24px;
+  margin: 0;
+  text-align: center;
+  font-size: 0.82em;
+  border: 1px solid var(--color-border);
+  border-radius: 2px;
+  padding: 1px 4px;
+}
+
+button[type=action].gear-btn {
+  width: 30px;
+  height: 28px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-card);
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  cursor: pointer;
+}
+button[type=action].gear-btn:hover {
+  background: var(--color-primary);
+  color: var(--color-bg-card);
+}
+button[type=action].gear-btn .material-icons {
+  font-size: 17px;
+}
+
+/* Deuxième ligne dépliable : Spécial */
+.weapon-special-row {
+  display: none;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--color-border);
+}
+.weapon-special-row label.special-label {
+  display: inline-block;
+  width: auto !important;
+  margin: 0;
+  padding: 4px 0 0 0;
+  font-size: 0.78em;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.weapon-options-state[value="1"] + .weapon-special-row {
+  display: flex;
+}
+
+.weapon-special-textarea {
+  flex: 1;
+  width: 100% !important;
+  box-sizing: border-box;
+  height: 26px !important;
+  min-height: 26px !important;
+  margin: 0;
+  line-height: 1.35;
+  padding: 3px 6px;
+  font-size: 0.85em;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  resize: none;
+  overflow: hidden;
+  transition: height 0.15s ease;
+}
+.weapon-special-textarea:focus {
+  height: auto !important;
+  min-height: 64px !important;
+  field-sizing: content;
+  overflow-y: auto;
+  border-color: var(--color-primary);
 }.voie-card {
   border: 1px solid var(--color-primary);
   border-radius: 4px;
@@ -853,6 +1050,22 @@ button[type=action].chat-icon-btn .material-icons {
   font-size: 0.9em;
   color: var(--color-text);
   line-height: 1.35;
+}
+.sheet-rolltemplate-coc2 .sheet-tpl-crit-banner {
+  background: var(--color-success);
+  color: var(--color-bg-card);
+  text-align: center;
+  font-weight: 800;
+  font-size: 0.78em;
+  letter-spacing: 0.05em;
+  padding: 2px 6px;
+  border-radius: 3px;
+  margin-bottom: 6px;
+}
+.sheet-rolltemplate-coc2 .sheet-tpl-crit-bonus {
+  font-weight: 800;
+  color: var(--color-success);
+  margin-left: 3px;
 }
 .coc2,
 .sheet-rolltemplate-coc2 {

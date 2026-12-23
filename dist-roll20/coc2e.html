@@ -365,26 +365,85 @@
       </div>
     </fieldset>
   </div>
-
-
   
   <div class="panel full-width">
-    <h3>Armes & Attaques</h3>
+    <div class="panel-header-with-stats">
+      <h3>Armes & Attaques</h3>
+      <div class="av-summary-badges">
+        <span class="av-badge" title="Bonus de Dommages au Contact (&#xe9;gal &#xe0; la Force, ajout&#xe9; automatiquement aux attaques au contact)">
+          BDM (Contact) :
+          <input type="hidden" class="signed-val" name="attr_bdm" value="0">
+          <span name="attr_bdm" class="av-val av-solde-val"></span>
+        </span>
+      </div>
+    </div>
+
+    
+    <div class="weapons-header-row">
+      <span></span>
+      <span class="col-left">Arme</span>
+      <span>Attaque</span>
+      <span title="Seuil de r&#xe9;ussite critique sur le d20">Crit.</span>
+      <span title="D&#xe9;s + Bonus divers + Bonus critique">DM</span>
+      <span>Port&#xe9;e</span>
+      <span></span>
+    </div>
+
     <fieldset class="repeating_armes">
-      <div class="rep-line">
-        <input type="text" name="attr_arme_nom" placeholder="Nom de l'arme..." class="input-med">
-        <select name="attr_arme_carac">
-          <option value="@{atc}">ATC (Contact)</option>
-          <option value="@{atd}">ATD (Distance)</option>
-        </select>
-        <input type="text" name="attr_arme_degats" placeholder="D&#xe9;g&#xe2;ts (ex: 1d8+2)" class="input-small">
-        <input type="text" name="attr_arme_portee" placeholder="Port&#xe9;e / Munitions / Sp&#xe9;cial" class="grow">
-        <button type="roll" name="roll_arme" value="&{template:coc2} {{title=@{character_name}}} {{subtitle=@{arme_nom}}} {{roll=[[1d20 + @{arme_carac} + ?{Modificateur|0}]]}} {{degats=[[@{arme_degats}]]}}">
-          &#x1f3b2; Attaquer
-        </button>
+      <div class="weapon-item">
+        
+        <div class="weapon-main-row">
+          <button type="action" name="act_arme-btn" class="cbt-btn weapon-roll-btn" title="Lancer l'attaque et les d&#xe9;g&#xe2;ts">
+            <span class="material-icons">casino</span>
+          </button>
+
+          <input type="text" name="attr_arme-nom" placeholder="Nom de l'arme..." class="weapon-name-input">
+
+          
+          <div class="weapon-subbox" title="Type d'attaque et bonus divers">
+            <select name="attr_arme-type" class="weapon-type-select">
+              <option value="none">-</option>
+              <option value="atc" selected>Contact</option>
+              <option value="atd">Distance</option>
+            </select>
+            <input type="number" name="attr_arme-atk-bonus" value="0" class="weapon-num-sm" title="Bonus divers &#xe0; l'attaque">
+          </div>
+
+          
+          <div class="weapon-subbox" title="Seuil de r&#xe9;ussite critique sur le d20 (20 par d&#xe9;faut)">
+            <input type="number" name="attr_arme-crit" value="20" min="2" max="20" class="weapon-num-sm">
+          </div>
+
+          
+          <div class="weapon-subbox" title="D&#xe9;s de dommages, bonus divers et bonus critique">
+            <input type="text" name="attr_arme-dm" placeholder="1d8" class="weapon-dmg-input" title="D&#xe9;s de dommages (ex: 1d8, 2d6)">
+            <span class="subbox-sep">+</span>
+            <input type="number" name="attr_arme-dm-bonus" value="0" class="weapon-num-sm" title="Bonus divers aux dommages">
+            <span class="subbox-sep">Crit:</span>
+            <input type="number" name="attr_arme-crit-bonus" value="0" class="weapon-num-sm" title="Bonus de dommages ajout&#xe9; en cas de critique">
+          </div>
+
+          
+          <div class="weapon-subbox" title="Port&#xe9;e de l'arme &#xe0; distance">
+            <input type="text" name="attr_arme-portee" placeholder="20 m" class="weapon-range-input">
+          </div>
+
+          
+          <button type="action" name="act_arme-toggle-btn" class="gear-btn" title="Afficher / Masquer les effets sp&#xe9;ciaux">
+            <span class="material-icons">settings</span>
+          </button>
+        </div>
+
+        
+        <input type="hidden" class="weapon-options-state" name="attr_arme-options-open" value="0">
+        <div class="weapon-special-row">
+          <label class="special-label">Sp&#xe9;cial :</label>
+          <textarea name="attr_arme-special" rows="1" placeholder="Effets sp&#xe9;ciaux, munitions, propri&#xe9;t&#xe9;s..." class="weapon-special-textarea"></textarea>
+        </div>
       </div>
     </fieldset>
   </div>
+
 </div>
   </div>
 
@@ -850,6 +909,13 @@
 
 </div>
 
+---
+// src/components/RollTemplate.astro
+---
+---
+// src/components/RollTemplate.astro
+---
+
 <rolltemplate class="sheet-rolltemplate-coc2">
   <div class="sheet-tpl-container">
     <div class="sheet-tpl-header">
@@ -867,10 +933,19 @@
         </div>
       {{/roll}}
 
+      {{#rollGreater() computed::roll 0}}
+        <div class="sheet-tpl-crit-banner">COUP CRITIQUE !</div>
+      {{/rollGreater() computed::roll 0}}
+
       {{#degats}}
         <div class="sheet-tpl-row">
           <span class="sheet-tpl-label">D&#xe9;g&#xe2;ts :</span>
-          <span class="sheet-tpl-value">{{degats}}</span>
+          <span class="sheet-tpl-value">
+            {{degats}}
+            {{#rollGreater() computed::critbonus 0}}
+              <span class="sheet-tpl-crit-bonus">+ {{computed::critbonus}}</span>
+            {{/rollGreater() computed::critbonus 0}}
+          </span>
         </div>
       {{/degats}}
 
@@ -968,6 +1043,19 @@
       repeat.pop();
     return repeat.join("_");
   }
+  function rptParse(fullRepeating) {
+    let section = "";
+    let rowId = "";
+    let attribute = "";
+    if (toStr(fullRepeating) !== "") {
+      [section, rowId, attribute] = fullRepeating.split("_").slice(1).map((v) => toStr(v));
+    }
+    return {
+      section,
+      rowId,
+      attribute
+    };
+  }
   async function getRepeatingRowsAsync(sectionName, fieldNames) {
     const rowIds = await getSectionIDsAsync(sectionName);
     if (rowIds.length === 0) return [];
@@ -988,34 +1076,68 @@
   function rollDice(options) {
     const {
       subtitle,
-      baseBonus,
-      bonusLabel,
+      baseBonus = 0,
+      bonusLabel = "Bonus",
       applyHealthPenalty = true,
+      critThreshold = 20,
       damage,
+      critDamageBonus = 0,
+      specialText,
       useTracker = false,
       askModifier = true
     } = options;
     getAttrs(["character_name", "mode_de", "malus_sante"], (values) => {
       const charName = values.character_name || "Personnage";
-      const diceExpr = values.mode_de || "1d20";
-      const modeSuffix = diceExpr === "2d20kh1" ? " (D\xE9 bonus)" : diceExpr === "2d20kl1" ? " (D\xE9 malus)" : "";
-      const terms = [diceExpr, `${baseBonus}[${bonusLabel}]`];
-      if (applyHealthPenalty) {
-        const healthPenalty = toInt(values.malus_sante);
-        if (healthPenalty !== 0) {
-          terms.push(`${healthPenalty}[Sant\xE9]`);
+      const baseDice = values.mode_de || "1d20";
+      const modeSuffix = baseDice === "2d20kh1" ? " (D\xE9 bonus)" : baseDice === "2d20kl1" ? " (D\xE9 malus)" : "";
+      const diceWithCrit = `${baseDice}cf1cs>${critThreshold}`;
+      const blocks = [
+        `&{template:coc2}`,
+        `{{title=${charName}}}`,
+        `{{subtitle=${subtitle}${modeSuffix}}}`
+      ];
+      if (baseBonus !== null) {
+        const terms = [diceWithCrit, `${baseBonus}[${bonusLabel}]`];
+        if (applyHealthPenalty) {
+          const healthPenalty = toInt(values.malus_sante);
+          if (healthPenalty !== 0) {
+            termesPush(terms, `${healthPenalty}[Sant\xE9]`);
+          }
+        }
+        if (askModifier) {
+          terms.push("?{Modificateur|0}[Mod.]");
+        }
+        const trackerSuffix = useTracker ? " &{tracker}" : "";
+        blocks.push(`{{roll=[[${terms.join(" + ")}${trackerSuffix}]]}}`);
+      }
+      if (damage) {
+        blocks.push(`{{degats=[[${damage}]]}}`);
+        if (critDamageBonus > 0) {
+          blocks.push(`{{critbonus=[[0]]}}`);
         }
       }
-      if (askModifier) {
-        terms.push("?{Modificateur|0}[Mod.]");
+      if (specialText && specialText.trim() !== "") {
+        blocks.push(`{{desc=${specialText.trim()}}}`);
       }
-      const trackerSuffix = useTracker ? " &{tracker}" : "";
-      const damageBlock = damage ? ` {{degats=[[${damage}]]}}` : "";
-      const rollFormula = `&{template:coc2} {{title=${charName}}} {{subtitle=${subtitle}${modeSuffix}}} {{roll=[[${terms.join(" + ")}${trackerSuffix}]]}}${damageBlock}`;
-      startRoll(rollFormula, (results) => {
-        finishRoll(results.rollId);
+      startRoll(blocks.join(" "), (results) => {
+        const rollData = results.results.roll;
+        let isCrit = false;
+        if (rollData && Array.isArray(rollData.dice) && rollData.dice.length > 0) {
+          const keptDie = baseDice === "2d20kh1" ? Math.max(...rollData.dice) : baseDice === "2d20kl1" ? Math.min(...rollData.dice) : rollData.dice[0];
+          isCrit = keptDie >= critThreshold;
+        }
+        const computed = {
+          roll: isCrit ? 1 : 0
+        };
+        if (damage && critDamageBonus > 0) {
+          computed.critbonus = isCrit ? critDamageBonus : 0;
+        }
+        finishRoll(results.rollId, computed);
       });
     });
+  }
+  function termesPush(arr, val) {
+    arr.push(val);
   }
 
   // src/workers/stats.ts
@@ -1075,7 +1197,8 @@
       atd_base: atdBase,
       atd: atdTotal,
       def_base: defBase,
-      def: defTotal
+      def: defTotal,
+      bdm: str
     });
   }
   on(
@@ -1110,6 +1233,108 @@
       subtitle: "Attaque \xE0 distance (ATD)",
       baseBonus: toInt(values.atd),
       bonusLabel: "ATD"
+    });
+  });
+  on("clicked:repeating_armes:arme-toggle-btn", async (eventInfo) => {
+    const { section, rowId } = rptParse(eventInfo.sourceAttribute);
+    if (!section || !rowId) return;
+    const toggleAttr = rptAttr(section, "arme-options-open", rowId);
+    const values = await getAttrsAsync([toggleAttr]);
+    const isOpen = toInt(values[toggleAttr], 0) === 1;
+    setAttrs({
+      [toggleAttr]: isOpen ? "0" : "1"
+    });
+  });
+  on("change:repeating_armes:arme-dm", async (eventInfo) => {
+    if (eventInfo.sourceType !== "player") return;
+    const { section, rowId } = rptParse(eventInfo.sourceAttribute);
+    if (!section || !rowId) return;
+    const dmgAttr = rptAttr(section, "arme-dm", rowId);
+    const critBonusAttr = rptAttr(section, "arme-crit-bonus", rowId);
+    const values = await getAttrsAsync([dmgAttr]);
+    const formula = toStr(values[dmgAttr]).trim();
+    const match = formula.match(/^(\d+)d(\d+)/i);
+    if (match) {
+      const diceCount = toInt(match[1], 1);
+      const dieFaces = toInt(match[2], 0);
+      setAttrs({
+        [critBonusAttr]: diceCount * dieFaces
+      });
+    }
+  });
+  on("clicked:repeating_armes:arme-btn", async (eventInfo) => {
+    const { section, rowId } = rptParse(eventInfo.sourceAttribute);
+    if (!section || !rowId) return;
+    const nameAttr = rptAttr(section, "arme-nom", rowId);
+    const typeAttr = rptAttr(section, "arme-type", rowId);
+    const atkBonusAttr = rptAttr(section, "arme-atk-bonus", rowId);
+    const critThreshAttr = rptAttr(section, "arme-crit", rowId);
+    const dmgAttr = rptAttr(section, "arme-dm", rowId);
+    const dmgBonusAttr = rptAttr(section, "arme-dm-bonus", rowId);
+    const critBonusAttr = rptAttr(section, "arme-crit-bonus", rowId);
+    const rangeAttr = rptAttr(section, "arme-portee", rowId);
+    const specialAttr = rptAttr(section, "arme-special", rowId);
+    const values = await getAttrsAsync([
+      nameAttr,
+      typeAttr,
+      atkBonusAttr,
+      critThreshAttr,
+      dmgAttr,
+      dmgBonusAttr,
+      critBonusAttr,
+      rangeAttr,
+      specialAttr,
+      "atc",
+      "atd",
+      "bdm"
+    ]);
+    const weaponName = toStr(values[nameAttr], "Attaque");
+    const attackType = toStr(values[typeAttr], "atc");
+    const atkMisc = toInt(values[atkBonusAttr], 0);
+    const critThreshold = toInt(values[critThreshAttr], 20);
+    const baseDice = toStr(values[dmgAttr]).trim();
+    const dmgMisc = toInt(values[dmgBonusAttr], 0);
+    const critDamageBonus = toInt(values[critBonusAttr], 0);
+    const rangeText = toStr(values[rangeAttr]).trim();
+    const specialText = toStr(values[specialAttr]).trim();
+    let baseBonus = null;
+    let bonusLabel = "Attaque";
+    if (attackType === "atc") {
+      baseBonus = toInt(values.atc) + atkMisc;
+      bonusLabel = "ATC";
+    } else if (attackType === "atd") {
+      baseBonus = toInt(values.atd) + atkMisc;
+      bonusLabel = "ATD";
+    }
+    let damageFormula;
+    if (baseDice !== "") {
+      const dmgParts = [baseDice];
+      if (attackType === "atc") {
+        const bdm = toInt(values.bdm, 0);
+        if (bdm !== 0) dmgParts.push(`${bdm}[BDM]`);
+      }
+      if (dmgMisc !== 0) {
+        dmgParts.push(`${dmgMisc}[Bonus]`);
+      }
+      damageFormula = dmgParts.join(" + ");
+    }
+    const notes = [];
+    if (attackType === "atd" && rangeText !== "") {
+      notes.push(`Port\xE9e : ${rangeText}`);
+    }
+    if (specialText !== "") {
+      notes.push(specialText);
+    }
+    rollDice({
+      subtitle: weaponName,
+      baseBonus,
+      bonusLabel,
+      applyHealthPenalty: false,
+      // ATC and ATD already include malus_sante
+      critThreshold,
+      damage: damageFormula,
+      critDamageBonus,
+      specialText: notes.join(" \u2014 ")
     });
   });
 

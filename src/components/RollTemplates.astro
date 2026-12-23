@@ -2,6 +2,13 @@
 // src/components/RollTemplate.astro
 ---
 
+---
+// src/components/RollTemplate.astro
+---
+---
+// src/components/RollTemplate.astro
+---
+
 <rolltemplate class="sheet-rolltemplate-coc2" is:raw>
   <div class="sheet-tpl-container">
     <div class="sheet-tpl-header">
@@ -19,10 +26,19 @@
         </div>
       {{/roll}}
 
+      {{#rollGreater() computed::roll 0}}
+        <div class="sheet-tpl-crit-banner">COUP CRITIQUE !</div>
+      {{/rollGreater() computed::roll 0}}
+
       {{#degats}}
         <div class="sheet-tpl-row">
           <span class="sheet-tpl-label">Dégâts :</span>
-          <span class="sheet-tpl-value">{{degats}}</span>
+          <span class="sheet-tpl-value">
+            {{degats}}
+            {{#rollGreater() computed::critbonus 0}}
+              <span class="sheet-tpl-crit-bonus">+ {{computed::critbonus}}</span>
+            {{/rollGreater() computed::critbonus 0}}
+          </span>
         </div>
       {{/degats}}
 
@@ -84,6 +100,24 @@
       font-size: 0.9em;
       color: var(--color-text);
       line-height: 1.35;
+    }
+
+    .sheet-tpl-crit-banner {
+      background: var(--color-success);
+      color: var(--color-bg-card);
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.78em;
+      letter-spacing: 0.05em;
+      padding: 2px 6px;
+      border-radius: 3px;
+      margin-bottom: 6px;
+    }
+
+    .sheet-tpl-crit-bonus {
+      font-weight: 800;
+      color: var(--color-success);
+      margin-left: 3px;
     }
   }
 </style>
