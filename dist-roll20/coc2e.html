@@ -1,0 +1,1232 @@
+<div class="coc2">
+  <div class="hidden-attributes" style="display: none;">
+  
+      <input type="hidden" name="attr_agi_buff_list" value="">
+    
+      <input type="hidden" name="attr_con_buff_list" value="">
+    
+      <input type="hidden" name="attr_for_buff_list" value="">
+    
+      <input type="hidden" name="attr_per_buff_list" value="">
+    
+      <input type="hidden" name="attr_cha_buff_list" value="">
+    
+      <input type="hidden" name="attr_int_buff_list" value="">
+    
+      <input type="hidden" name="attr_vol_buff_list" value="">
+    
+</div>
+  
+  <header class="header">
+  <div class="header-title">
+    <h1>CHRONIQUES OUBLI&#xc9;ES CONTEMPORAIN 2e</h1>
+  </div>
+
+  <div class="header-fields">
+    <div class="field grow">
+      <label>Nom du personnage</label>
+      <input type="text" name="attr_character_name" placeholder="Nom...">
+    </div>
+
+    <div class="field grow">
+      <label>Profil(s)</label>
+      <input type="text" name="attr_profil" placeholder="Enqu&#xea;teur, Soldat...">
+    </div>
+
+  </div>
+</header>
+
+  <div class="dice-mode-bar">
+  <span class="dice-mode-title">Type de jet :</span>
+  <div class="dice-mode-group">
+    <label class="dice-mode-option">
+        <input type="radio" name="attr_mode_de" value="2d20kl1">
+        <span class="dice-mode-btn mode-2d20kl1">D&#xe9; malus</span>
+      </label><label class="dice-mode-option">
+        <input type="radio" name="attr_mode_de" value="1d20" checked>
+        <span class="dice-mode-btn mode-1d20">Normal</span>
+      </label><label class="dice-mode-option">
+        <input type="radio" name="attr_mode_de" value="2d20kh1">
+        <span class="dice-mode-btn mode-2d20kh1">D&#xe9; bonus</span>
+      </label>
+  </div>
+</div>
+
+  <input type="hidden" class="tab-state" name="attr_tab" value="caracteristiques">
+
+  <nav class="tabs-nav">
+    <button type="action" name="act_tab_caracteristiques" class="tab-btn btn-caracteristiques">
+        Caract&#xe9;ristiques
+      </button><button type="action" name="act_tab_capacites" class="tab-btn btn-capacites">
+        Capacit&#xe9;s
+      </button><button type="action" name="act_tab_equipement" class="tab-btn btn-equipement">
+        &#xc9;quipement
+      </button>
+  </nav>
+
+  <div class="tab-panel panel-caracteristiques">
+    <div class="tab-caracteristiques">
+  
+  <div class="top-two-cols">
+    <section class="panel stats-panel">
+  <div class="stats-header-row">
+    <span class="col-label">Carac.</span>
+    <span class="col-val" title="Valeur de base">Base</span>
+    <span class="col-val" title="Bonus / Malus temporaires">Buff</span>
+    <span class="col-val" title="Total utilis&#xe9; pour les tests">Total</span>
+  </div>
+
+  <div class="stats-vertical-list">
+    <div class="stat-row">
+        <button type="action" class="stat-btn" name="act_roll_agi" title="Agilit&#xe9;">
+          AGI
+        </button>
+
+        <input type="number" name="attr_agi_base" value="0" min="-2" max="5" class="stat-base-input">
+
+        <input type="hidden" class="signed-val" name="attr_agi_buff" value="0">
+        <span name="attr_agi_buff" class="stat-span stat-buff"></span>
+
+        <input type="hidden" class="signed-val" name="attr_agi" value="0">
+        <span name="attr_agi" class="stat-span stat-total"></span>
+      </div><div class="stat-row">
+        <button type="action" class="stat-btn" name="act_roll_con" title="Constitution">
+          CON
+        </button>
+
+        <input type="number" name="attr_con_base" value="0" min="-2" max="5" class="stat-base-input">
+
+        <input type="hidden" class="signed-val" name="attr_con_buff" value="0">
+        <span name="attr_con_buff" class="stat-span stat-buff"></span>
+
+        <input type="hidden" class="signed-val" name="attr_con" value="0">
+        <span name="attr_con" class="stat-span stat-total"></span>
+      </div><div class="stat-row">
+        <button type="action" class="stat-btn" name="act_roll_for" title="Force">
+          FOR
+        </button>
+
+        <input type="number" name="attr_for_base" value="0" min="-2" max="5" class="stat-base-input">
+
+        <input type="hidden" class="signed-val" name="attr_for_buff" value="0">
+        <span name="attr_for_buff" class="stat-span stat-buff"></span>
+
+        <input type="hidden" class="signed-val" name="attr_for" value="0">
+        <span name="attr_for" class="stat-span stat-total"></span>
+      </div><div class="stat-row">
+        <button type="action" class="stat-btn" name="act_roll_per" title="Perception">
+          PER
+        </button>
+
+        <input type="number" name="attr_per_base" value="0" min="-2" max="5" class="stat-base-input">
+
+        <input type="hidden" class="signed-val" name="attr_per_buff" value="0">
+        <span name="attr_per_buff" class="stat-span stat-buff"></span>
+
+        <input type="hidden" class="signed-val" name="attr_per" value="0">
+        <span name="attr_per" class="stat-span stat-total"></span>
+      </div><div class="stat-row">
+        <button type="action" class="stat-btn" name="act_roll_cha" title="Charisme">
+          CHA
+        </button>
+
+        <input type="number" name="attr_cha_base" value="0" min="-2" max="5" class="stat-base-input">
+
+        <input type="hidden" class="signed-val" name="attr_cha_buff" value="0">
+        <span name="attr_cha_buff" class="stat-span stat-buff"></span>
+
+        <input type="hidden" class="signed-val" name="attr_cha" value="0">
+        <span name="attr_cha" class="stat-span stat-total"></span>
+      </div><div class="stat-row">
+        <button type="action" class="stat-btn" name="act_roll_int" title="Intelligence">
+          INT
+        </button>
+
+        <input type="number" name="attr_int_base" value="0" min="-2" max="5" class="stat-base-input">
+
+        <input type="hidden" class="signed-val" name="attr_int_buff" value="0">
+        <span name="attr_int_buff" class="stat-span stat-buff"></span>
+
+        <input type="hidden" class="signed-val" name="attr_int" value="0">
+        <span name="attr_int" class="stat-span stat-total"></span>
+      </div><div class="stat-row">
+        <button type="action" class="stat-btn" name="act_roll_vol" title="Volont&#xe9;">
+          VOL
+        </button>
+
+        <input type="number" name="attr_vol_base" value="0" min="-2" max="5" class="stat-base-input">
+
+        <input type="hidden" class="signed-val" name="attr_vol_buff" value="0">
+        <span name="attr_vol_buff" class="stat-span stat-buff"></span>
+
+        <input type="hidden" class="signed-val" name="attr_vol" value="0">
+        <span name="attr_vol" class="stat-span stat-total"></span>
+      </div>
+  </div>
+</section>
+    
+    
+    <div class="panel combat-panel">
+      <div class="combat-header-row">
+        <span class="col-label">Combat</span>
+        <span class="col-val" title="Valeur calcul&#xe9;e depuis les caract&#xe9;ristiques">Base</span>
+        <span class="col-val" title="Bonus de capacit&#xe9;s">Buff</span>
+        <span class="col-val" title="Total final">Total</span>
+      </div>
+
+      <div class="combat-list">
+        
+        <div class="combat-row">
+          <button type="action" class="cbt-btn" name="act_roll_init" title="Envoyer l'Initiative fixe (10 + INT + PER + Buff) au Tracker">
+            INITIATIVE
+          </button>
+          <span name="attr_init_base" class="cbt-span cbt-base"></span>
+
+          <input type="hidden" class="signed-val" name="attr_init_buff" value="0">
+          <span name="attr_init_buff" class="cbt-span cbt-buff"></span>
+
+          <span name="attr_init" class="cbt-span cbt-total"></span>
+        </div>
+
+        
+        <div class="combat-row">
+          <button type="action" class="cbt-btn" name="act_roll_atc" title="Attaque au Contact (FOR + Buff)">
+            ATC
+          </button>
+          <input type="hidden" class="signed-val" name="attr_atc_base" value="0">
+          <span name="attr_atc_base" class="cbt-span cbt-base"></span>
+
+          <input type="hidden" class="signed-val" name="attr_atc_buff" value="0">
+          <span name="attr_atc_buff" class="cbt-span cbt-buff"></span>
+
+          <input type="hidden" class="signed-val" name="attr_atc" value="0">
+          <span name="attr_atc" class="cbt-span cbt-total"></span>
+        </div>
+
+        
+        <div class="combat-row">
+          <button type="action" class="cbt-btn" name="act_roll_atd" title="Attaque &#xe0; Distance (AGI + Buff)">
+            ATD
+          </button>
+          <input type="hidden" class="signed-val" name="attr_atd_base" value="0">
+          <span name="attr_atd_base" class="cbt-span cbt-base"></span>
+
+          <input type="hidden" class="signed-val" name="attr_atd_buff" value="0">
+          <span name="attr_atd_buff" class="cbt-span cbt-buff"></span>
+
+          <input type="hidden" class="signed-val" name="attr_atd" value="0">
+          <span name="attr_atd" class="cbt-span cbt-total"></span>
+        </div>
+
+        
+        <div class="combat-row">
+          <div class="cbt-static-label" title="D&#xe9;fense (10 + AGI + PER + Buff)">
+            D&#xc9;FENSE
+          </div>
+          <span name="attr_def_base" class="cbt-span cbt-base"></span>
+
+          <input type="hidden" class="signed-val" name="attr_def_buff" value="0">
+          <span name="attr_def_buff" class="cbt-span cbt-buff"></span>
+
+          <span name="attr_def" class="cbt-span cbt-total"></span>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+
+  
+  <div class="panel full-width">
+    <h3>&#xc9;chelle de sant&#xe9;</h3>
+    <div class="health-scale-container">
+      <div class="health-top-bar">
+        <div class="health-counters-group">
+          <div class="health-counter">
+            <span>Blessures :</span>
+            <input type="number" name="attr_blessures" value="0" min="0" max="20" class="health-num-input">
+            <span class="health-max">/ 20</span>
+          </div>
+
+          <div class="health-cg-box" title="Capacit&#xe9; de Gu&#xe9;rison (3 + CON) : points de blessure r&#xe9;cup&#xe9;r&#xe9;s par semaine de convalescence">
+            <input type="hidden" name="attr_cg" value="3">
+            <span class="cg-label">CG :</span>
+            <span name="attr_cg" class="cg-value"></span>
+          </div>
+        </div>
+
+        <input type="hidden" class="health-state-tracker" name="attr_etat_sante" value="indemne">
+        <div class="health-status-badges">
+          <button type="action" name="act_set_health_indemne" class="health-badge badge-indemne">
+              Indemne (0&#x2013;4)
+              
+            </button><button type="action" name="act_set_health_contusionne" class="health-badge badge-contusionne">
+              Contusionn&#xe9; (5&#x2013;9)
+               : -1
+            </button><button type="action" name="act_set_health_affaibli" class="health-badge badge-affaibli">
+              Affaibli (10&#x2013;14)
+               : -3
+            </button><button type="action" name="act_set_health_blesse" class="health-badge badge-blesse">
+              Bless&#xe9; (15&#x2013;19)
+               : -5
+            </button><button type="action" name="act_set_health_mourant" class="health-badge badge-mourant">
+              Mourant (20)
+               : -10
+            </button>
+        </div>
+      </div>
+
+      
+      <input type="hidden" class="wounds-tracker" name="attr_blessures" value="0">
+      <div class="health-bar-steps">
+        <button type="action" name="act_set_wounds_0" class="wound-step step-0 " title="Fixer les blessures &#xe0; 0">
+              0
+            </button><button type="action" name="act_set_wounds_1" class="wound-step step-1 " title="Fixer les blessures &#xe0; 1">
+              1
+            </button><button type="action" name="act_set_wounds_2" class="wound-step step-2 " title="Fixer les blessures &#xe0; 2">
+              2
+            </button><button type="action" name="act_set_wounds_3" class="wound-step step-3 " title="Fixer les blessures &#xe0; 3">
+              3
+            </button><button type="action" name="act_set_wounds_4" class="wound-step step-4 " title="Fixer les blessures &#xe0; 4">
+              4
+            </button><button type="action" name="act_set_wounds_5" class="wound-step step-5 step-major" title="Fixer les blessures &#xe0; 5">
+              5
+            </button><button type="action" name="act_set_wounds_6" class="wound-step step-6 " title="Fixer les blessures &#xe0; 6">
+              6
+            </button><button type="action" name="act_set_wounds_7" class="wound-step step-7 " title="Fixer les blessures &#xe0; 7">
+              7
+            </button><button type="action" name="act_set_wounds_8" class="wound-step step-8 " title="Fixer les blessures &#xe0; 8">
+              8
+            </button><button type="action" name="act_set_wounds_9" class="wound-step step-9 " title="Fixer les blessures &#xe0; 9">
+              9
+            </button><button type="action" name="act_set_wounds_10" class="wound-step step-10 step-major" title="Fixer les blessures &#xe0; 10">
+              10
+            </button><button type="action" name="act_set_wounds_11" class="wound-step step-11 " title="Fixer les blessures &#xe0; 11">
+              11
+            </button><button type="action" name="act_set_wounds_12" class="wound-step step-12 " title="Fixer les blessures &#xe0; 12">
+              12
+            </button><button type="action" name="act_set_wounds_13" class="wound-step step-13 " title="Fixer les blessures &#xe0; 13">
+              13
+            </button><button type="action" name="act_set_wounds_14" class="wound-step step-14 " title="Fixer les blessures &#xe0; 14">
+              14
+            </button><button type="action" name="act_set_wounds_15" class="wound-step step-15 step-major" title="Fixer les blessures &#xe0; 15">
+              15
+            </button><button type="action" name="act_set_wounds_16" class="wound-step step-16 " title="Fixer les blessures &#xe0; 16">
+              16
+            </button><button type="action" name="act_set_wounds_17" class="wound-step step-17 " title="Fixer les blessures &#xe0; 17">
+              17
+            </button><button type="action" name="act_set_wounds_18" class="wound-step step-18 " title="Fixer les blessures &#xe0; 18">
+              18
+            </button><button type="action" name="act_set_wounds_19" class="wound-step step-19 " title="Fixer les blessures &#xe0; 19">
+              19
+            </button><button type="action" name="act_set_wounds_20" class="wound-step step-20 step-major" title="Fixer les blessures &#xe0; 20">
+              20
+            </button>
+      </div>
+    </div>
+  </div>
+
+
+  
+  <div class="panel full-width">
+    <div class="panel-header-with-stats">
+      <h3>Avantages & D&#xe9;savantages</h3>
+
+      <input type="hidden" class="av-status-tracker" name="attr_av_equilibre" value="ok">
+      <div class="av-summary-badges">
+        <span class="av-badge" title="Total des points d&#xe9;pens&#xe9;s en avantages (maximum 5)">
+          Avantages : <span name="attr_av_points_positifs"></span> / 5
+        </span>
+        <span class="av-badge av-balance-badge" title="La somme des avantages (+) et d&#xe9;savantages (-) doit &#xea;tre &#xe9;gale &#xe0; 0">
+          Solde :
+          <input type="hidden" class="signed-val" name="attr_av_solde" value="0">
+          <span name="attr_av_solde" class="av-solde-val"></span>
+        </span>
+      </div>
+    </div>
+
+    <fieldset class="repeating_avantages">
+      <div class="rep-line av-row">
+        <input type="text" name="attr_av-nom" placeholder="Nom du trait..." class="input-med">
+
+        <select name="attr_av-cout" class="av-cost-select" title="Co&#xfb;t : positif (+1 &#xe0; +3) pour un avantage, n&#xe9;gatif (-1 &#xe0; -3) pour un d&#xe9;savantage">
+          <option value="3">+3 (Avantage)</option>
+          <option value="2">+2 (Avantage)</option>
+          <option value="1" selected>+1 (Avantage)</option>
+          <option value="-1">-1 (D&#xe9;savantage)</option>
+          <option value="-2">-2 (D&#xe9;savantage)</option>
+          <option value="-3">-3 (D&#xe9;savantage)</option>
+        </select>
+
+        <input type="text" name="attr_av-effet" placeholder="Effet m&#xe9;canique et roleplay en jeu..." class="grow">
+
+        <button type="action" name="act_avantage-btn" class="chat-icon-btn" title="Afficher ce trait dans le chat">
+          <span class="material-icons">chat</span>
+        </button>
+      </div>
+    </fieldset>
+  </div>
+
+
+  
+  <div class="panel full-width">
+    <h3>Armes & Attaques</h3>
+    <fieldset class="repeating_armes">
+      <div class="rep-line">
+        <input type="text" name="attr_arme_nom" placeholder="Nom de l'arme..." class="input-med">
+        <select name="attr_arme_carac">
+          <option value="@{atc}">ATC (Contact)</option>
+          <option value="@{atd}">ATD (Distance)</option>
+        </select>
+        <input type="text" name="attr_arme_degats" placeholder="D&#xe9;g&#xe2;ts (ex: 1d8+2)" class="input-small">
+        <input type="text" name="attr_arme_portee" placeholder="Port&#xe9;e / Munitions / Sp&#xe9;cial" class="grow">
+        <button type="roll" name="roll_arme" value="&{template:coc2} {{title=@{character_name}}} {{subtitle=@{arme_nom}}} {{roll=[[1d20 + @{arme_carac} + ?{Modificateur|0}]]}} {{degats=[[@{arme_degats}]]}}">
+          &#x1f3b2; Attaquer
+        </button>
+      </div>
+    </fieldset>
+  </div>
+</div>
+  </div>
+
+  <div class="tab-panel panel-capacites">
+    <div class="voies-grid">
+  <div class="voie-card">
+  <div class="voie-header">
+    <span class="voie-num">V1</span>
+    <input type="text" name="attr_voie_1_nom" placeholder="Nom de la voie...">
+  </div>
+
+  <div class="voie-rangs">
+    <div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_1_rang_1" value="1" title="Acquis">
+            <span class="rang-num">1</span>
+            <input type="text" name="attr_voie_1_titre_1" placeholder="Capacit&#xe9; rang 1" class="rang-titre">
+            <button type="roll" name="roll_v1_r1" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_1_nom} (Rang 1)}} {{capacite=@{voie_1_titre_1}}} {{desc=@{voie_1_desc_1}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_1_desc_1" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div><div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_1_rang_2" value="1" title="Acquis">
+            <span class="rang-num">2</span>
+            <input type="text" name="attr_voie_1_titre_2" placeholder="Capacit&#xe9; rang 2" class="rang-titre">
+            <button type="roll" name="roll_v1_r2" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_1_nom} (Rang 2)}} {{capacite=@{voie_1_titre_2}}} {{desc=@{voie_1_desc_2}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_1_desc_2" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div><div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_1_rang_3" value="1" title="Acquis">
+            <span class="rang-num">3</span>
+            <input type="text" name="attr_voie_1_titre_3" placeholder="Capacit&#xe9; rang 3" class="rang-titre">
+            <button type="roll" name="roll_v1_r3" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_1_nom} (Rang 3)}} {{capacite=@{voie_1_titre_3}}} {{desc=@{voie_1_desc_3}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_1_desc_3" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div><div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_1_rang_4" value="1" title="Acquis">
+            <span class="rang-num">4</span>
+            <input type="text" name="attr_voie_1_titre_4" placeholder="Capacit&#xe9; rang 4" class="rang-titre">
+            <button type="roll" name="roll_v1_r4" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_1_nom} (Rang 4)}} {{capacite=@{voie_1_titre_4}}} {{desc=@{voie_1_desc_4}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_1_desc_4" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div><div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_1_rang_5" value="1" title="Acquis">
+            <span class="rang-num">5</span>
+            <input type="text" name="attr_voie_1_titre_5" placeholder="Capacit&#xe9; rang 5" class="rang-titre">
+            <button type="roll" name="roll_v1_r5" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_1_nom} (Rang 5)}} {{capacite=@{voie_1_titre_5}}} {{desc=@{voie_1_desc_5}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_1_desc_5" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div>
+  </div>
+</div><div class="voie-card">
+  <div class="voie-header">
+    <span class="voie-num">V2</span>
+    <input type="text" name="attr_voie_2_nom" placeholder="Nom de la voie...">
+  </div>
+
+  <div class="voie-rangs">
+    <div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_2_rang_1" value="1" title="Acquis">
+            <span class="rang-num">1</span>
+            <input type="text" name="attr_voie_2_titre_1" placeholder="Capacit&#xe9; rang 1" class="rang-titre">
+            <button type="roll" name="roll_v2_r1" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_2_nom} (Rang 1)}} {{capacite=@{voie_2_titre_1}}} {{desc=@{voie_2_desc_1}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_2_desc_1" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div><div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_2_rang_2" value="1" title="Acquis">
+            <span class="rang-num">2</span>
+            <input type="text" name="attr_voie_2_titre_2" placeholder="Capacit&#xe9; rang 2" class="rang-titre">
+            <button type="roll" name="roll_v2_r2" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_2_nom} (Rang 2)}} {{capacite=@{voie_2_titre_2}}} {{desc=@{voie_2_desc_2}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_2_desc_2" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div><div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_2_rang_3" value="1" title="Acquis">
+            <span class="rang-num">3</span>
+            <input type="text" name="attr_voie_2_titre_3" placeholder="Capacit&#xe9; rang 3" class="rang-titre">
+            <button type="roll" name="roll_v2_r3" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_2_nom} (Rang 3)}} {{capacite=@{voie_2_titre_3}}} {{desc=@{voie_2_desc_3}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_2_desc_3" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div><div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_2_rang_4" value="1" title="Acquis">
+            <span class="rang-num">4</span>
+            <input type="text" name="attr_voie_2_titre_4" placeholder="Capacit&#xe9; rang 4" class="rang-titre">
+            <button type="roll" name="roll_v2_r4" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_2_nom} (Rang 4)}} {{capacite=@{voie_2_titre_4}}} {{desc=@{voie_2_desc_4}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_2_desc_4" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div><div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_2_rang_5" value="1" title="Acquis">
+            <span class="rang-num">5</span>
+            <input type="text" name="attr_voie_2_titre_5" placeholder="Capacit&#xe9; rang 5" class="rang-titre">
+            <button type="roll" name="roll_v2_r5" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_2_nom} (Rang 5)}} {{capacite=@{voie_2_titre_5}}} {{desc=@{voie_2_desc_5}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_2_desc_5" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div>
+  </div>
+</div><div class="voie-card">
+  <div class="voie-header">
+    <span class="voie-num">V3</span>
+    <input type="text" name="attr_voie_3_nom" placeholder="Nom de la voie...">
+  </div>
+
+  <div class="voie-rangs">
+    <div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_3_rang_1" value="1" title="Acquis">
+            <span class="rang-num">1</span>
+            <input type="text" name="attr_voie_3_titre_1" placeholder="Capacit&#xe9; rang 1" class="rang-titre">
+            <button type="roll" name="roll_v3_r1" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_3_nom} (Rang 1)}} {{capacite=@{voie_3_titre_1}}} {{desc=@{voie_3_desc_1}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_3_desc_1" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div><div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_3_rang_2" value="1" title="Acquis">
+            <span class="rang-num">2</span>
+            <input type="text" name="attr_voie_3_titre_2" placeholder="Capacit&#xe9; rang 2" class="rang-titre">
+            <button type="roll" name="roll_v3_r2" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_3_nom} (Rang 2)}} {{capacite=@{voie_3_titre_2}}} {{desc=@{voie_3_desc_2}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_3_desc_2" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div><div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_3_rang_3" value="1" title="Acquis">
+            <span class="rang-num">3</span>
+            <input type="text" name="attr_voie_3_titre_3" placeholder="Capacit&#xe9; rang 3" class="rang-titre">
+            <button type="roll" name="roll_v3_r3" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_3_nom} (Rang 3)}} {{capacite=@{voie_3_titre_3}}} {{desc=@{voie_3_desc_3}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_3_desc_3" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div><div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_3_rang_4" value="1" title="Acquis">
+            <span class="rang-num">4</span>
+            <input type="text" name="attr_voie_3_titre_4" placeholder="Capacit&#xe9; rang 4" class="rang-titre">
+            <button type="roll" name="roll_v3_r4" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_3_nom} (Rang 4)}} {{capacite=@{voie_3_titre_4}}} {{desc=@{voie_3_desc_4}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_3_desc_4" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div><div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_3_rang_5" value="1" title="Acquis">
+            <span class="rang-num">5</span>
+            <input type="text" name="attr_voie_3_titre_5" placeholder="Capacit&#xe9; rang 5" class="rang-titre">
+            <button type="roll" name="roll_v3_r5" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_3_nom} (Rang 5)}} {{capacite=@{voie_3_titre_5}}} {{desc=@{voie_3_desc_5}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_3_desc_5" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div>
+  </div>
+</div><div class="voie-card">
+  <div class="voie-header">
+    <span class="voie-num">V4</span>
+    <input type="text" name="attr_voie_4_nom" placeholder="Nom de la voie...">
+  </div>
+
+  <div class="voie-rangs">
+    <div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_4_rang_1" value="1" title="Acquis">
+            <span class="rang-num">1</span>
+            <input type="text" name="attr_voie_4_titre_1" placeholder="Capacit&#xe9; rang 1" class="rang-titre">
+            <button type="roll" name="roll_v4_r1" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_4_nom} (Rang 1)}} {{capacite=@{voie_4_titre_1}}} {{desc=@{voie_4_desc_1}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_4_desc_1" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div><div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_4_rang_2" value="1" title="Acquis">
+            <span class="rang-num">2</span>
+            <input type="text" name="attr_voie_4_titre_2" placeholder="Capacit&#xe9; rang 2" class="rang-titre">
+            <button type="roll" name="roll_v4_r2" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_4_nom} (Rang 2)}} {{capacite=@{voie_4_titre_2}}} {{desc=@{voie_4_desc_2}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_4_desc_2" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div><div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_4_rang_3" value="1" title="Acquis">
+            <span class="rang-num">3</span>
+            <input type="text" name="attr_voie_4_titre_3" placeholder="Capacit&#xe9; rang 3" class="rang-titre">
+            <button type="roll" name="roll_v4_r3" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_4_nom} (Rang 3)}} {{capacite=@{voie_4_titre_3}}} {{desc=@{voie_4_desc_3}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_4_desc_3" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div><div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_4_rang_4" value="1" title="Acquis">
+            <span class="rang-num">4</span>
+            <input type="text" name="attr_voie_4_titre_4" placeholder="Capacit&#xe9; rang 4" class="rang-titre">
+            <button type="roll" name="roll_v4_r4" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_4_nom} (Rang 4)}} {{capacite=@{voie_4_titre_4}}} {{desc=@{voie_4_desc_4}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_4_desc_4" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div><div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_4_rang_5" value="1" title="Acquis">
+            <span class="rang-num">5</span>
+            <input type="text" name="attr_voie_4_titre_5" placeholder="Capacit&#xe9; rang 5" class="rang-titre">
+            <button type="roll" name="roll_v4_r5" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_4_nom} (Rang 5)}} {{capacite=@{voie_4_titre_5}}} {{desc=@{voie_4_desc_5}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_4_desc_5" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div>
+  </div>
+</div><div class="voie-card">
+  <div class="voie-header">
+    <span class="voie-num">V5</span>
+    <input type="text" name="attr_voie_5_nom" placeholder="Nom de la voie...">
+  </div>
+
+  <div class="voie-rangs">
+    <div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_5_rang_1" value="1" title="Acquis">
+            <span class="rang-num">1</span>
+            <input type="text" name="attr_voie_5_titre_1" placeholder="Capacit&#xe9; rang 1" class="rang-titre">
+            <button type="roll" name="roll_v5_r1" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_5_nom} (Rang 1)}} {{capacite=@{voie_5_titre_1}}} {{desc=@{voie_5_desc_1}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_5_desc_1" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div><div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_5_rang_2" value="1" title="Acquis">
+            <span class="rang-num">2</span>
+            <input type="text" name="attr_voie_5_titre_2" placeholder="Capacit&#xe9; rang 2" class="rang-titre">
+            <button type="roll" name="roll_v5_r2" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_5_nom} (Rang 2)}} {{capacite=@{voie_5_titre_2}}} {{desc=@{voie_5_desc_2}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_5_desc_2" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div><div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_5_rang_3" value="1" title="Acquis">
+            <span class="rang-num">3</span>
+            <input type="text" name="attr_voie_5_titre_3" placeholder="Capacit&#xe9; rang 3" class="rang-titre">
+            <button type="roll" name="roll_v5_r3" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_5_nom} (Rang 3)}} {{capacite=@{voie_5_titre_3}}} {{desc=@{voie_5_desc_3}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_5_desc_3" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div><div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_5_rang_4" value="1" title="Acquis">
+            <span class="rang-num">4</span>
+            <input type="text" name="attr_voie_5_titre_4" placeholder="Capacit&#xe9; rang 4" class="rang-titre">
+            <button type="roll" name="roll_v5_r4" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_5_nom} (Rang 4)}} {{capacite=@{voie_5_titre_4}}} {{desc=@{voie_5_desc_4}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_5_desc_4" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div><div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_5_rang_5" value="1" title="Acquis">
+            <span class="rang-num">5</span>
+            <input type="text" name="attr_voie_5_titre_5" placeholder="Capacit&#xe9; rang 5" class="rang-titre">
+            <button type="roll" name="roll_v5_r5" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_5_nom} (Rang 5)}} {{capacite=@{voie_5_titre_5}}} {{desc=@{voie_5_desc_5}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_5_desc_5" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div>
+  </div>
+</div><div class="voie-card">
+  <div class="voie-header">
+    <span class="voie-num">V6</span>
+    <input type="text" name="attr_voie_6_nom" placeholder="Nom de la voie...">
+  </div>
+
+  <div class="voie-rangs">
+    <div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_6_rang_1" value="1" title="Acquis">
+            <span class="rang-num">1</span>
+            <input type="text" name="attr_voie_6_titre_1" placeholder="Capacit&#xe9; rang 1" class="rang-titre">
+            <button type="roll" name="roll_v6_r1" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_6_nom} (Rang 1)}} {{capacite=@{voie_6_titre_1}}} {{desc=@{voie_6_desc_1}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_6_desc_1" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div><div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_6_rang_2" value="1" title="Acquis">
+            <span class="rang-num">2</span>
+            <input type="text" name="attr_voie_6_titre_2" placeholder="Capacit&#xe9; rang 2" class="rang-titre">
+            <button type="roll" name="roll_v6_r2" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_6_nom} (Rang 2)}} {{capacite=@{voie_6_titre_2}}} {{desc=@{voie_6_desc_2}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_6_desc_2" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div><div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_6_rang_3" value="1" title="Acquis">
+            <span class="rang-num">3</span>
+            <input type="text" name="attr_voie_6_titre_3" placeholder="Capacit&#xe9; rang 3" class="rang-titre">
+            <button type="roll" name="roll_v6_r3" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_6_nom} (Rang 3)}} {{capacite=@{voie_6_titre_3}}} {{desc=@{voie_6_desc_3}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_6_desc_3" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div><div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_6_rang_4" value="1" title="Acquis">
+            <span class="rang-num">4</span>
+            <input type="text" name="attr_voie_6_titre_4" placeholder="Capacit&#xe9; rang 4" class="rang-titre">
+            <button type="roll" name="roll_v6_r4" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_6_nom} (Rang 4)}} {{capacite=@{voie_6_titre_4}}} {{desc=@{voie_6_desc_4}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_6_desc_4" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div><div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_6_rang_5" value="1" title="Acquis">
+            <span class="rang-num">5</span>
+            <input type="text" name="attr_voie_6_titre_5" placeholder="Capacit&#xe9; rang 5" class="rang-titre">
+            <button type="roll" name="roll_v6_r5" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_6_nom} (Rang 5)}} {{capacite=@{voie_6_titre_5}}} {{desc=@{voie_6_desc_5}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_6_desc_5" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div>
+  </div>
+</div><div class="voie-card">
+  <div class="voie-header">
+    <span class="voie-num">V7</span>
+    <input type="text" name="attr_voie_7_nom" placeholder="Nom de la voie...">
+  </div>
+
+  <div class="voie-rangs">
+    <div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_7_rang_1" value="1" title="Acquis">
+            <span class="rang-num">1</span>
+            <input type="text" name="attr_voie_7_titre_1" placeholder="Capacit&#xe9; rang 1" class="rang-titre">
+            <button type="roll" name="roll_v7_r1" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_7_nom} (Rang 1)}} {{capacite=@{voie_7_titre_1}}} {{desc=@{voie_7_desc_1}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_7_desc_1" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div><div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_7_rang_2" value="1" title="Acquis">
+            <span class="rang-num">2</span>
+            <input type="text" name="attr_voie_7_titre_2" placeholder="Capacit&#xe9; rang 2" class="rang-titre">
+            <button type="roll" name="roll_v7_r2" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_7_nom} (Rang 2)}} {{capacite=@{voie_7_titre_2}}} {{desc=@{voie_7_desc_2}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_7_desc_2" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div><div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_7_rang_3" value="1" title="Acquis">
+            <span class="rang-num">3</span>
+            <input type="text" name="attr_voie_7_titre_3" placeholder="Capacit&#xe9; rang 3" class="rang-titre">
+            <button type="roll" name="roll_v7_r3" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_7_nom} (Rang 3)}} {{capacite=@{voie_7_titre_3}}} {{desc=@{voie_7_desc_3}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_7_desc_3" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div><div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_7_rang_4" value="1" title="Acquis">
+            <span class="rang-num">4</span>
+            <input type="text" name="attr_voie_7_titre_4" placeholder="Capacit&#xe9; rang 4" class="rang-titre">
+            <button type="roll" name="roll_v7_r4" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_7_nom} (Rang 4)}} {{capacite=@{voie_7_titre_4}}} {{desc=@{voie_7_desc_4}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_7_desc_4" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div><div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_7_rang_5" value="1" title="Acquis">
+            <span class="rang-num">5</span>
+            <input type="text" name="attr_voie_7_titre_5" placeholder="Capacit&#xe9; rang 5" class="rang-titre">
+            <button type="roll" name="roll_v7_r5" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_7_nom} (Rang 5)}} {{capacite=@{voie_7_titre_5}}} {{desc=@{voie_7_desc_5}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_7_desc_5" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div>
+  </div>
+</div><div class="voie-card">
+  <div class="voie-header">
+    <span class="voie-num">V8</span>
+    <input type="text" name="attr_voie_8_nom" placeholder="Nom de la voie...">
+  </div>
+
+  <div class="voie-rangs">
+    <div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_8_rang_1" value="1" title="Acquis">
+            <span class="rang-num">1</span>
+            <input type="text" name="attr_voie_8_titre_1" placeholder="Capacit&#xe9; rang 1" class="rang-titre">
+            <button type="roll" name="roll_v8_r1" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_8_nom} (Rang 1)}} {{capacite=@{voie_8_titre_1}}} {{desc=@{voie_8_desc_1}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_8_desc_1" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div><div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_8_rang_2" value="1" title="Acquis">
+            <span class="rang-num">2</span>
+            <input type="text" name="attr_voie_8_titre_2" placeholder="Capacit&#xe9; rang 2" class="rang-titre">
+            <button type="roll" name="roll_v8_r2" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_8_nom} (Rang 2)}} {{capacite=@{voie_8_titre_2}}} {{desc=@{voie_8_desc_2}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_8_desc_2" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div><div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_8_rang_3" value="1" title="Acquis">
+            <span class="rang-num">3</span>
+            <input type="text" name="attr_voie_8_titre_3" placeholder="Capacit&#xe9; rang 3" class="rang-titre">
+            <button type="roll" name="roll_v8_r3" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_8_nom} (Rang 3)}} {{capacite=@{voie_8_titre_3}}} {{desc=@{voie_8_desc_3}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_8_desc_3" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div><div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_8_rang_4" value="1" title="Acquis">
+            <span class="rang-num">4</span>
+            <input type="text" name="attr_voie_8_titre_4" placeholder="Capacit&#xe9; rang 4" class="rang-titre">
+            <button type="roll" name="roll_v8_r4" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_8_nom} (Rang 4)}} {{capacite=@{voie_8_titre_4}}} {{desc=@{voie_8_desc_4}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_8_desc_4" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div><div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_8_rang_5" value="1" title="Acquis">
+            <span class="rang-num">5</span>
+            <input type="text" name="attr_voie_8_titre_5" placeholder="Capacit&#xe9; rang 5" class="rang-titre">
+            <button type="roll" name="roll_v8_r5" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_8_nom} (Rang 5)}} {{capacite=@{voie_8_titre_5}}} {{desc=@{voie_8_desc_5}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_8_desc_5" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div>
+  </div>
+</div><div class="voie-card">
+  <div class="voie-header">
+    <span class="voie-num">V9</span>
+    <input type="text" name="attr_voie_9_nom" placeholder="Nom de la voie...">
+  </div>
+
+  <div class="voie-rangs">
+    <div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_9_rang_1" value="1" title="Acquis">
+            <span class="rang-num">1</span>
+            <input type="text" name="attr_voie_9_titre_1" placeholder="Capacit&#xe9; rang 1" class="rang-titre">
+            <button type="roll" name="roll_v9_r1" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_9_nom} (Rang 1)}} {{capacite=@{voie_9_titre_1}}} {{desc=@{voie_9_desc_1}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_9_desc_1" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div><div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_9_rang_2" value="1" title="Acquis">
+            <span class="rang-num">2</span>
+            <input type="text" name="attr_voie_9_titre_2" placeholder="Capacit&#xe9; rang 2" class="rang-titre">
+            <button type="roll" name="roll_v9_r2" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_9_nom} (Rang 2)}} {{capacite=@{voie_9_titre_2}}} {{desc=@{voie_9_desc_2}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_9_desc_2" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div><div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_9_rang_3" value="1" title="Acquis">
+            <span class="rang-num">3</span>
+            <input type="text" name="attr_voie_9_titre_3" placeholder="Capacit&#xe9; rang 3" class="rang-titre">
+            <button type="roll" name="roll_v9_r3" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_9_nom} (Rang 3)}} {{capacite=@{voie_9_titre_3}}} {{desc=@{voie_9_desc_3}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_9_desc_3" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div><div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_9_rang_4" value="1" title="Acquis">
+            <span class="rang-num">4</span>
+            <input type="text" name="attr_voie_9_titre_4" placeholder="Capacit&#xe9; rang 4" class="rang-titre">
+            <button type="roll" name="roll_v9_r4" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_9_nom} (Rang 4)}} {{capacite=@{voie_9_titre_4}}} {{desc=@{voie_9_desc_4}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_9_desc_4" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div><div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name="attr_voie_9_rang_5" value="1" title="Acquis">
+            <span class="rang-num">5</span>
+            <input type="text" name="attr_voie_9_titre_5" placeholder="Capacit&#xe9; rang 5" class="rang-titre">
+            <button type="roll" name="roll_v9_r5" value="&#38;{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_9_nom} (Rang 5)}} {{capacite=@{voie_9_titre_5}}} {{desc=@{voie_9_desc_5}}}" title="Afficher dans le chat">&#x1f4ac;</button>
+          </div>
+          <textarea name="attr_voie_9_desc_5" placeholder="Description de la capacit&#xe9;..." rows="2"></textarea>
+        </div>
+  </div>
+</div>
+</div>
+  </div>
+
+  <div class="tab-panel panel-equipement">
+    <div class="panel">
+  <h3>&#xc9;quipement & Mat&#xe9;riel</h3>
+  <fieldset class="repeating_equipement">
+    <div class="equip-row">
+      <input type="number" name="attr_eq-qte" value="1" min="0" class="eq-qte" title="Quantit&#xe9;">
+      <input type="text" name="attr_eq-nom" placeholder="Nom de l'objet..." class="eq-nom">
+      <input type="text" name="attr_eq-notes" placeholder="D&#xe9;tails, encombrement, notes..." class="eq-notes">
+    </div>
+  </fieldset>
+</div>
+  </div>
+
+</div>
+
+<rolltemplate class="sheet-rolltemplate-coc2">
+  <div class="sheet-tpl-container">
+    <div class="sheet-tpl-header">
+      <div class="sheet-tpl-title">{{title}}</div>
+      {{#subtitle}}
+        <div class="sheet-tpl-subtitle">{{subtitle}}</div>
+      {{/subtitle}}
+    </div>
+
+    <div class="sheet-tpl-body">
+      {{#roll}}
+        <div class="sheet-tpl-row">
+          <span class="sheet-tpl-label">R&#xe9;sultat :</span>
+          <span class="sheet-tpl-value">{{roll}}</span>
+        </div>
+      {{/roll}}
+
+      {{#degats}}
+        <div class="sheet-tpl-row">
+          <span class="sheet-tpl-label">D&#xe9;g&#xe2;ts :</span>
+          <span class="sheet-tpl-value">{{degats}}</span>
+        </div>
+      {{/degats}}
+
+      {{#capacite}}
+        <div class="sheet-tpl-capacite">{{capacite}}</div>
+      {{/capacite}}
+
+      {{#desc}}
+        <div class="sheet-tpl-desc">{{desc}}</div>
+      {{/desc}}
+    </div>
+  </div>
+</rolltemplate>
+
+<script type="text/worker">
+"use strict";
+(() => {
+  // src/data/coc2e.ts
+  var CARACTERISTIQUES = [
+    { key: "agi", abbr: "AGI", name: "Agilit\xE9" },
+    { key: "con", abbr: "CON", name: "Constitution" },
+    { key: "for", abbr: "FOR", name: "Force" },
+    { key: "per", abbr: "PER", name: "Perception" },
+    { key: "cha", abbr: "CHA", name: "Charisme" },
+    { key: "int", abbr: "INT", name: "Intelligence" },
+    { key: "vol", abbr: "VOL", name: "Volont\xE9" }
+  ];
+  var TABS = [
+    { key: "caracteristiques", label: "Caract\xE9ristiques" },
+    { key: "capacites", label: "Capacit\xE9s" },
+    { key: "equipement", label: "\xC9quipement" }
+  ];
+  var PALIERS_SANTE = [
+    { key: "indemne", threshold: 0, label: "Indemne (0\u20134)", malus: 0 },
+    { key: "contusionne", threshold: 5, label: "Contusionn\xE9 (5\u20139)", malus: -1 },
+    { key: "affaibli", threshold: 10, label: "Affaibli (10\u201314)", malus: -3 },
+    { key: "blesse", threshold: 15, label: "Bless\xE9 (15\u201319)", malus: -5 },
+    { key: "mourant", threshold: 20, label: "Mourant (20)", malus: -10 }
+  ];
+  var CARACS_PHYSIQUES = ["for", "agi", "con", "per"];
+
+  // src/workers/utils.ts
+  function restoreCharId(targetId) {
+    const previousId = getActiveCharacterId();
+    const payload = { id: "0", type: "setActiveCharacter", data: targetId };
+    if (typeof self.dispatchEvent === "function") {
+      const evt = new CustomEvent("message");
+      evt.data = payload;
+      self.dispatchEvent(evt);
+    } else if (typeof self.onmessage === "function") {
+      self.onmessage({ data: payload });
+    }
+    return previousId;
+  }
+  function getAttrsAsync(keys) {
+    const charId = getActiveCharacterId();
+    let priorId = "";
+    return new Promise((resolve, reject) => {
+      priorId = restoreCharId(charId);
+      try {
+        getAttrs(keys, resolve);
+      } catch (err) {
+        reject(err);
+      }
+    }).finally(() => restoreCharId(priorId));
+  }
+  function getSectionIDsAsync(sectionName) {
+    const charId = getActiveCharacterId();
+    let priorId = "";
+    return new Promise((resolve, reject) => {
+      priorId = restoreCharId(charId);
+      try {
+        getSectionIDs(sectionName, (idArray) => {
+          resolve(idArray);
+        });
+      } catch (err) {
+        reject(err);
+      }
+    }).finally(() => {
+      restoreCharId(priorId);
+    });
+  }
+  function toInt(val, fallback = 0) {
+    const parsed = parseInt(String(val ?? ""), 10);
+    return Number.isNaN(parsed) ? fallback : parsed;
+  }
+  function toStr(val, fallback = "") {
+    return val || fallback;
+  }
+  function rptAttr(section, name, rowId = "") {
+    const repeat = ["repeating", toStr(section), toStr(name)];
+    if (toStr(rowId) !== "")
+      repeat.splice(2, 0, rowId);
+    if (!name)
+      repeat.pop();
+    return repeat.join("_");
+  }
+  async function getRepeatingRowsAsync(sectionName, fieldNames) {
+    const rowIds = await getSectionIDsAsync(sectionName);
+    if (rowIds.length === 0) return [];
+    const allAttrs = rowIds.flatMap(
+      (id) => fieldNames.map((field) => rptAttr(sectionName, field, id))
+    );
+    const values = await getAttrsAsync(allAttrs);
+    return rowIds.map((rowId) => {
+      const fieldsData = {};
+      fieldNames.forEach((field) => {
+        fieldsData[field] = values[rptAttr(sectionName, field, rowId)] ?? "";
+      });
+      return { rowId, ...fieldsData };
+    });
+  }
+
+  // src/workers/rolls.ts
+  function rollDice(options) {
+    const {
+      subtitle,
+      baseBonus,
+      bonusLabel,
+      applyHealthPenalty = true,
+      damage,
+      useTracker = false,
+      askModifier = true
+    } = options;
+    getAttrs(["character_name", "mode_de", "malus_sante"], (values) => {
+      const charName = values.character_name || "Personnage";
+      const diceExpr = values.mode_de || "1d20";
+      const modeSuffix = diceExpr === "2d20kh1" ? " (D\xE9 bonus)" : diceExpr === "2d20kl1" ? " (D\xE9 malus)" : "";
+      const terms = [diceExpr, `${baseBonus}[${bonusLabel}]`];
+      if (applyHealthPenalty) {
+        const healthPenalty = toInt(values.malus_sante);
+        if (healthPenalty !== 0) {
+          terms.push(`${healthPenalty}[Sant\xE9]`);
+        }
+      }
+      if (askModifier) {
+        terms.push("?{Modificateur|0}[Mod.]");
+      }
+      const trackerSuffix = useTracker ? " &{tracker}" : "";
+      const damageBlock = damage ? ` {{degats=[[${damage}]]}}` : "";
+      const rollFormula = `&{template:coc2} {{title=${charName}}} {{subtitle=${subtitle}${modeSuffix}}} {{roll=[[${terms.join(" + ")}${trackerSuffix}]]}}${damageBlock}`;
+      startRoll(rollFormula, (results) => {
+        finishRoll(results.rollId);
+      });
+    });
+  }
+
+  // src/workers/stats.ts
+  function updateStatTotal(statKey) {
+    const baseAttr = `${statKey}_base`;
+    const buffAttr = `${statKey}_buff`;
+    getAttrs([baseAttr, buffAttr], (values) => {
+      const baseVal = toInt(values[baseAttr], 0);
+      const buffVal = toInt(values[buffAttr], 0);
+      setAttrs({
+        [statKey]: baseVal + buffVal
+      });
+    });
+  }
+  CARACTERISTIQUES.forEach(({ key }) => {
+    on(`change:${key}_base change:${key}_buff`, () => {
+      updateStatTotal(key);
+    });
+  });
+  on("sheet:opened", () => {
+    CARACTERISTIQUES.forEach(({ key }) => {
+      updateStatTotal(key);
+    });
+  });
+
+  // src/workers/combat.ts
+  async function updateCombatStats() {
+    const values = await getAttrsAsync([
+      "for",
+      "agi",
+      "int",
+      "per",
+      "init_buff",
+      "atc_buff",
+      "atd_buff",
+      "def_buff",
+      "malus_sante"
+    ]);
+    const str = toInt(values.for);
+    const agi = toInt(values.agi);
+    const int = toInt(values.int);
+    const per = toInt(values.per);
+    const healthPenalty = toInt(values.malus_sante);
+    const initBase = 10 + int + per;
+    const initTotal = initBase + toInt(values.init_buff) + healthPenalty;
+    const atcBase = str;
+    const atcTotal = atcBase + toInt(values.atc_buff) + healthPenalty;
+    const atdBase = agi;
+    const atdTotal = atdBase + toInt(values.atd_buff) + healthPenalty;
+    const defBase = 10 + agi + per;
+    const defTotal = defBase + toInt(values.def_buff) + healthPenalty;
+    setAttrs({
+      init_base: initBase,
+      init: initTotal,
+      atc_base: atcBase,
+      atc: atcTotal,
+      atd_base: atdBase,
+      atd: atdTotal,
+      def_base: defBase,
+      def: defTotal
+    });
+  }
+  on(
+    "change:for change:agi change:int change:per change:init_buff change:atc_buff change:atd_buff change:def_buff change:malus_sante",
+    () => {
+      void updateCombatStats();
+    }
+  );
+  on("sheet:opened", () => {
+    void updateCombatStats();
+  });
+  on("clicked:roll_init", async () => {
+    const values = await getAttrsAsync(["character_name", "init"]);
+    const charName = values.character_name || "Personnage";
+    const initVal = toInt(values.init, 10);
+    const rollFormula = `&{template:coc2} {{title=${charName}}} {{subtitle=Initiative}} {{roll=[[${initVal}[Initiative] &{tracker}]]}}`;
+    startRoll(rollFormula, (results) => {
+      finishRoll(results.rollId);
+    });
+  });
+  on("clicked:roll_atc", async () => {
+    const values = await getAttrsAsync(["atc"]);
+    rollDice({
+      subtitle: "Attaque au contact (ATC)",
+      baseBonus: toInt(values.atc),
+      bonusLabel: "ATC"
+    });
+  });
+  on("clicked:roll_atd", async () => {
+    const values = await getAttrsAsync(["atd"]);
+    rollDice({
+      subtitle: "Attaque \xE0 distance (ATD)",
+      baseBonus: toInt(values.atd),
+      bonusLabel: "ATD"
+    });
+  });
+
+  // src/workers/health.ts
+  async function syncHealthState(forcedWounds) {
+    const wounds = forcedWounds !== void 0 ? forcedWounds : Math.max(0, Math.min(20, toInt((await getAttrsAsync(["blessures"])).blessures, 0)));
+    let activeTier = PALIERS_SANTE[0];
+    for (const tier of PALIERS_SANTE) {
+      if (wounds >= tier.threshold) {
+        activeTier = tier;
+      }
+    }
+    setAttrs({
+      blessures: wounds,
+      etat_sante: activeTier.key,
+      malus_sante: activeTier.malus
+    });
+  }
+  on("change:blessures", (eventInfo) => {
+    if (eventInfo.sourceType === "player") {
+      void syncHealthState();
+    }
+  });
+  Array.from({ length: 21 }, (_, idx) => {
+    on(`clicked:set_wounds_${idx}`, () => {
+      void syncHealthState(idx);
+    });
+  });
+  PALIERS_SANTE.forEach((tier) => {
+    on(`clicked:set_health_${tier.key}`, () => {
+      void syncHealthState(tier.threshold);
+    });
+  });
+  async function updateHealingCapacity() {
+    const values = await getAttrsAsync(["con"]);
+    const conVal = toInt(values.con, 0);
+    setAttrs({
+      cg: 3 + conVal
+    });
+  }
+  on("change:con", () => {
+    void updateHealingCapacity();
+  });
+  on("sheet:opened", () => {
+    void syncHealthState();
+    void updateHealingCapacity();
+  });
+
+  // src/workers/traits.ts
+  var MAX_ADVANTAGE_POINTS = 5;
+  async function updateTraitsBalance() {
+    const rows = await getRepeatingRowsAsync("avantages", ["av-cout"]);
+    let positivePoints = 0;
+    let netBalance = 0;
+    for (const row of rows) {
+      const cost = toInt(row["av-cout"], 0);
+      if (cost > 0) {
+        positivePoints += cost;
+      }
+      netBalance += cost;
+    }
+    let balanceStatus = "ok";
+    if (positivePoints > MAX_ADVANTAGE_POINTS) {
+      balanceStatus = "depassement";
+    } else if (netBalance !== 0) {
+      balanceStatus = "desequilibre";
+    }
+    setAttrs({
+      av_points_positifs: positivePoints,
+      av_solde: netBalance,
+      av_equilibre: balanceStatus
+    });
+  }
+  on("change:repeating_avantages:av-cout remove:repeating_avantages", () => {
+    void updateTraitsBalance();
+  });
+  on("sheet:opened", () => {
+    void updateTraitsBalance();
+  });
+  on("clicked:repeating_avantages:avantage-btn", async (eventInfo) => {
+    const rowPrefix = eventInfo.sourceAttribute.replace(/_avantage-btn$/, "");
+    const values = await getAttrsAsync([
+      "character_name",
+      `${rowPrefix}_av-nom`,
+      `${rowPrefix}_av-cout`,
+      `${rowPrefix}_av-effet`
+    ]);
+    const charName = values.character_name || "Personnage";
+    const traitName = values[`${rowPrefix}_av-nom`] || "Trait distinctif";
+    const cost = toInt(values[`${rowPrefix}_av-cout`], 0);
+    const effect = values[`${rowPrefix}_av-effet`] || "";
+    const formattedCost = cost > 0 ? `+${cost}` : `${cost}`;
+    const kindLabel = cost > 0 ? "Avantage" : "D\xE9savantage";
+    const rollFormula = `&{template:coc2} {{title=${charName}}} {{subtitle=${kindLabel} (${formattedCost} pt) : ${traitName}}} {{desc=${effect}}}`;
+    startRoll(rollFormula, (results) => {
+      finishRoll(results.rollId);
+    });
+  });
+
+  // src/workers/index.ts
+  TABS.forEach(({ key }) => {
+    on(`clicked:tab_${key}`, () => {
+      setAttrs({ tab: key });
+    });
+  });
+  CARACTERISTIQUES.forEach(({ key, name }) => {
+    on(`clicked:roll_${key}`, () => {
+      getAttrs([key], (values) => {
+        rollDice({
+          subtitle: `Test de ${name}`,
+          baseBonus: toInt(values[key]),
+          bonusLabel: name,
+          applyHealthPenalty: CARACS_PHYSIQUES.includes(key)
+        });
+      });
+    });
+  });
+})();
+
+</script>

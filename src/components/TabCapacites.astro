@@ -1,0 +1,20 @@
+---
+// src/components/TabCapacites.astro
+import VoieCard from './VoieCard.astro';
+
+const VOIES = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
+---
+
+<div class="voies-grid">
+  {VOIES.map((v) => (
+    <VoieCard voieIndex={v} />
+  ))}
+</div>
+
+<style is:global lang="scss">
+  .voies-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+</style>

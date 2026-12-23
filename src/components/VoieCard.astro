@@ -1,0 +1,108 @@
+---
+// src/components/VoieCard.astro
+interface Props {
+  voieIndex: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+}
+
+const { voieIndex } = Astro.props;
+const RANGS = [1, 2, 3, 4, 5] as const;
+---
+
+<div class="voie-card">
+  <div class="voie-header">
+    <span class="voie-num">V{voieIndex}</span>
+    <input type="text" name={`attr_voie_${voieIndex}_nom`} placeholder="Nom de la voie..." />
+  </div>
+
+  <div class="voie-rangs">
+    {RANGS.map((r) => {
+      const macro = `&{template:coc2} {{title=@{character_name}}} {{subtitle=@{voie_${voieIndex}_nom} (Rang ${r})}} {{capacite=@{voie_${voieIndex}_titre_${r}}}} {{desc=@{voie_${voieIndex}_desc_${r}}}}`;
+
+      return (
+        <div class="rang-bloc">
+          <div class="rang-top">
+            <input type="checkbox" name={`attr_voie_${voieIndex}_rang_${r}`} value="1" title="Acquis" />
+            <span class="rang-num">{r}</span>
+            <input type="text" name={`attr_voie_${voieIndex}_titre_${r}`} placeholder={`Capacité rang ${r}`} class="rang-titre" />
+            <button type="roll" name={`roll_v${voieIndex}_r${r}`} value={macro} title="Afficher dans le chat">💬</button>
+          </div>
+          <textarea name={`attr_voie_${voieIndex}_desc_${r}`} placeholder="Description de la capacité..." rows="2"></textarea>
+        </div>
+      );
+    })}
+  </div>
+</div>
+
+<style is:global lang="scss">
+  .voie-card {
+    border: 1px solid var(--color-primary);
+    border-radius: 4px;
+    background: var(--color-bg-card);
+    padding: 6px;
+  }
+
+  .voie-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-bottom: 2px solid var(--color-primary);
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+
+    .voie-num {
+      background: var(--color-primary);
+      color: var(--color-bg-card);
+      font-weight: 800;
+      font-size: 0.8em;
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+
+    input {
+      flex: 1;
+      border: none;
+      font-weight: 700;
+      font-size: 0.95em;
+      color: var(--color-text);
+    }
+  }
+
+  .rang-bloc {
+    margin-bottom: 6px;
+    padding-bottom: 4px;
+    border-bottom: 1px dashed var(--color-border);
+
+    &:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 3px;
+      font-size: 0.82em;
+      resize: vertical;
+      border: 1px solid var(--color-border);
+      border-radius: 3px;
+    }
+  }
+
+  .rang-top {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    .rang-num {
+      font-weight: 700;
+      font-size: 0.85em;
+      color: var(--color-text-muted);
+    }
+
+    .rang-titre {
+      flex: 1;
+      font-weight: 600;
+      font-size: 0.88em;
+    }
+  }
+</style>

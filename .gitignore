@@ -1,0 +1,27 @@
+# Dépendances Node
+node_modules/
+
+# Fichiers générés par Astro et le build Roll20
+dist/
+.astro/
+
+# Journaux et caches
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm/
+*.tsbuildinfo
+
+# Fichiers système & éditeurs
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+
+# Variables d'environnement locales
+.env
+.env.*
+!.env.example

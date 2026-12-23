@@ -1,0 +1,145 @@
+---
+// src/pages/index.astro
+import Hidden from '../components/Hidden.astro';
+import Header from '../components/Header.astro';
+import DiceModeSelector from '../components/DiceModeSelector.astro';
+import { TABS } from '../data/coc2e';
+import TabCaracteristiques from '../components/TabCaracs.astro';
+import TabCapacites from '../components/TabCapacites.astro';
+import TabEquipement from '../components/TabEquipement.astro';
+import RollTemplate from '../components/RollTemplates.astro';
+---
+
+<div class="coc2">
+  <Hidden />
+  
+  <Header />
+
+  <DiceModeSelector />
+
+  <input type="hidden" class="tab-state" name="attr_tab" value="caracteristiques" />
+
+  <nav class="tabs-nav">
+    {TABS.map((t) => (
+      <button type="action" name={`act_tab_${t.key}`} class={`tab-btn btn-${t.key}`}>
+        {t.label}
+      </button>
+    ))}
+  </nav>
+
+  <div class="tab-panel panel-caracteristiques">
+    <TabCaracteristiques />
+  </div>
+
+  <div class="tab-panel panel-capacites">
+    <TabCapacites />
+  </div>
+
+  <div class="tab-panel panel-equipement">
+    <TabEquipement />
+  </div>
+
+</div>
+
+<RollTemplate />
+
+
+<style is:global lang="scss">
+  .coc2,
+  .sheet-rolltemplate-coc2 {
+    /* Polices */
+    --font-main: 'Montserrat', sans-serif;
+
+    /* Palette principale COC 2e (Prune) */
+    --color-primary: #421d3c;
+    --color-primary-hover: #592851;
+    --color-primary-dark: #2a1126;
+
+    /* Surfaces & Bordures */
+    --color-bg-card: #ffffff;
+    --color-bg-subtle: #f5eff4;
+    --color-border: #c8b5c5;
+    --color-text: #2a1126;
+    --color-text-muted: #6b4c66;
+
+    /* États fonctionnels (Dé bonus / malus / Santé) */
+    --color-success: #15803d;
+    --color-danger: #b91c1c;
+    --color-danger-bg: #fee2e2;
+
+    font-family: var(--font-main);
+    color: var(--color-text);
+  }
+
+  /* Classe utilitaire Material Icons (compatible fiche + RollTemplate) */
+  .material-icons,
+  .sheet-material-icons {
+    font-family: 'Material Icons';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 18px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    vertical-align: middle;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+  }
+
+  .coc2 {
+    min-width: 840px;
+    
+    input, 
+    select, 
+    textarea, 
+    button {
+      font-family: inherit;
+    }
+  }
+
+  .tabs-nav {
+    display: flex;
+    gap: 4px;
+    border-bottom: 2px solid var(--color-primary);
+    margin-bottom: 10px;
+  }
+
+  .tab-btn {
+    padding: 7px 16px;
+    background: var(--color-bg-subtle);
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    border-bottom: none;
+    border-radius: 4px 4px 0 0;
+    font-weight: 700;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &:hover {
+      background: var(--color-primary-hover);
+      color: var(--color-bg-card);
+    }
+  }
+
+  .tab-state[value="caracteristiques"] ~ .tabs-nav .btn-caracteristiques,
+  .tab-state[value="capacites"] ~ .tabs-nav .btn-capacites,
+  .tab-state[value="equipement"] ~ .tabs-nav .btn-equipement {
+    background: var(--color-primary);
+    color: var(--color-bg-card);
+  }
+
+  .tab-panel {
+    display: none;
+  }
+
+  .tab-state[value="caracteristiques"] ~ .panel-caracteristiques,
+  .tab-state[value="capacites"] ~ .panel-capacites,
+  .tab-state[value="equipement"] ~ .panel-equipement {
+    display: block;
+  }
+</style>

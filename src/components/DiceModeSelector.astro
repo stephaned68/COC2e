@@ -1,0 +1,100 @@
+---
+// src/components/DiceModeSelector.astro
+import { MODES_DE } from '../data/coc2e';
+---
+
+<div class="dice-mode-bar">
+  <span class="dice-mode-title">Type de jet :</span>
+  <div class="dice-mode-group">
+    {MODES_DE.map((mode) => (
+      <label class="dice-mode-option">
+        <input
+          type="radio"
+          name="attr_mode_de"
+          value={mode.value}
+          checked={mode.value === '1d20'}
+        />
+        <span class={`dice-mode-btn mode-${mode.value}`}>{mode.label}</span>
+      </label>
+    ))}
+  </div>
+</div>
+
+<style is:global lang="scss">
+  .dice-mode-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--color-bg-subtle);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: 6px 10px;
+    margin-bottom: 10px;
+  }
+
+  .dice-mode-title {
+    font-size: 0.82em;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    white-space: nowrap;
+  }
+
+  .dice-mode-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    flex: 1;
+    border: 1px solid var(--color-primary);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .dice-mode-option {
+    margin: 0;
+    cursor: pointer;
+
+    input[type="radio"] {
+      display: none;
+    }
+
+    .dice-mode-btn {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      text-align: center;
+      padding: 6px 10px;
+      background: var(--color-bg-card);
+      color: var(--color-text);
+      font-size: 0.85em;
+      font-weight: 700;
+      border-right: 1px solid var(--color-border);
+      transition: background-color 0.15s ease, color 0.15s ease;
+
+      &:hover {
+        background: var(--color-bg-subtle);
+      }
+    }
+
+    &:last-child .dice-mode-btn {
+      border-right: none;
+    }
+
+    input[type="radio"]:checked + .mode-2d20kl1 {
+      background: var(--color-danger);
+      color: var(--color-bg-card);
+    }
+
+    input[type="radio"]:checked + .mode-1d20 {
+      background: var(--color-primary);
+      color: var(--color-bg-card);
+    }
+
+    input[type="radio"]:checked + .mode-2d20kh1 {
+      background: var(--color-success);
+      color: var(--color-bg-card);
+    }
+  }
+</style>
+

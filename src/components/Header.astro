@@ -1,0 +1,91 @@
+---
+// src/components/Header.astro
+---
+
+<header class="header">
+  <div class="header-title">
+    <h1>CHRONIQUES OUBLIÉES CONTEMPORAIN 2e</h1>
+  </div>
+
+  <div class="header-fields">
+    <div class="field grow">
+      <label>Nom du personnage</label>
+      <input type="text" name="attr_character_name" placeholder="Nom..." />
+    </div>
+
+    <div class="field grow">
+      <label>Profil(s)</label>
+      <input type="text" name="attr_profil" placeholder="Enquêteur, Soldat..." />
+    </div>
+
+  </div>
+</header>
+
+<style is:global lang="scss">
+  .header {
+    background: var(--color-primary);
+    color: var(--color-bg-card);
+    padding: 10px 12px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 1.15em;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--color-bg-card);
+    }
+  }
+
+  .header-fields {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    label {
+      font-size: 0.72em;
+      text-transform: uppercase;
+      color: var(--color-bg-subtle);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    input,
+    select {
+      background: var(--color-bg-card);
+      color: var(--color-text);
+      border: 1px solid var(--color-primary-dark);
+      border-radius: 3px;
+      padding: 4px 6px;
+      font-weight: 600;
+    }
+  }
+
+  .grow {
+    flex: 1;
+  }
+
+  .short input {
+    width: 50px;
+    text-align: center;
+  }
+
+  .chance-inputs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    input {
+      width: 42px;
+      text-align: center;
+    }
+  }
+</style>
+

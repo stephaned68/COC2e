@@ -1,0 +1,148 @@
+---
+// src/components/StatsGrid.astro
+import { CARACTERISTIQUES } from '../data/coc2e';
+---
+
+<section class="panel stats-panel">
+  <div class="stats-header-row">
+    <span class="col-label">Carac.</span>
+    <span class="col-val" title="Valeur de base">Base</span>
+    <span class="col-val" title="Bonus / Malus temporaires">Buff</span>
+    <span class="col-val" title="Total utilisé pour les tests">Total</span>
+  </div>
+
+  <div class="stats-vertical-list">
+    {CARACTERISTIQUES.map((c) => (
+      <div class="stat-row">
+        <button type="action" class="stat-btn" name={`act_roll_${c.key}`} title={c.name}>
+          {c.abbr}
+        </button>
+
+        <input
+          type="number"
+          name={`attr_${c.key}_base`}
+          value="0"
+          min="-2"
+          max="5"
+          class="stat-base-input"
+        />
+
+        <input type="hidden" class="signed-val" name={`attr_${c.key}_buff`} value="0" />
+        <span name={`attr_${c.key}_buff`} class="stat-span stat-buff"></span>
+
+        <input type="hidden" class="signed-val" name={`attr_${c.key}`} value="0" />
+        <span name={`attr_${c.key}`} class="stat-span stat-total"></span>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style is:global lang="scss">
+  .stats-panel {
+    margin-bottom: 0;
+  }
+
+  .stats-header-row {
+    display: grid;
+    grid-template-columns: 64px 1fr 1fr 1fr;
+    gap: 6px;
+    align-items: center;
+    padding: 0 6px 4px 6px;
+    margin-bottom: 6px;
+    border-bottom: 2px solid var(--color-primary);
+    font-size: 0.75em;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    text-align: center;
+
+    .col-label {
+      text-align: left;
+    }
+  }
+
+  .stats-vertical-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: 64px 1fr 1fr 1fr;
+    gap: 6px;
+    align-items: center;
+    background: var(--color-bg-subtle);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: 4px 6px;
+  }
+
+  .stat-btn {
+    position: relative;
+    background: var(--color-primary);
+    color: var(--color-bg-card);
+    border: none;
+    border-radius: 4px;
+    padding: 6px 4px;
+    cursor: pointer;
+    font-weight: 800;
+    font-size: 0.95em;
+    letter-spacing: 0.04em;
+    text-align: center;
+    box-shadow: 0 2px 0 var(--color-primary-dark), 0 2px 4px rgba(42, 17, 38, 0.25);
+    transition:
+      background-color 0.15s ease,
+      transform 0.1s ease,
+      box-shadow 0.1s ease;
+
+    &:hover {
+      background: var(--color-primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 3px 0 var(--color-primary-dark), 0 4px 8px rgba(42, 17, 38, 0.3);
+    }
+
+    &:active {
+      background: var(--color-primary-dark);
+      transform: translateY(2px);
+      box-shadow: 0 0 0 var(--color-primary-dark), 0 1px 2px rgba(42, 17, 38, 0.2);
+    }
+  }
+
+  .stat-base-input {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.05em;
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+  }
+
+  .stat-span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 26px;
+    border-radius: 3px;
+    font-weight: 700;
+    font-size: 1.05em;
+  }
+
+  .signed-val:not([value="0"]):not([value^="0"]):not([value^="-"]) + .stat-span::before {
+    content: "+";
+  }
+
+  .stat-buff {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: 0.95em;
+  }
+
+  .stat-total {
+    background: var(--color-primary);
+    color: var(--color-bg-card);
+  }
+</style>

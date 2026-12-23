@@ -1,0 +1,12 @@
+---
+// src/components/Hidden.astro
+import { CARACTERISTIQUES } from '../data/coc2e';
+---
+
+<div class="hidden-attributes" style="display: none;">
+  {CARACTERISTIQUES.map((c) => (
+    <>
+      <input type="hidden" name={`attr_${c.key}_buff_list`} value="" />
+    </>
+  ))}
+</div>

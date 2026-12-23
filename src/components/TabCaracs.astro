@@ -1,0 +1,611 @@
+---
+// src/components/TabCaracteristiques.astro
+import StatsGrid from './StatsGrid.astro';
+import { PALIERS_SANTE } from '../data/coc2e';
+---
+
+<div class="tab-caracteristiques">
+  <!-- 1. Ligne du haut : Colonne 1 (Caractéristiques) + Colonne 2 (Combat & Défense) -->
+  <div class="top-two-cols">
+    <StatsGrid />
+    
+    <!-- Bloc Combat & Défense -->
+    <div class="panel combat-panel">
+      <div class="combat-header-row">
+        <span class="col-label">Combat</span>
+        <span class="col-val" title="Valeur calculée depuis les caractéristiques">Base</span>
+        <span class="col-val" title="Bonus de capacités">Buff</span>
+        <span class="col-val" title="Total final">Total</span>
+      </div>
+
+      <div class="combat-list">
+        <!-- 1. INITIATIVE -->
+        <div class="combat-row">
+          <button type="action" class="cbt-btn" name="act_roll_init" title="Envoyer l'Initiative fixe (10 + INT + PER + Buff) au Tracker">
+            INITIATIVE
+          </button>
+          <span name="attr_init_base" class="cbt-span cbt-base"></span>
+
+          <input type="hidden" class="signed-val" name="attr_init_buff" value="0" />
+          <span name="attr_init_buff" class="cbt-span cbt-buff"></span>
+
+          <span name="attr_init" class="cbt-span cbt-total"></span>
+        </div>
+
+        <!-- 2. ATC -->
+        <div class="combat-row">
+          <button type="action" class="cbt-btn" name="act_roll_atc" title="Attaque au Contact (FOR + Buff)">
+            ATC
+          </button>
+          <input type="hidden" class="signed-val" name="attr_atc_base" value="0" />
+          <span name="attr_atc_base" class="cbt-span cbt-base"></span>
+
+          <input type="hidden" class="signed-val" name="attr_atc_buff" value="0" />
+          <span name="attr_atc_buff" class="cbt-span cbt-buff"></span>
+
+          <input type="hidden" class="signed-val" name="attr_atc" value="0" />
+          <span name="attr_atc" class="cbt-span cbt-total"></span>
+        </div>
+
+        <!-- 3. ATD -->
+        <div class="combat-row">
+          <button type="action" class="cbt-btn" name="act_roll_atd" title="Attaque à Distance (AGI + Buff)">
+            ATD
+          </button>
+          <input type="hidden" class="signed-val" name="attr_atd_base" value="0" />
+          <span name="attr_atd_base" class="cbt-span cbt-base"></span>
+
+          <input type="hidden" class="signed-val" name="attr_atd_buff" value="0" />
+          <span name="attr_atd_buff" class="cbt-span cbt-buff"></span>
+
+          <input type="hidden" class="signed-val" name="attr_atd" value="0" />
+          <span name="attr_atd" class="cbt-span cbt-total"></span>
+        </div>
+
+        <!-- 4. DÉFENSE -->
+        <div class="combat-row">
+          <div class="cbt-static-label" title="Défense (10 + AGI + PER + Buff)">
+            DÉFENSE
+          </div>
+          <span name="attr_def_base" class="cbt-span cbt-base"></span>
+
+          <input type="hidden" class="signed-val" name="attr_def_buff" value="0" />
+          <span name="attr_def_buff" class="cbt-span cbt-buff"></span>
+
+          <span name="attr_def" class="cbt-span cbt-total"></span>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+
+  <!-- 2. Échelle de santé (0 à 20) sur toute la largeur -->
+  <div class="panel full-width">
+    <h3>Échelle de santé</h3>
+    <div class="health-scale-container">
+      <div class="health-top-bar">
+        <div class="health-counters-group">
+          <div class="health-counter">
+            <span>Blessures :</span>
+            <input type="number" name="attr_blessures" value="0" min="0" max="20" class="health-num-input" />
+            <span class="health-max">/ 20</span>
+          </div>
+
+          <div class="health-cg-box" title="Capacité de Guérison (3 + CON) : points de blessure récupérés par semaine de convalescence">
+            <input type="hidden" name="attr_cg" value="3">
+            <span class="cg-label">CG :</span>
+            <span name="attr_cg" class="cg-value"></span>
+          </div>
+        </div>
+
+        <input type="hidden" class="health-state-tracker" name="attr_etat_sante" value="indemne" />
+        <div class="health-status-badges">
+          {PALIERS_SANTE.map((palier) => (
+            <button
+              type="action"
+              name={`act_set_health_${palier.key}`}
+              class={`health-badge badge-${palier.key}`}
+            >
+              {palier.label}
+              {palier.malus !== 0 ? ` : ${palier.malus}` : ''}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Barre interactive de 21 crans (0 à 20) -->
+      <input type="hidden" class="wounds-tracker" name="attr_blessures" value="0" />
+      <div class="health-bar-steps">
+        {Array.from({ length: 21 }, (_, idx) => {
+          const isThreshold = idx === 5 || idx === 10 || idx === 15 || idx === 20;
+          return (
+            <button
+              type="action"
+              name={`act_set_wounds_${idx}`}
+              class={`wound-step step-${idx} ${isThreshold ? 'step-major' : ''}`}
+              title={`Fixer les blessures à ${idx}`}
+            >
+              {idx}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 3. Section répétable : Avantages & Désavantages -->
+  <div class="panel full-width">
+    <div class="panel-header-with-stats">
+      <h3>Avantages & Désavantages</h3>
+
+      <input type="hidden" class="av-status-tracker" name="attr_av_equilibre" value="ok" />
+      <div class="av-summary-badges">
+        <span class="av-badge" title="Total des points dépensés en avantages (maximum 5)">
+          Avantages : <span name="attr_av_points_positifs"></span> / 5
+        </span>
+        <span class="av-badge av-balance-badge" title="La somme des avantages (+) et désavantages (-) doit être égale à 0">
+          Solde :
+          <input type="hidden" class="signed-val" name="attr_av_solde" value="0" />
+          <span name="attr_av_solde" class="av-solde-val"></span>
+        </span>
+      </div>
+    </div>
+
+    <fieldset class="repeating_avantages">
+      <div class="rep-line av-row">
+        <input
+          type="text"
+          name="attr_av-nom"
+          placeholder="Nom du trait..."
+          class="input-med"
+        />
+
+        <select name="attr_av-cout" class="av-cost-select" title="Coût : positif (+1 à +3) pour un avantage, négatif (-1 à -3) pour un désavantage">
+          <option value="3">+3 (Avantage)</option>
+          <option value="2">+2 (Avantage)</option>
+          <option value="1" selected>+1 (Avantage)</option>
+          <option value="-1">-1 (Désavantage)</option>
+          <option value="-2">-2 (Désavantage)</option>
+          <option value="-3">-3 (Désavantage)</option>
+        </select>
+
+        <input
+          type="text"
+          name="attr_av-effet"
+          placeholder="Effet mécanique et roleplay en jeu..."
+          class="grow"
+        />
+
+        <button
+          type="action"
+          name="act_avantage-btn"
+          class="chat-icon-btn"
+          title="Afficher ce trait dans le chat"
+        >
+          <span class="material-icons">chat</span>
+        </button>
+      </div>
+    </fieldset>
+  </div>
+
+
+  <!-- 4. Section répétable : Armes & Attaques -->
+  <div class="panel full-width">
+    <h3>Armes & Attaques</h3>
+    <fieldset class="repeating_armes">
+      <div class="rep-line">
+        <input type="text" name="attr_arme_nom" placeholder="Nom de l'arme..." class="input-med" />
+        <select name="attr_arme_carac">
+          <option value="@{atc}">ATC (Contact)</option>
+          <option value="@{atd}">ATD (Distance)</option>
+        </select>
+        <input type="text" name="attr_arme_degats" placeholder="Dégâts (ex: 1d8+2)" class="input-small" />
+        <input type="text" name="attr_arme_portee" placeholder="Portée / Munitions / Spécial" class="grow" />
+        <button
+          type="roll"
+          name="roll_arme"
+          value="&{template:coc2} {{title=@{character_name}}} {{subtitle=@{arme_nom}}} {{roll=[[1d20 + @{arme_carac} + ?{Modificateur|0}]]}} {{degats=[[@{arme_degats}]]}}"
+        >
+          🎲 Attaquer
+        </button>
+      </div>
+    </fieldset>
+  </div>
+</div>
+
+<style is:global lang="scss">
+  .top-two-cols {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+    align-items: stretch;
+  }
+
+  .panel {
+    border: 1px solid var(--color-primary);
+    border-radius: 4px;
+    background: var(--color-bg-card);
+    padding: 8px 10px;
+
+    h3 {
+      margin: 0 0 8px 0;
+      padding: 4px 8px;
+      background: var(--color-primary);
+      color: var(--color-bg-card);
+      border-radius: 3px;
+      font-size: 0.9em;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+  }
+
+  .full-width {
+    margin-bottom: 10px;
+  }
+
+  /* ========================================================================
+     COMBAT & DÉFENSE
+     ======================================================================== */
+  .combat-panel {
+    display: flex;
+    flex-direction: column;
+
+    .combat-list {
+      flex: 1;
+      justify-content: space-between;
+    }
+  }
+
+  .combat-header-row {
+    display: grid;
+    grid-template-columns: 115px 1fr 1fr 1fr;
+    gap: 6px;
+    align-items: center;
+    padding: 0 6px 4px 6px;
+    margin-bottom: 6px;
+    border-bottom: 2px solid var(--color-primary);
+    font-size: 0.75em;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    text-align: center;
+
+    .col-label {
+      text-align: left;
+    }
+  }
+
+  .combat-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .combat-row {
+    display: grid;
+    grid-template-columns: 115px 1fr 1fr 1fr;
+    gap: 6px;
+    align-items: center;
+    background: var(--color-bg-subtle);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: 4px 6px;
+  }
+
+  button[type="action"].cbt-btn,
+  .cbt-static-label {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 6px 4px;
+    border-radius: 4px;
+    font-weight: 800;
+    font-size: 0.88em;
+    letter-spacing: 0.04em;
+    text-align: center;
+  }
+
+  button[type="action"].cbt-btn {
+    background: var(--color-primary);
+    color: var(--color-bg-card);
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 2px 0 var(--color-primary-dark), 0 2px 4px rgba(42, 17, 38, 0.25);
+    transition:
+      background-color 0.15s ease,
+      transform 0.1s ease,
+      box-shadow 0.1s ease;
+
+    &:hover {
+      background: var(--color-primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 3px 0 var(--color-primary-dark), 0 4px 8px rgba(42, 17, 38, 0.3);
+    }
+
+    &:active {
+      background: var(--color-primary-dark);
+      transform: translateY(2px);
+      box-shadow: 0 0 0 var(--color-primary-dark), 0 1px 2px rgba(42, 17, 38, 0.2);
+    }
+  }
+
+  .cbt-static-label {
+    background: var(--color-bg-card);
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+  }
+
+  .cbt-span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 26px;
+    border-radius: 3px;
+    font-weight: 700;
+    font-size: 1.05em;
+  }
+
+  .signed-val:not([value="0"]):not([value^="0"]):not([value^="-"]) + .cbt-span::before {
+    content: "+";
+  }
+
+  .cbt-base,
+  .cbt-buff {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: 0.95em;
+  }
+
+  .cbt-total {
+    background: var(--color-primary);
+    color: var(--color-bg-card);
+  }
+
+  /* ========================================================================
+     ÉCHELLE DE SANTÉ (0 À 20)
+     ======================================================================== */
+  .health-scale-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .health-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+
+  .health-counters-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+  }
+
+  .health-cg-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    background: var(--color-bg-subtle);
+    border: 1px solid var(--color-primary);
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.88em;
+
+    .cg-label {
+      color: var(--color-primary);
+      font-weight: 800;
+    }
+
+    .cg-value {
+      color: var(--color-text);
+      font-weight: 800;
+      font-size: 1.05em;
+    }
+  }
+
+  .health-counter {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    font-size: 0.9em;
+    white-space: nowrap;
+
+    .health-num-input {
+      width: 48px;
+      text-align: center;
+      font-size: 1.1em;
+      font-weight: 800;
+      border: 1px solid var(--color-border);
+      border-radius: 3px;
+    }
+
+    .health-max {
+      color: var(--color-text-muted);
+    }
+  }
+
+  .health-status-badges {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+
+  button[type="action"].health-badge {
+    padding: 4px 7px;
+    border-radius: 4px;
+    background: var(--color-bg-subtle);
+    border: 1px solid var(--color-border);
+    font-size: 0.76em;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .health-state-tracker[value="indemne"] + .health-status-badges .badge-indemne {
+    background: var(--color-success);
+    border-color: var(--color-success);
+    color: var(--color-bg-card);
+  }
+
+  .health-state-tracker[value="contusionne"] + .health-status-badges .badge-contusionne,
+  .health-state-tracker[value="affaibli"] + .health-status-badges .badge-affaibli,
+  .health-state-tracker[value="blesse"] + .health-status-badges .badge-blesse,
+  .health-state-tracker[value="mourant"] + .health-status-badges .badge-mourant {
+    background: var(--color-danger);
+    border-color: var(--color-danger);
+    color: var(--color-bg-card);
+  }
+
+  .health-bar-steps {
+    display: grid;
+    grid-template-columns: repeat(21, 1fr);
+    gap: 2px;
+  }
+
+  button[type="action"].wound-step {
+    padding: 5px 0;
+    background: var(--color-bg-subtle);
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    font-size: 0.75em;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.1s ease, color 0.1s ease;
+
+    &.step-major {
+      font-weight: 800;
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+
+    &:hover {
+      background: var(--color-primary-hover);
+      color: var(--color-bg-card);
+    }
+  }
+
+  /* Surbrillance du cran actif (0 à 20) */
+  @for $i from 0 through 20 {
+    .wounds-tracker[value="#{$i}"] + .health-bar-steps .step-#{$i} {
+      background: var(--color-primary);
+      color: var(--color-bg-card);
+      font-weight: 800;
+    }
+  }
+
+  /* ========================================================================
+     SECTIONS RÉPÉTABLES
+     ======================================================================== */
+  .rep-line {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 5px;
+
+    .input-small {
+      width: 110px;
+    }
+
+    .input-med {
+      width: 180px;
+      font-weight: 600;
+    }
+
+    .grow {
+      flex: 1;
+    }    
+  }
+
+  .panel-header-with-stats {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--color-primary);
+    color: var(--color-bg-card);
+    padding: 4px 8px;
+    border-radius: 3px;
+    margin-bottom: 8px;
+
+    h3 {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+    }
+  }
+
+  .av-summary-badges {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8em;
+  }
+
+  .av-badge {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+
+  .signed-val:not([value="0"]):not([value^="0"]):not([value^="-"]) + .av-solde-val::before {
+    content: "+";
+  }
+
+  .av-status-tracker[value="ok"] + .av-summary-badges .av-balance-badge {
+    background: var(--color-success);
+    color: var(--color-bg-card);
+  }
+
+  .av-status-tracker[value="desequilibre"] + .av-summary-badges .av-balance-badge,
+  .av-status-tracker[value="depassement"] + .av-summary-badges .av-balance-badge {
+    background: var(--color-danger);
+    color: var(--color-bg-card);
+  }
+
+  .av-cost-select {
+    width: 145px;
+    font-weight: 700;
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    padding: 3px 4px;
+  }
+
+  button[type="action"].chat-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 6px;
+    background: var(--color-primary);
+    color: var(--color-bg-card);
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--color-primary-hover);
+    }
+
+    .material-icons {
+      font-size: 16px;
+    }
+  }
+
+  .av-val {
+    font-weight: 800;
+  }
+  
+</style>

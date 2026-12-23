@@ -1,0 +1,89 @@
+---
+// src/components/RollTemplate.astro
+---
+
+<rolltemplate class="sheet-rolltemplate-coc2" is:raw>
+  <div class="sheet-tpl-container">
+    <div class="sheet-tpl-header">
+      <div class="sheet-tpl-title">{{title}}</div>
+      {{#subtitle}}
+        <div class="sheet-tpl-subtitle">{{subtitle}}</div>
+      {{/subtitle}}
+    </div>
+
+    <div class="sheet-tpl-body">
+      {{#roll}}
+        <div class="sheet-tpl-row">
+          <span class="sheet-tpl-label">Résultat :</span>
+          <span class="sheet-tpl-value">{{roll}}</span>
+        </div>
+      {{/roll}}
+
+      {{#degats}}
+        <div class="sheet-tpl-row">
+          <span class="sheet-tpl-label">Dégâts :</span>
+          <span class="sheet-tpl-value">{{degats}}</span>
+        </div>
+      {{/degats}}
+
+      {{#capacite}}
+        <div class="sheet-tpl-capacite">{{capacite}}</div>
+      {{/capacite}}
+
+      {{#desc}}
+        <div class="sheet-tpl-desc">{{desc}}</div>
+      {{/desc}}
+    </div>
+  </div>
+</rolltemplate>
+
+<style is:global lang="scss">
+  .sheet-rolltemplate-coc2 {
+    .sheet-tpl-container {
+      border: 1px solid var(--color-primary);
+      border-radius: 4px;
+      background: var(--color-bg-card);
+      overflow: hidden;
+      margin: 4px 0;
+    }
+
+    .sheet-tpl-header {
+      background: var(--color-primary);
+      color: var(--color-bg-card);
+      padding: 6px 10px;
+    }
+
+    .sheet-tpl-title {
+      font-weight: 800;
+      font-size: 1.05em;
+    }
+
+    .sheet-tpl-subtitle {
+      font-size: 0.85em;
+      opacity: 0.9;
+    }
+
+    .sheet-tpl-body {
+      padding: 8px 10px;
+    }
+
+    .sheet-tpl-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .sheet-tpl-capacite {
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 4px;
+    }
+
+    .sheet-tpl-desc {
+      font-size: 0.9em;
+      color: var(--color-text);
+      line-height: 1.35;
+    }
+  }
+</style>

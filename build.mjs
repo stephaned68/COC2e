@@ -1,0 +1,66 @@
+// build.mjs
+import { execSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import * as esbuild from 'esbuild';
+
+const ASTRO_DIST = 'dist';
+const OUT_DIR = 'dist-roll20';
+const SHEET_NAME = 'coc2e';
+
+console.log('1. Compilation des composants Astro...');
+execSync('npx astro build', { stdio: 'inherit' });
+
+console.log('2. Bundling des Sheet Workers TypeScript...');
+const workerResult = await esbuild.build({
+  entryPoints: ['src/workers/index.ts'],
+  bundle: true,
+  write: false,
+  format: 'iife',
+  target: 'es2020',
+  charset: 'ascii', // <-- Évite tout plantage UTF-8 du parseur Roll20 dans <script type="text/worker">
+});
+const workerCode = workerResult.outputFiles[0].text;
+
+console.log('3. Extraction et nettoyage HTML / CSS pour Roll20...');
+const rawHtml = fs.readFileSync(path.join(ASTRO_DIST, 'index.html'), 'utf-8');
+
+// Supprime <!DOCTYPE html>, <html>, <head>...</head>, <body>, </body>, </html>
+let cleanHtml = rawHtml
+  .replace(/<!DOCTYPE[^>]*>/gi, '')
+  .replace(/<head>[\s\S]*?<\/head>/gi, '')
+  .replace(/<link[^>]*>/gi, '')
+  .replace(/<\/?(html|body)[^>]*>/gi, '')
+  .replace(/\sdata-astro-[a-z0-9-]+(?:="[^"]*")?/gi, '')
+  .replace(/<!--[\s\S]*?-->/g, '')
+  .replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, (pair) => `&#x${pair.codePointAt(0).toString(16)};`)
+  .replace(/[\u0080-\uFFFF]/g, (ch) => `&#x${ch.charCodeAt(0).toString(16)};`)
+  .trim();
+
+// Injection du Sheet Worker compilé à la fin du HTML
+const finalHtml = `${cleanHtml}\n\n<script type="text/worker">\n${workerCode}\n</script>\n`;
+
+// Fusion des CSS générés par Astro et suppression des sélecteurs [data-astro-cid-*] éventuels
+const astroAssetsDir = path.join(ASTRO_DIST, '_astro');
+const cssHeader = [
+  `@import url('https://fonts.googleapis.com/css?family=Montserrat&display=swap');`,
+  `@import url('https://fonts.googleapis.com/css?family=Material+Icons&display=swap');`
+].join('\n');
+let rawCss = '';
+if (fs.existsSync(astroAssetsDir)) {
+  const cssFiles = fs.readdirSync(astroAssetsDir).filter((f) => f.endsWith('.css'));
+   rawCss = cssFiles
+    .map((file) => fs.readFileSync(path.join(astroAssetsDir, file), 'utf-8'))
+    .join('\n')
+    .replace(/@charset\s+["'][^"']+["'];\s*/gi, '') // <-- Supprime @charset "UTF-8"; rejeté par Roll20
+    .replace(/\[data-astro-cid-[^\]]+\]/g, '')
+    .trim();
+}
+const finalCss = `${cssHeader}\n\n${rawCss}`;
+
+// Écriture des fichiers finaux pour Roll20
+fs.mkdirSync(OUT_DIR, { recursive: true });
+fs.writeFileSync(path.join(OUT_DIR, `${SHEET_NAME}.html`), finalHtml, 'utf-8');
+fs.writeFileSync(path.join(OUT_DIR, `${SHEET_NAME}.css`), finalCss, 'utf-8');
+
+console.log(`✅ Build terminé : ${OUT_DIR}/${SHEET_NAME}.html et ${OUT_DIR}/${SHEET_NAME}.css`);

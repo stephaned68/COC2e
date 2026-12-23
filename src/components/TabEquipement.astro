@@ -1,0 +1,41 @@
+---
+// src/components/TabEquipement.astro
+---
+
+<div class="panel">
+  <h3>Équipement & Matériel</h3>
+  <fieldset class="repeating_equipement">
+    <div class="equip-row">
+      <input type="number" name="attr_eq-qte" value="1" min="0" class="eq-qte" title="Quantité" />
+      <input type="text" name="attr_eq-nom" placeholder="Nom de l'objet..." class="eq-nom" />
+      <input type="text" name="attr_eq-notes" placeholder="Détails, encombrement, notes..." class="eq-notes" />
+    </div>
+  </fieldset>
+</div>
+
+<style is:global lang="scss">
+  .panel {
+    border: 1px solid #334155;
+    border-radius: 4px;
+    background: #ffffff;
+    padding: 8px 10px;
+
+    h3 {
+      margin: 0 0 8px 0;
+      padding-bottom: 4px;
+      border-bottom: 2px solid #1e293b;
+      font-size: 1em;
+      text-transform: uppercase;
+    }
+  }
+
+  .equip-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 5px;
+
+    .eq-qte { width: 50px; text-align: center; }
+    .eq-nom { width: 240px; font-weight: 600; }
+    .eq-notes { flex: 1; }
+  }
+</style>
