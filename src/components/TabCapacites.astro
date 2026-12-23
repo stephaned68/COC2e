@@ -1,13 +1,85 @@
 ---
 // src/components/TabCapacites.astro
 import VoieCard from './VoieCard.astro';
-import { VOIES_INDICES } from '../data/coc2e';
+import { VOIES_INDICES, BUFF_TARGETS } from '../data/coc2e';
 ---
 
-<div class="voies-grid">
-  {VOIES_INDICES.map((v) => (
-    <VoieCard voieIndex={v} />
-  ))}
+<div class="tab-capacites">
+  <!-- 1. Grille 3x2 des 6 Voies -->
+  <div class="voies-grid">
+    {VOIES_INDICES.map((v) => (
+      <VoieCard voieIndex={v} />
+    ))}
+  </div>
+
+  <!-- 2. Sous-onglets : Buffs & Jets -->
+  <div class="cap-subtabs-section">
+    <input type="hidden" class="subtab-state" name="attr_cap_subtab" value="buffs" />
+
+    <nav class="subtabs-nav">
+      <button type="action" name="act_cap_subtab_rolls" class="subtab-btn btn-sub-rolls">
+        Jets spéciaux
+      </button>
+      <button type="action" name="act_cap_subtab_buffs" class="subtab-btn btn-sub-buffs">
+        Buffs & Modificateurs
+      </button>
+    </nav>
+
+    <!-- Sous-onglet BUFFS -->
+    <div class="subtab-panel panel-sub-buffs">
+      <div class="panel">
+        <div class="buffs-header-row">
+          <span>Actif</span>
+          <span class="col-left">Nom du buff / capacité</span>
+          <span>Attribut cible</span>
+          <span title="Nombre (+2, -1) ou référence entre crochets ([cha], [rang_voie_2])">Valeur</span>
+        </div>
+
+        <fieldset class="repeating_buffs">
+          <div class="buff-row">
+            <input
+              type="checkbox"
+              name="attr_buff-actif"
+              value="1"
+              checked
+              class="buff-active-check"
+              title="Activer / Désactiver ce buff"
+            />
+
+            <input
+              type="text"
+              name="attr_buff-nom"
+              placeholder="Nom de la capacité ou du bonus..."
+              class="buff-name-input"
+            />
+
+            <select name="attr_buff-cible" class="buff-target-select">
+              {BUFF_TARGETS.map((target) => (
+                <option value={target.key}>{target.label}</option>
+              ))}
+            </select>
+
+            <input
+              type="text"
+              name="attr_buff-valeur"
+              placeholder="+1 ou [rang_voie_2]"
+              class="buff-val-input"
+            />
+          </div>
+        </fieldset>
+      </div>
+    </div>
+
+    <!-- Sous-onglet JETS (placeholder pour l'étape suivante) -->
+    <div class="subtab-panel panel-sub-rolls">
+      <div class="panel">
+        <h3>Jets spéciaux</h3>
+        <fieldset class="repeating_rolls">
+          <!-- À développer prochainement -->
+        </fieldset>
+      </div>
+    </div>
+  </div>
 </div>
 
 <style is:global lang="scss">
@@ -16,6 +88,110 @@ import { VOIES_INDICES } from '../data/coc2e';
     grid-template-columns: repeat(3, 1fr);
     gap: 10px;
     align-items: start;
+    margin-bottom: 12px;
+  }
+
+  /* ========================================================================
+     SOUS-ONGLETS CAPACITÉS (BUFFS / JETS)
+     ======================================================================== */
+  .subtabs-nav {
+    display: flex;
+    gap: 4px;
+    border-bottom: 2px solid var(--color-primary);
+    margin-bottom: 8px;
+  }
+
+  button[type="action"].subtab-btn {
+    padding: 5px 14px;
+    background: var(--color-bg-subtle);
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    border-bottom: none;
+    border-radius: 4px 4px 0 0;
+    font-weight: 700;
+    font-size: 0.8em;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--color-primary-hover);
+      color: var(--color-bg-card);
+    }
+  }
+
+  .subtab-state[value="buffs"] ~ .subtabs-nav .btn-sub-buffs,
+  .subtab-state[value="rolls"] ~ .subtabs-nav .btn-sub-rolls {
+    background: var(--color-primary);
+    color: var(--color-bg-card);
+  }
+
+  .subtab-panel {
+    display: none;
+  }
+
+  .subtab-state[value="buffs"] ~ .panel-sub-buffs,
+  .subtab-state[value="rolls"] ~ .panel-sub-rolls {
+    display: block;
+  }
+
+  /* ========================================================================
+     SECTION RÉPÉTABLE BUFFS
+     ======================================================================== */
+  .buffs-header-row,
+  .buff-row {
+    display: grid;
+    grid-template-columns: 44px minmax(180px, 1fr) 175px 150px;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .buffs-header-row {
+    padding: 0 6px 4px 6px;
+    margin-bottom: 6px;
+    border-bottom: 2px solid var(--color-primary);
+    font-size: 0.72em;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    text-align: center;
+
+    .col-left {
+      text-align: left;
+    }
+  }
+
+  .buff-row {
+    background: var(--color-bg-subtle);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: 4px 6px;
+    margin-bottom: 5px;
+  }
+
+  .buff-active-check {
+    margin: 0 auto !important;
+    cursor: pointer;
+    accent-color: var(--color-primary);
+  }
+
+  .buff-name-input,
+  .buff-target-select,
+  .buff-val-input {
+    width: 100% !important;
+    min-width: 0;
+    box-sizing: border-box;
+    height: 25px;
+    margin: 0;
+    font-size: 0.85em;
+    font-weight: 600;
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    padding: 2px 6px;
+  }
+
+  .buff-val-input {
+    text-align: center;
+    font-weight: 700;
   }
 </style>
-

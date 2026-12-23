@@ -19,6 +19,7 @@ import './combat';
 import './health';
 import './traits';
 import './abilities';
+import './buffs';
 
 /* ==========================================================================
    GESTION DES ONGLETS

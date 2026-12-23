@@ -26,8 +26,13 @@ import { PALIERS_SANTE } from '../data/coc2e';
           </button>
           <span name="attr_init_base" class="cbt-span cbt-base"></span>
 
-          <input type="hidden" class="signed-val" name="attr_init_buff" value="0" />
-          <span name="attr_init_buff" class="cbt-span cbt-buff"></span>
+          <div class="buff-cell-wrapper">
+            <input type="hidden" class="signed-val" name="attr_init_buff" value="0" />
+            <span name="attr_init_buff" class="cbt-span cbt-buff"></span>
+            
+            <input type="hidden" class="buff-list-state" name="attr_init_buff_list" value="" />
+            <span name="attr_init_buff_list" class="buff-tooltip"></span>
+          </div>
 
           <span name="attr_init" class="cbt-span cbt-total"></span>
         </div>
@@ -40,8 +45,13 @@ import { PALIERS_SANTE } from '../data/coc2e';
           <input type="hidden" class="signed-val" name="attr_atc_base" value="0" />
           <span name="attr_atc_base" class="cbt-span cbt-base"></span>
 
-          <input type="hidden" class="signed-val" name="attr_atc_buff" value="0" />
-          <span name="attr_atc_buff" class="cbt-span cbt-buff"></span>
+          <div class="buff-cell-wrapper">
+            <input type="hidden" class="signed-val" name="attr_atc_buff" value="0" />
+            <span name="attr_atc_buff" class="cbt-span cbt-buff"></span>
+
+            <input type="hidden" class="buff-list-state" name="attr_atc_buff_list" value="" />
+            <span name="attr_atc_buff_list" class="buff-tooltip"></span>
+          </div>
 
           <input type="hidden" class="signed-val" name="attr_atc" value="0" />
           <span name="attr_atc" class="cbt-span cbt-total"></span>
@@ -55,8 +65,13 @@ import { PALIERS_SANTE } from '../data/coc2e';
           <input type="hidden" class="signed-val" name="attr_atd_base" value="0" />
           <span name="attr_atd_base" class="cbt-span cbt-base"></span>
 
-          <input type="hidden" class="signed-val" name="attr_atd_buff" value="0" />
-          <span name="attr_atd_buff" class="cbt-span cbt-buff"></span>
+          <div class="buff-cell-wrapper">
+            <input type="hidden" class="signed-val" name="attr_atd_buff" value="0" />
+            <span name="attr_atd_buff" class="cbt-span cbt-buff"></span>
+            
+            <input type="hidden" class="buff-list-state" name="attr_atd_buff_list" value="" />
+            <span name="attr_atd_buff_list" class="buff-tooltip"></span>
+          </div>
 
           <input type="hidden" class="signed-val" name="attr_atd" value="0" />
           <span name="attr_atd" class="cbt-span cbt-total"></span>
@@ -69,8 +84,13 @@ import { PALIERS_SANTE } from '../data/coc2e';
           </div>
           <span name="attr_def_base" class="cbt-span cbt-base"></span>
 
-          <input type="hidden" class="signed-val" name="attr_def_buff" value="0" />
-          <span name="attr_def_buff" class="cbt-span cbt-buff"></span>
+          <div class="buff-cell-wrapper">
+            <input type="hidden" class="signed-val" name="attr_def_buff" value="0" />
+            <span name="attr_def_buff" class="cbt-span cbt-buff"></span>
+            
+            <input type="hidden" class="buff-list-state" name="attr_def_buff_list" value="" />
+            <span name="attr_def_buff_list" class="buff-tooltip"></span>
+          </div>
 
           <span name="attr_def" class="cbt-span cbt-total"></span>
         </div>
@@ -923,6 +943,50 @@ import { PALIERS_SANTE } from '../data/coc2e';
       field-sizing: content;
       overflow-y: auto;
       border-color: var(--color-primary);
+    }
+  }
+
+  .buff-cell-wrapper {
+    position: relative;
+    width: 100%;
+
+    &:hover .buff-list-state:not([value=""]) + .buff-tooltip {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+    }
+  }
+
+  .buff-tooltip {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translate(-50%, 4px);
+    background: var(--color-primary-dark);
+    color: var(--color-bg-card);
+    font-size: 0.75em;
+    font-weight: 600;
+    line-height: 1.3;
+    padding: 5px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+
+    /* Petite flèche pointant vers la case Buff */
+    &::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      margin-left: -5px;
+      border-width: 5px;
+      border-style: solid;
+      border-color: var(--color-primary-dark) transparent transparent transparent;
     }
   }
 

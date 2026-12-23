@@ -27,8 +27,13 @@ import { CARACTERISTIQUES } from '../data/coc2e';
           class="stat-base-input"
         />
 
-        <input type="hidden" class="signed-val" name={`attr_${c.key}_buff`} value="0" />
-        <span name={`attr_${c.key}_buff`} class="stat-span stat-buff"></span>
+        <div class="buff-cell-wrapper">
+          <input type="hidden" class="signed-val" name={`attr_${c.key}_buff`} value="0" />
+          <span name={`attr_${c.key}_buff`} class="stat-span stat-buff"></span>
+          
+          <input type="hidden" class="buff-list-state" name={`attr_${c.key}_buff_list`} value="" />
+          <span name={`attr_${c.key}_buff_list`} class="buff-tooltip"></span>
+        </div>
 
         <input type="hidden" class="signed-val" name={`attr_${c.key}`} value="0" />
         <span name={`attr_${c.key}`} class="stat-span stat-total"></span>

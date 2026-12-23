@@ -919,6 +919,48 @@ button[type=action].gear-btn .material-icons {
   overflow-y: auto;
   border-color: var(--color-primary);
 }
+
+.buff-cell-wrapper {
+  position: relative;
+  width: 100%;
+}
+.buff-cell-wrapper:hover .buff-list-state:not([value=""]) + .buff-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.buff-tooltip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translate(-50%, 4px);
+  background: var(--color-primary-dark);
+  color: var(--color-bg-card);
+  font-size: 0.75em;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 5px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  /* Petite flèche pointant vers la case Buff */
+}
+.buff-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: var(--color-primary-dark) transparent transparent transparent;
+}
 .voie-card {
   border: 1px solid var(--color-primary);
   border-radius: 4px;
@@ -1055,11 +1097,115 @@ button[type=action].rang-chat-btn .material-icons {
   border: 1px solid var(--color-border);
   border-radius: 3px;
   resize: vertical;
-}.voies-grid {
+}
+.voies-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
   align-items: start;
+  margin-bottom: 12px;
+}
+
+/* ========================================================================
+   SOUS-ONGLETS CAPACITÉS (BUFFS / JETS)
+   ======================================================================== */
+.subtabs-nav {
+  display: flex;
+  gap: 4px;
+  border-bottom: 2px solid var(--color-primary);
+  margin-bottom: 8px;
+}
+
+button[type=action].subtab-btn {
+  padding: 5px 14px;
+  background: var(--color-bg-subtle);
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+  font-weight: 700;
+  font-size: 0.8em;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+button[type=action].subtab-btn:hover {
+  background: var(--color-primary-hover);
+  color: var(--color-bg-card);
+}
+
+.subtab-state[value=buffs] ~ .subtabs-nav .btn-sub-buffs,
+.subtab-state[value=rolls] ~ .subtabs-nav .btn-sub-rolls {
+  background: var(--color-primary);
+  color: var(--color-bg-card);
+}
+
+.subtab-panel {
+  display: none;
+}
+
+.subtab-state[value=buffs] ~ .panel-sub-buffs,
+.subtab-state[value=rolls] ~ .panel-sub-rolls {
+  display: block;
+}
+
+/* ========================================================================
+   SECTION RÉPÉTABLE BUFFS
+   ======================================================================== */
+.buffs-header-row,
+.buff-row {
+  display: grid;
+  grid-template-columns: 44px minmax(180px, 1fr) 175px 150px;
+  align-items: center;
+  gap: 8px;
+}
+
+.buffs-header-row {
+  padding: 0 6px 4px 6px;
+  margin-bottom: 6px;
+  border-bottom: 2px solid var(--color-primary);
+  font-size: 0.72em;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+.buffs-header-row .col-left {
+  text-align: left;
+}
+
+.buff-row {
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 4px 6px;
+  margin-bottom: 5px;
+}
+
+.buff-active-check {
+  margin: 0 auto !important;
+  cursor: pointer;
+  accent-color: var(--color-primary);
+}
+
+.buff-name-input,
+.buff-target-select,
+.buff-val-input {
+  width: 100% !important;
+  min-width: 0;
+  box-sizing: border-box;
+  height: 25px;
+  margin: 0;
+  font-size: 0.85em;
+  font-weight: 600;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  padding: 2px 6px;
+}
+
+.buff-val-input {
+  text-align: center;
+  font-weight: 700;
 }.panel {
   border: 1px solid #334155;
   border-radius: 4px;

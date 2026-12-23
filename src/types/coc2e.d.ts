@@ -5,6 +5,7 @@ import type {
   EtatSanteKey,
   VoieIndex,
   RangIndex,
+  BuffTargetKey,
 } from '../data/coc2e';
 
 export type Roll20Number = number | string;
@@ -18,16 +19,21 @@ type COC2CaracAttributes = {
   [K in `${CaracteristiqueKey}_buff`]: Roll20Number;
 };
 
-
-/** Génération dynamique des clés des 9 Voies × 5 rangs */
+/** Génération dynamique des clés des 6 Voies × 5 rangs */
 type COC2VoiesAttributes = {
   [K in `voie_${VoieIndex}_nom`]: string;
+} & {
+  [K in `rang_voie_${VoieIndex}`]: number;
 } & {
   [K in `voie_${VoieIndex}_rang_${RangIndex}`]: '0' | '1';
 } & {
   [K in `voie_${VoieIndex}_titre_${RangIndex}`]: string;
 } & {
   [K in `voie_${VoieIndex}_desc_${RangIndex}`]: string;
+};
+
+type COC2BuffListAttributes = {
+  [K in `${BuffTargetKey}_buff_list`]: string;
 };
 
 export interface COC2StaticAttributes extends COC2CaracAttributes {
@@ -86,8 +92,21 @@ export interface COC2ArmeRow {
   'arme-options-open': '0' | '1';
 }
 
-export type COC2Attributes = COC2StaticAttributes & COC2VoiesAttributes;
+export interface COC2BuffRow {
+  'buff-actif': '0' | '1';
+  'buff-nom': string;
+  'buff-cible': BuffTargetKey;
+  'buff-valeur': string; // ex: "+2", "-1", "[cha]", "[rang_voie_2]"
+}
 
-export const REPEATING_SECTIONS = ['avantages', 'armes', 'equipement'] as const;
+export type COC2Attributes = COC2StaticAttributes & COC2VoiesAttributes & COC2BuffListAttributes;
+
+export const REPEATING_SECTIONS = [
+  'avantages',
+  'armes',
+  'rolls',
+  'buffs',
+  'equipement'
+] as const;
 
 export type COC2RepeatingSection = (typeof REPEATING_SECTIONS)[number];

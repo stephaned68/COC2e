@@ -42,7 +42,7 @@ export const CARACS_PHYSIQUES: readonly CaracteristiqueKey[] = ['for', 'agi', 'c
 /** 5. Constantes de structure (Voies, Rangs, Sections répétables) */
 export const VOIES_INDICES = [1, 2, 3, 4, 5, 6] as const;
 export const RANGS_INDICES = [1, 2, 3, 4, 5] as const;
-export const REPEATING_SECTIONS = ['avantages', 'armes', 'equipement'] as const;
+export const REPEATING_SECTIONS = ['avantages', 'armes', 'rolls', 'buffs', 'equipement'] as const;
 
 export type VoieIndex = (typeof VOIES_INDICES)[number];
 export type RangIndex = (typeof RANGS_INDICES)[number];
@@ -56,3 +56,20 @@ export const MODES_DE = [
 ] as const;
 
 export type ModeDeValue = (typeof MODES_DE)[number]['value'];
+
+/** Cibles autorisées pour les buffs temporaires */
+export const BUFF_TARGETS = [
+  { key: 'for', label: 'Force (FOR)' },
+  { key: 'agi', label: 'Agilité (AGI)' },
+  { key: 'con', label: 'Constitution (CON)' },
+  { key: 'per', label: 'Perception (PER)' },
+  { key: 'int', label: 'Intelligence (INT)' },
+  { key: 'vol', label: 'Volonté (VOL)' },
+  { key: 'cha', label: 'Charisme (CHA)' },
+  { key: 'init', label: 'Initiative' },
+  { key: 'atc', label: 'ATC (Contact)' },
+  { key: 'atd', label: 'ATD (Distance)' },
+  { key: 'def', label: 'Défense (DEF)' },
+] as const;
+
+export type BuffTargetKey = (typeof BUFF_TARGETS)[number]['key'];
