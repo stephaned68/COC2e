@@ -100,6 +100,36 @@ export function rptAttr(section: string, name: string, rowId = ""): string {
     return repeat.join("_");
 }
 
+export interface ParsedRepeatingAttribute {
+  section: COC2RepeatingSection | '';
+  rowId: string;
+  attribute: string;
+}
+
+/**
+ * Return repeating attribute information
+ * @param {string} fullRepeating - fully qualified repeating attribute name
+ * @returns {ParsedRepeatingAttribute}
+ */ 
+export function rptParse(fullRepeating: string) : ParsedRepeatingAttribute {
+  let section = '';
+  let rowId = '';
+  let attribute = '';
+
+  if (toStr(fullRepeating) !== '') {
+    [section, rowId, attribute] = fullRepeating
+      .split('_')
+      .slice(1)
+      .map((v) => toStr(v));
+  }
+
+  return {
+    section: section as COC2RepeatingSection | '',
+    rowId,
+    attribute,
+  };
+}
+
 /**
  * Fetches all row IDs and requested field values for a repeating section.
  */
