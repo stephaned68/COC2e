@@ -58,9 +58,11 @@ if (fs.existsSync(astroAssetsDir)) {
 }
 const finalCss = `${cssHeader}\n\n${rawCss}`;
 
+const toUnixLF = (content) => content.replace(/\r\n/g, '\n');
+
 // Écriture des fichiers finaux pour Roll20
 fs.mkdirSync(OUT_DIR, { recursive: true });
-fs.writeFileSync(path.join(OUT_DIR, `${SHEET_NAME}.html`), finalHtml, 'utf-8');
-fs.writeFileSync(path.join(OUT_DIR, `${SHEET_NAME}.css`), finalCss, 'utf-8');
+fs.writeFileSync(path.join(OUT_DIR, `${SHEET_NAME}.html`), toUnixLF(finalHtml), 'utf-8');
+fs.writeFileSync(path.join(OUT_DIR, `${SHEET_NAME}.css`), toUnixLF(finalCss), 'utf-8');
 
 console.log(`✅ Build terminé : ${OUT_DIR}/${SHEET_NAME}.html et ${OUT_DIR}/${SHEET_NAME}.css`);
