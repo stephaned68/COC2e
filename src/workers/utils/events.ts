@@ -1,0 +1,24 @@
+// src/workers/utils/events.ts
+
+export function eventList(eventName: string, attributes: string[], joinChar: string = ""): string | string[] {
+  const result = attributes.map(attr => `${eventName}:${ attr.toLowerCase() }`);
+  return joinChar !== "" ? result.join(joinChar) : result;
+}
+
+export function changeEvent(attributes: string[], section: string = ""): string {
+  if (section !== '')
+    attributes = attributes.map(attr => `repeating_${section}:${attr}`);
+  return eventList('change', attributes, ' ') as string;
+}
+
+export function clickedEvent(buttons: string[], section: string = '') {
+  if (section !== '')
+    buttons = buttons.map(attr => `repeating_${section}:${attr}`);
+  return eventList('clicked', buttons, ' ');
+}
+
+export function repeatEvents(section: string, withRemove: boolean = true, withReorder: boolean = false) {
+  const remove = withRemove ? ` remove:repeating_${section}` : '';
+  const reorder = withReorder ? ` change:_reporder:${section}` : '';
+  return `change:repeating_${section}${remove}${reorder}`;
+}

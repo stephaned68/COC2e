@@ -1261,7 +1261,19 @@
     { key: "def", label: "D\xE9fense (DEF)" }
   ];
 
-  // src/workers/utils.ts
+  // src/workers/utils/cast.ts
+  function toInt(val, fallback = 0) {
+    const parsed = parseInt(String(val ?? ""), 10);
+    return Number.isNaN(parsed) ? fallback : parsed;
+  }
+  function toBool(val) {
+    return toInt(val) === 1;
+  }
+  function toStr(val, fallback = "") {
+    return val || fallback;
+  }
+
+  // src/workers/utils/async.ts
   function restoreCharId(targetId) {
     const previousId = getActiveCharacterId();
     const payload = { id: "0", type: "setActiveCharacter", data: targetId };
@@ -1292,32 +1304,22 @@
     return new Promise((resolve, reject) => {
       priorId = restoreCharId(charId);
       try {
-        getSectionIDs(sectionName, (idArray) => {
-          resolve(idArray);
-        });
+        getSectionIDs(sectionName, resolve);
       } catch (err) {
         reject(err);
       }
-    }).finally(() => {
-      restoreCharId(priorId);
-    });
+    }).finally(() => restoreCharId(priorId));
   }
-  function toInt(val, fallback = 0) {
-    const parsed = parseInt(String(val ?? ""), 10);
-    return Number.isNaN(parsed) ? fallback : parsed;
-  }
-  function toBool(val, fallback = false) {
-    return toInt(val) === 1;
-  }
-  function toStr(val, fallback = "") {
-    return val || fallback;
-  }
+
+  // src/workers/utils/repeat.ts
   function rptAttr(section, name, rowId = "") {
     const repeat = ["repeating", toStr(section), toStr(name)];
-    if (toStr(rowId) !== "")
+    if (toStr(rowId) !== "") {
       repeat.splice(2, 0, rowId);
-    if (!name)
+    }
+    if (!name) {
       repeat.pop();
+    }
     return repeat.join("_");
   }
   function rptParse(fullRepeating) {
@@ -1343,7 +1345,8 @@
     return rowIds.map((rowId) => {
       const fieldsData = {};
       fieldNames.forEach((field) => {
-        fieldsData[field] = values[rptAttr(sectionName, field, rowId)] ?? "";
+        const key = field;
+        fieldsData[key] = values[rptAttr(sectionName, field, rowId)] ?? "";
       });
       return { rowId, ...fieldsData };
     });
