@@ -48,6 +48,10 @@ export interface COC2StaticAttributes extends COC2CaracAttributes {
   demander_mod: '0' | '1';
   character_name: string;
   character_token: string;
+  age: string;
+  genre: string;
+  taille: string;
+  poids: string;
   profil: string;
   
   init: Roll20Number;

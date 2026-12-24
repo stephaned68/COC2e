@@ -9,6 +9,9 @@ declare namespace astroHTML.JSX {
     span: HTMLAttributes & {
       name?: string;
     };
+    img: ImgHTMLAttributes & {
+      name?: string;
+    };
     rolltemplate: HTMLAttributes;
   }
 }

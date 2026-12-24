@@ -7,6 +7,7 @@ export type GenericCallback<
 
 export * from './async';
 export * from './cast';
+export * from './chat';
 export * from './events'
 export * from './repeat';
 export * from './text';

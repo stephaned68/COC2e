@@ -2,65 +2,113 @@
 @import url('https://fonts.googleapis.com/css?family=Material+Icons&display=swap');
 
 .header {
-  background: var(--color-primary);
-  color: var(--color-bg-card);
-  padding: 10px 12px;
-  border-radius: 4px;
+  display: grid;
+  grid-template-columns: 230px 104px 1fr;
+  gap: 10px;
+  align-items: stretch;
   margin-bottom: 10px;
 }
-.header h1 {
-  margin: 0 0 8px 0;
-  font-size: 1.15em;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  color: var(--color-bg-card);
-}
 
-.header-fields {
-  display: flex;
-  gap: 10px;
-  align-items: flex-end;
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-.field label {
-  font-size: 0.72em;
-  text-transform: uppercase;
-  color: var(--color-bg-subtle);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
-.field input,
-.field select {
-  background: var(--color-bg-card);
-  color: var(--color-text);
-  border: 1px solid var(--color-primary-dark);
-  border-radius: 3px;
-  padding: 4px 6px;
-  font-weight: 600;
-}
-
-.grow {
-  flex: 1;
-}
-
-.short input {
-  width: 50px;
-  text-align: center;
-}
-
-.chance-inputs {
+/* 1. Section Logo */
+.header-logo-box {
   display: flex;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  border-radius: 4px;
+  padding: 8px;
 }
-.chance-inputs input {
-  width: 42px;
-  text-align: center;
+.header-logo-box .game-logo {
+  max-width: 100%;
+  max-height: 96px;
+  object-fit: contain;
+}
+
+/* 2. Section Token */
+.header-token-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-primary);
+  border-radius: 4px;
+  padding: 4px;
+  overflow: hidden;
+}
+.header-token-box .character-token-img {
+  width: 92px;
+  height: 92px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+/* 3. Section État-civil */
+.header-civil-box {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-primary);
+  border-radius: 4px;
+  padding: 6px 8px;
+}
+
+.civil-header {
+  background: var(--color-primary);
+  color: var(--color-bg-card);
+  font-size: 0.78em;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border-radius: 3px;
+  margin-bottom: 6px;
+}
+
+.civil-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+
+.civil-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.civil-field.span-2 {
+  grid-column: span 2;
+}
+.civil-field.span-3 {
+  grid-column: span 3;
+}
+.civil-field label {
+  display: block;
+  width: auto !important;
+  margin: 0;
+  padding: 0;
+  font-size: 0.7em;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+.civil-field input[type=text] {
+  width: 100% !important;
+  min-width: 0;
+  box-sizing: border-box;
+  height: 24px;
+  margin: 0;
+  padding: 2px 6px;
+  font-size: 0.85em;
+  font-weight: 600;
+  color: var(--color-text);
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+}
+.civil-field input[type=text]:focus {
+  background: var(--color-bg-card);
+  border-color: var(--color-primary);
 }.dice-mode-bar {
   display: flex;
   align-items: center;
