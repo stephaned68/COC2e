@@ -1,4 +1,6 @@
 // src/workers/rolls.ts
+
+import type { ModeDeValue } from '../data/coc2e';
 import { toBool, toInt } from './utils';
 
 export interface RollOptions {
@@ -10,6 +12,8 @@ export interface RollOptions {
   baseBonus?: number | null;
   /** Optional bonus label for roll tooltip */
   bonusLabel?: string;
+  /** Optional override for the d20 mode ('2d20kl1' | '1d20' | '2d20kh1') */
+  diceModeOverride?: ModeDeValue;
   /** Optional penalty due to wounds */
   applyHealthPenalty?: boolean;
   /** Critical success threshold on d20 (default: 20 -> cs>=20) */
@@ -36,6 +40,7 @@ export function rollDice(options: RollOptions): void {
     subtitleRight,
     baseBonus = 0,
     bonusLabel = 'Bonus',
+    diceModeOverride,
     applyHealthPenalty = true,
     critThreshold = 20,
     damage,
@@ -47,7 +52,7 @@ export function rollDice(options: RollOptions): void {
 
   getAttrs(['character_name', 'mode_de', 'malus_sante', 'demander_mod'], (values) => {
     const charName = values.character_name || 'Personnage';
-    const baseDice = values.mode_de || '1d20';
+    const baseDice = diceModeOverride ?? (values.mode_de || '1d20');
     const shouldAskMod = askModifier && toBool(values.demander_mod);
 
     const modeSuffix =
@@ -96,7 +101,7 @@ export function rollDice(options: RollOptions): void {
     }
 
     if (specialText && specialText.trim() !== '') {
-      blocks.push(`{{desc=${specialText.trim()}}}`);
+      blocks.push(`{{desc=${ specialText.trim() } }}`);
     }
 
     startRoll(blocks.join(' '), (results) => {

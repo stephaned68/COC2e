@@ -1214,6 +1214,193 @@ button[type=action].subtab-btn:hover {
 }
 
 /* ========================================================================
+  SECTION RÉPÉTABLE JETS DE CAPACITÉS
+  ======================================================================== */
+.cap-rolls-header,
+.cap-roll-main {
+  display: grid;
+  grid-template-columns: 32px minmax(140px, 1fr) 142px 245px 30px;
+  align-items: center;
+  gap: 6px;
+}
+
+.cap-rolls-header {
+  padding: 0 7px 4px 7px;
+  margin-bottom: 4px;
+  border-bottom: 2px solid var(--color-primary);
+  font-size: 0.72em;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+.cap-rolls-header .col-left {
+  text-align: left;
+}
+
+.cap-roll-item {
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 5px 6px;
+  margin-bottom: 6px;
+  box-sizing: border-box;
+}
+
+.cap-roll-name {
+  width: 100% !important;
+  min-width: 0;
+  box-sizing: border-box;
+  font-weight: 700;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  padding: 4px 6px;
+  margin: 0;
+}
+
+.cap-roll-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  padding: 2px 4px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.cap-roll-carac-select {
+  width: 62px !important;
+  height: 24px;
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.82em;
+  border: 1px solid var(--color-border);
+  border-radius: 2px;
+  padding: 1px 2px;
+}
+
+/* Cases à cocher Dé Malus (-) / Dé Bonus (+) */
+.die-mode-checks {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+label.mode-check-label {
+  display: inline-flex !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  cursor: pointer;
+}
+label.mode-check-label input[type=checkbox] {
+  display: none;
+}
+label.mode-check-label .mode-check-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  background: var(--color-bg-subtle);
+  color: var(--color-text-muted);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+label.mode-check-label .mode-check-btn .material-icons {
+  font-size: 15px;
+  font-weight: bold;
+}
+label.mode-check-label input[type=checkbox]:checked + .mode-minus {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+  color: var(--color-bg-card);
+}
+label.mode-check-label input[type=checkbox]:checked + .mode-plus {
+  background: var(--color-success);
+  border-color: var(--color-success);
+  color: var(--color-bg-card);
+}
+
+/* 6 Cases à cocher V1..V6 + bonus libre */
+.voie-checks-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+label.voie-check-pill {
+  display: inline-flex !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  cursor: pointer;
+}
+label.voie-check-pill input[type=checkbox] {
+  display: none;
+}
+label.voie-check-pill span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  background: var(--color-bg-subtle);
+  color: var(--color-text-muted);
+  font-size: 0.72em;
+  font-weight: 800;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+label.voie-check-pill input[type=checkbox]:checked + span {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-bg-card);
+}
+
+.cap-roll-bonus-input {
+  width: 38px !important;
+  height: 24px;
+  margin: 0;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.85em;
+  border: 1px solid var(--color-border);
+  border-radius: 2px;
+  padding: 1px 2px;
+}
+
+/* Deuxième ligne dépliable : Description */
+.cap-roll-desc-row {
+  display: none;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--color-border);
+}
+.cap-roll-desc-row label.special-label {
+  display: inline-block;
+  width: auto !important;
+  margin: 0;
+  padding: 4px 0 0 0;
+  font-size: 0.78em;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.cap-roll-options-state[value="1"] + .cap-roll-desc-row {
+  display: flex;
+}
+
+/* ========================================================================
    SECTION RÉPÉTABLE BUFFS
    ======================================================================== */
 .buffs-header-row,

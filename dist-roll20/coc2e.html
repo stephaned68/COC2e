@@ -1115,16 +1115,107 @@
 
   
   <div class="cap-subtabs-section">
-    <input type="hidden" class="subtab-state" name="attr_cap_subtab" value="buffs">
+    <input type="hidden" class="subtab-state" name="attr_cap_subtab" value="rolls">
 
     <nav class="subtabs-nav">
       <button type="action" name="act_cap_subtab_rolls" class="subtab-btn btn-sub-rolls">
-        Jets sp&#xe9;ciaux
+        Jets
       </button>
       <button type="action" name="act_cap_subtab_buffs" class="subtab-btn btn-sub-buffs">
-        Buffs & Modificateurs
+        Buffs
       </button>
     </nav>
+
+    
+    <div class="subtab-panel panel-sub-rolls">
+      <div class="panel">
+        <div class="cap-rolls-header">
+          <span></span>
+          <span class="col-left">Nom du jet</span>
+          <span>Carac. &amp; Mode de d&#xe9;</span>
+          <span>Rangs de Voies &amp; Bonus</span>
+          <span></span>
+        </div>
+
+        <fieldset class="repeating_rolls">
+          <div class="cap-roll-item">
+            <div class="cap-roll-main">
+              
+              <button type="action" name="act_roll-btn" class="cbt-btn weapon-roll-btn" title="Effectuer le jet de capacit&#xe9;">
+                <span class="d20-icon">0</span>
+              </button>
+
+              
+              <input type="text" name="attr_roll-nom" placeholder="Nom de la capacit&#xe9;..." class="cap-roll-name">
+
+              
+              <div class="cap-roll-box">
+                <select name="attr_roll-carac" class="cap-roll-carac-select" title="Caract&#xe9;ristique utilis&#xe9;e">
+                  <option value="none">-</option>
+                  <option value="agi">AGI</option><option value="con">CON</option><option value="for">FOR</option><option value="per">PER</option><option value="cha">CHA</option><option value="int">INT</option><option value="vol">VOL</option>
+                </select>
+
+                <div class="die-mode-checks" title="D&#xe9; malus (-), Normal (aucun) ou D&#xe9; bonus (+)">
+                  <label class="mode-check-label" title="D&#xe9; malus (2d20kl1)">
+                    <input type="checkbox" name="attr_roll-mode" value="2d20kl1">
+                    <span class="mode-check-btn mode-minus">
+                      <span class="material-icons">remove</span>
+                    </span>
+                  </label>
+
+                  <label class="mode-check-label" title="D&#xe9; bonus (2d20kh1)">
+                    <input type="checkbox" name="attr_roll-mode" value="2d20kh1">
+                    <span class="mode-check-btn mode-plus">
+                      <span class="material-icons">add</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              
+              <div class="cap-roll-box">
+                <div class="voie-checks-group" title="Cocher les voies dont le rang s'ajoute au jet">
+                  <label class="voie-check-pill" title="Ajouter le rang de la Voie 1">
+                      <input type="checkbox" name="attr_roll-voie-1" value="1">
+                      <span>V1</span>
+                    </label><label class="voie-check-pill" title="Ajouter le rang de la Voie 2">
+                      <input type="checkbox" name="attr_roll-voie-2" value="1">
+                      <span>V2</span>
+                    </label><label class="voie-check-pill" title="Ajouter le rang de la Voie 3">
+                      <input type="checkbox" name="attr_roll-voie-3" value="1">
+                      <span>V3</span>
+                    </label><label class="voie-check-pill" title="Ajouter le rang de la Voie 4">
+                      <input type="checkbox" name="attr_roll-voie-4" value="1">
+                      <span>V4</span>
+                    </label><label class="voie-check-pill" title="Ajouter le rang de la Voie 5">
+                      <input type="checkbox" name="attr_roll-voie-5" value="1">
+                      <span>V5</span>
+                    </label><label class="voie-check-pill" title="Ajouter le rang de la Voie 6">
+                      <input type="checkbox" name="attr_roll-voie-6" value="1">
+                      <span>V6</span>
+                    </label>
+                </div>
+
+                <span class="subbox-sep">+</span>
+                <input type="number" name="attr_roll-bonus" value="0" class="cap-roll-bonus-input" title="Bonus num&#xe9;rique libre">
+              </div>
+
+              
+              <button type="action" name="act_roll-toggle-btn" class="gear-btn" title="Afficher / Masquer la description">
+                <span class="material-icons">settings</span>
+              </button>
+            </div>
+
+            
+            <input type="hidden" class="cap-roll-options-state" name="attr_roll-options-open" value="0">
+            <div class="cap-roll-desc-row">
+              <label class="special-label">Description :</label>
+              <textarea name="attr_roll-desc" rows="1" placeholder="Description d&#xe9;taill&#xe9;e des effets de la capacit&#xe9;..." class="weapon-special-textarea"></textarea>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+    </div>
 
     
     <div class="subtab-panel panel-sub-buffs">
@@ -1148,16 +1239,6 @@
 
             <input type="text" name="attr_buff-valeur" placeholder="+1 ou [rang_voie_2]" class="buff-val-input">
           </div>
-        </fieldset>
-      </div>
-    </div>
-
-    
-    <div class="subtab-panel panel-sub-rolls">
-      <div class="panel">
-        <h3>Jets sp&#xe9;ciaux</h3>
-        <fieldset class="repeating_rolls">
-          
         </fieldset>
       </div>
     </div>
@@ -1331,6 +1412,11 @@
       attributes = attributes.map((attr) => `repeating_${section}:${attr}`);
     return eventList("change", attributes, " ");
   }
+  function clickedEvent(buttons, section = "") {
+    if (section !== "")
+      buttons = buttons.map((attr) => `repeating_${section}:${attr}`);
+    return eventList("clicked", buttons, " ");
+  }
   function repeatEvents(section, attributes = [], withRemove = true, withReorder = false) {
     let change = "";
     if (attributes.length > 0)
@@ -1390,6 +1476,7 @@
       subtitleRight,
       baseBonus = 0,
       bonusLabel = "Bonus",
+      diceModeOverride,
       applyHealthPenalty = true,
       critThreshold = 20,
       damage,
@@ -1400,7 +1487,7 @@
     } = options;
     getAttrs(["character_name", "mode_de", "malus_sante", "demander_mod"], (values) => {
       const charName = values.character_name || "Personnage";
-      const baseDice = values.mode_de || "1d20";
+      const baseDice = diceModeOverride ?? (values.mode_de || "1d20");
       const shouldAskMod = askModifier && toBool(values.demander_mod);
       const modeSuffix = baseDice === "2d20kh1" ? " (D\xE9 bonus)" : baseDice === "2d20kl1" ? " (D\xE9 malus)" : "";
       const diceWithCrit = `${baseDice}cf1cs>${critThreshold}`;
@@ -1433,7 +1520,7 @@
         }
       }
       if (specialText && specialText.trim() !== "") {
-        blocks.push(`{{desc=${specialText.trim()}}}`);
+        blocks.push(`{{desc=${specialText.trim()} }}`);
       }
       startRoll(blocks.join(" "), (results) => {
         const rollData = results.results.roll;
@@ -1735,7 +1822,7 @@
       av_equilibre: balanceStatus
     });
   }
-  on("change:repeating_avantages:av-cout remove:repeating_avantages", () => {
+  on(repeatEvents("avantages", ["av-cout"], true), () => {
     void updateTraitsBalance();
   });
   on("sheet:opened", () => {
@@ -1801,7 +1888,7 @@
           `{{capacite=${abilityTitle}}}`
         ];
         if (abilityDesc !== "") {
-          blocks.push(`{{desc=${abilityDesc}}}`);
+          blocks.push(`{{desc=${abilityDesc} }}`);
         }
         startRoll(blocks.join(" "), (results) => {
           finishRoll(results.rollId);
@@ -1810,6 +1897,72 @@
       on(`change:voie_${voieIdx}_rang_${rangIdx}`, async () => {
         void updateRanks(voieIdx);
       });
+    });
+  });
+  on(clickedEvent(["roll-toggle-btn"], "rolls"), async (eventInfo) => {
+    const { section, rowId } = rptParse(eventInfo.sourceAttribute);
+    if (!section || !rowId) return;
+    const toggleAttr = rptAttr(section, "roll-options-open", rowId);
+    const values = await getAttrsAsync([toggleAttr]);
+    const isOpen = toBool(values[toggleAttr]);
+    setAttrs({
+      [toggleAttr]: isOpen ? "0" : "1"
+    });
+  });
+  on(clickedEvent(["roll-btn"], "rolls"), async (eventInfo) => {
+    const { section, rowId } = rptParse(eventInfo.sourceAttribute);
+    if (!section || !rowId) return;
+    const nameAttr = rptAttr(section, "roll-nom", rowId);
+    const caracAttr = rptAttr(section, "roll-carac", rowId);
+    const modeAttr = rptAttr(section, "roll-mode", rowId);
+    const bonusAttr = rptAttr(section, "roll-bonus", rowId);
+    const descAttr = rptAttr(section, "roll-desc", rowId);
+    const voieCheckAttrs = VOIES_INDICES.map((v) => rptAttr(section, `roll-voie-${v}`, rowId));
+    const voieRankAttrs = VOIES_INDICES.map((v) => `rang_voie_${v}`);
+    const caracKeys = CARACTERISTIQUES.map((c) => c.key);
+    const values = await getAttrsAsync([
+      nameAttr,
+      caracAttr,
+      modeAttr,
+      bonusAttr,
+      descAttr,
+      ...voieCheckAttrs,
+      ...voieRankAttrs,
+      ...caracKeys
+    ]);
+    const rollName = toStr(values[nameAttr], "Capacit\xE9");
+    const selectedCarac = toStr(values[caracAttr], "none");
+    const rawMode = toStr(values[modeAttr]);
+    const miscBonus = toInt(values[bonusAttr], 0);
+    const descText = toStr(values[descAttr]).trim();
+    const diceMode = rawMode === "2d20kl1" || rawMode === "2d20kh1" ? rawMode : "1d20";
+    let totalBonus = miscBonus;
+    const labelParts = [];
+    if (selectedCarac !== "none") {
+      const caracDef = CARACTERISTIQUES.find((c) => c.key === selectedCarac);
+      totalBonus += toInt(values[selectedCarac], 0);
+      if (caracDef) labelParts.push(caracDef.abbr);
+    }
+    VOIES_INDICES.forEach((v) => {
+      const isChecked = toBool(values[rptAttr(section, `roll-voie-${v}`, rowId)]);
+      if (isChecked) {
+        totalBonus += toInt(values[`rang_voie_${v}`], 0);
+        labelParts.push(`V${v}`);
+      }
+    });
+    if (miscBonus !== 0) {
+      labelParts.push("Bonus");
+    }
+    const hasCharacteristic = selectedCarac !== "none";
+    const bonusLabel = labelParts.length > 0 ? labelParts.join("+") : "Bonus";
+    const isPhysical = hasCharacteristic && CARACS_PHYSIQUES.includes(selectedCarac);
+    rollDice({
+      subtitle: rollName,
+      baseBonus: hasCharacteristic ? totalBonus : null,
+      bonusLabel,
+      diceModeOverride: diceMode,
+      applyHealthPenalty: isPhysical,
+      specialText: descText
     });
   });
   on("sheet:opened", async () => {

@@ -55,12 +55,15 @@ export function getSectionIDsAsync(
 export async function getSectionIDsOrderedAsync(
   sectionName: COC2RepeatingSection
 ): Promise<string[]> {
-  if (!sectionName.startsWith('repeating_'))
-    sectionName = 'repeating_' + sectionName;
-  const values = await getAttrsAsync([`_reporder_${sectionName}`]);
-  const idArray = await getSectionIDsAsync(sectionName);
-  const reporderArray = values[`_reporder_${sectionName}`]
-  ? values[`_reporder_${sectionName}`].toLowerCase().split(',')
+  const fullSectionName = sectionName.startsWith('repeating_')
+  ? sectionName
+  : `repeating_${sectionName}`;
+  const values = await getAttrsAsync([`_reporder_${fullSectionName}`]);
+  const idArray = await getSectionIDsAsync(
+    fullSectionName.replace(/^repeating_/, '') as COC2RepeatingSection
+  );
+  const reporderArray = values[`_reporder_${fullSectionName}`]
+  ? values[`_reporder_${fullSectionName}`].toLowerCase().split(',')
   : [];
   return [...new Set(reporderArray.filter(x => idArray.includes(x)).concat(idArray))];
 }

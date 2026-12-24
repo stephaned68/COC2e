@@ -1,8 +1,10 @@
 // src/types/coc2.d.ts
+
 import type {
   CaracteristiqueKey,
   TabKey,
   EtatSanteKey,
+  ModeDeValue,
   VoieIndex,
   RangIndex,
   BuffTargetKey,
@@ -30,6 +32,10 @@ type COC2VoiesAttributes = {
   [K in `voie_${VoieIndex}_titre_${RangIndex}`]: string;
 } & {
   [K in `voie_${VoieIndex}_desc_${RangIndex}`]: string;
+};
+
+type COC2RollVoieFlags = {
+  [K in `roll-voie-${VoieIndex}`]: '0' | '1';
 };
 
 type COC2BuffListAttributes = {
@@ -91,6 +97,15 @@ export interface COC2ArmeRow {
   'arme-portee': string;
   'arme-special': string;
   'arme-options-open': '0' | '1';
+}
+
+export interface COC2RollRow extends COC2RollVoieFlags {
+  'roll-nom': string;
+  'roll-carac': CaracteristiqueKey | 'none';
+  'roll-mode': ModeDeValue | '0' | '';
+  'roll-bonus': Roll20Number;
+  'roll-desc': string;
+  'roll-options-open': '0' | '1';
 }
 
 export interface COC2BuffRow {

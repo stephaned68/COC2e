@@ -1,7 +1,7 @@
 ---
 // src/components/TabCapacites.astro
 import VoieCard from './VoieCard.astro';
-import { VOIES_INDICES, BUFF_TARGETS } from '../data/coc2e';
+import { CARACTERISTIQUES, VOIES_INDICES, BUFF_TARGETS } from '../data/coc2e';
 ---
 
 <div class="tab-capacites">
@@ -12,20 +12,126 @@ import { VOIES_INDICES, BUFF_TARGETS } from '../data/coc2e';
     ))}
   </div>
 
-  <!-- 2. Sous-onglets : Buffs & Jets -->
+  <!-- 2. Sous-onglets : Jets de capacités (en premier) & Buffs -->
   <div class="cap-subtabs-section">
-    <input type="hidden" class="subtab-state" name="attr_cap_subtab" value="buffs" />
+    <input type="hidden" class="subtab-state" name="attr_cap_subtab" value="rolls" />
 
     <nav class="subtabs-nav">
       <button type="action" name="act_cap_subtab_rolls" class="subtab-btn btn-sub-rolls">
-        Jets spéciaux
+        Jets
       </button>
       <button type="action" name="act_cap_subtab_buffs" class="subtab-btn btn-sub-buffs">
-        Buffs & Modificateurs
+        Buffs
       </button>
     </nav>
 
-    <!-- Sous-onglet BUFFS -->
+    <!-- Sous-onglet 1 : JETS DE CAPACITÉS -->
+    <div class="subtab-panel panel-sub-rolls">
+      <div class="panel">
+        <div class="cap-rolls-header">
+          <span></span>
+          <span class="col-left">Nom du jet</span>
+          <span>Carac. &amp; Mode de dé</span>
+          <span>Rangs de Voies &amp; Bonus</span>
+          <span></span>
+        </div>
+
+        <fieldset class="repeating_rolls">
+          <div class="cap-roll-item">
+            <div class="cap-roll-main">
+              <!-- Bouton d20 -->
+              <button
+                type="action"
+                name="act_roll-btn"
+                class="cbt-btn weapon-roll-btn"
+                title="Effectuer le jet de capacité"
+              >
+                <span class="d20-icon">0</span>
+              </button>
+
+              <!-- Nom du jet -->
+              <input
+                type="text"
+                name="attr_roll-nom"
+                placeholder="Nom de la capacité..."
+                class="cap-roll-name"
+              />
+
+              <!-- Caractéristique + 2 checkboxes mutuellement exclusives (- / +) -->
+              <div class="cap-roll-box">
+                <select name="attr_roll-carac" class="cap-roll-carac-select" title="Caractéristique utilisée">
+                  <option value="none">-</option>
+                  {CARACTERISTIQUES.map((c) => (
+                    <option value={c.key}>{c.abbr}</option>
+                  ))}
+                </select>
+
+                <div class="die-mode-checks" title="Dé malus (-), Normal (aucun) ou Dé bonus (+)">
+                  <label class="mode-check-label" title="Dé malus (2d20kl1)">
+                    <input type="checkbox" name="attr_roll-mode" value="2d20kl1" />
+                    <span class="mode-check-btn mode-minus">
+                      <span class="material-icons">remove</span>
+                    </span>
+                  </label>
+
+                  <label class="mode-check-label" title="Dé bonus (2d20kh1)">
+                    <input type="checkbox" name="attr_roll-mode" value="2d20kh1" />
+                    <span class="mode-check-btn mode-plus">
+                      <span class="material-icons">add</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- 6 cases Voies + bonus numérique libre -->
+              <div class="cap-roll-box">
+                <div class="voie-checks-group" title="Cocher les voies dont le rang s'ajoute au jet">
+                  {VOIES_INDICES.map((v) => (
+                    <label class="voie-check-pill" title={`Ajouter le rang de la Voie ${v}`}>
+                      <input type="checkbox" name={`attr_roll-voie-${v}`} value="1" />
+                      <span>V{v}</span>
+                    </label>
+                  ))}
+                </div>
+
+                <span class="subbox-sep">+</span>
+                <input
+                  type="number"
+                  name="attr_roll-bonus"
+                  value="0"
+                  class="cap-roll-bonus-input"
+                  title="Bonus numérique libre"
+                />
+              </div>
+
+              <!-- Bouton engrenage pour déplier la description -->
+              <button
+                type="action"
+                name="act_roll-toggle-btn"
+                class="gear-btn"
+                title="Afficher / Masquer la description"
+              >
+                <span class="material-icons">settings</span>
+              </button>
+            </div>
+
+            <!-- Deuxième ligne dépliable : Description -->
+            <input type="hidden" class="cap-roll-options-state" name="attr_roll-options-open" value="0" />
+            <div class="cap-roll-desc-row">
+              <label class="special-label">Description :</label>
+              <textarea
+                name="attr_roll-desc"
+                rows="1"
+                placeholder="Description détaillée des effets de la capacité..."
+                class="weapon-special-textarea"
+              ></textarea>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+
+    <!-- Sous-onglet 2 : BUFFS -->
     <div class="subtab-panel panel-sub-buffs">
       <div class="panel">
         <div class="buffs-header-row">
@@ -66,16 +172,6 @@ import { VOIES_INDICES, BUFF_TARGETS } from '../data/coc2e';
               class="buff-val-input"
             />
           </div>
-        </fieldset>
-      </div>
-    </div>
-
-    <!-- Sous-onglet JETS (placeholder pour l'étape suivante) -->
-    <div class="subtab-panel panel-sub-rolls">
-      <div class="panel">
-        <h3>Jets spéciaux</h3>
-        <fieldset class="repeating_rolls">
-          <!-- À développer prochainement -->
         </fieldset>
       </div>
     </div>
@@ -134,6 +230,204 @@ import { VOIES_INDICES, BUFF_TARGETS } from '../data/coc2e';
   .subtab-state[value="rolls"] ~ .panel-sub-rolls {
     display: block;
   }
+  
+/* ========================================================================
+  SECTION RÉPÉTABLE JETS DE CAPACITÉS
+  ======================================================================== */
+  .cap-rolls-header,
+  .cap-roll-main {
+    display: grid;
+    grid-template-columns: 32px minmax(140px, 1fr) 142px 245px 30px;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .cap-rolls-header {
+    padding: 0 7px 4px 7px;
+    margin-bottom: 4px;
+    border-bottom: 2px solid var(--color-primary);
+    font-size: 0.72em;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    text-align: center;
+
+    .col-left {
+      text-align: left;
+    }
+  }
+
+  .cap-roll-item {
+    background: var(--color-bg-subtle);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: 5px 6px;
+    margin-bottom: 6px;
+    box-sizing: border-box;
+  }
+
+  .cap-roll-name {
+    width: 100% !important;
+    min-width: 0;
+    box-sizing: border-box;
+    font-weight: 700;
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    padding: 4px 6px;
+    margin: 0;
+  }
+
+  .cap-roll-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    padding: 2px 4px;
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  .cap-roll-carac-select {
+    width: 62px !important;
+    height: 24px;
+    margin: 0;
+    font-weight: 700;
+    font-size: 0.82em;
+    border: 1px solid var(--color-border);
+    border-radius: 2px;
+    padding: 1px 2px;
+  }
+
+  /* Cases à cocher Dé Malus (-) / Dé Bonus (+) */
+  .die-mode-checks {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  label.mode-check-label {
+    display: inline-flex !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    cursor: pointer;
+
+    input[type="checkbox"] {
+      display: none;
+    }
+
+    .mode-check-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border: 1px solid var(--color-border);
+      border-radius: 3px;
+      background: var(--color-bg-subtle);
+      color: var(--color-text-muted);
+      transition: background-color 0.15s ease, color 0.15s ease;
+
+      .material-icons {
+        font-size: 15px;
+        font-weight: bold;
+      }
+    }
+
+    input[type="checkbox"]:checked + .mode-minus {
+      background: var(--color-danger);
+      border-color: var(--color-danger);
+      color: var(--color-bg-card);
+    }
+
+    input[type="checkbox"]:checked + .mode-plus {
+      background: var(--color-success);
+      border-color: var(--color-success);
+      color: var(--color-bg-card);
+    }
+  }
+
+  /* 6 Cases à cocher V1..V6 + bonus libre */
+  .voie-checks-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  label.voie-check-pill {
+    display: inline-flex !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    cursor: pointer;
+
+    input[type="checkbox"] {
+      display: none;
+    }
+
+    span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border: 1px solid var(--color-border);
+      border-radius: 3px;
+      background: var(--color-bg-subtle);
+      color: var(--color-text-muted);
+      font-size: 0.72em;
+      font-weight: 800;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    input[type="checkbox"]:checked + span {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: var(--color-bg-card);
+    }
+  }
+
+  .cap-roll-bonus-input {
+    width: 38px !important;
+    height: 24px;
+    margin: 0;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.85em;
+    border: 1px solid var(--color-border);
+    border-radius: 2px;
+    padding: 1px 2px;
+  }
+
+  /* Deuxième ligne dépliable : Description */
+  .cap-roll-desc-row {
+    display: none;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--color-border);
+
+    label.special-label {
+      display: inline-block;
+      width: auto !important;
+      margin: 0;
+      padding: 4px 0 0 0;
+      font-size: 0.78em;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      white-space: nowrap;
+    }
+  }
+
+  .cap-roll-options-state[value="1"] + .cap-roll-desc-row {
+    display: flex;
+  }
+
 
   /* ========================================================================
      SECTION RÉPÉTABLE BUFFS

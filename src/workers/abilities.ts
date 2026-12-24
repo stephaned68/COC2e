@@ -1,6 +1,25 @@
-// src/workers/capacites.ts
-import { RANGS_INDICES, VOIES_INDICES } from '../data/coc2e';
-import { getAttrsAsync, toBool, toInt, toStr } from './utils';
+// src/workers/abilities.ts
+
+import {
+  CARACTERISTIQUES,
+  CARACS_PHYSIQUES,
+  RANGS_INDICES,
+  VOIES_INDICES,
+  type CaracteristiqueKey,
+  type ModeDeValue,
+} from '../data/coc2e';
+
+import {
+  clickedEvent,
+  getAttrsAsync,
+  rptAttr,
+  rptParse,
+  toBool,
+  toInt,
+  toStr,
+} from './utils';
+
+import { rollDice } from './rolls';
 
 async function updateRanks(voieIdx?: number): Promise<void> {
   const rankAttrs: string[] = [];
@@ -46,7 +65,7 @@ VOIES_INDICES.forEach((voieIdx) => {
       ];
 
       if (abilityDesc !== '') {
-        blocks.push(`{{desc=${abilityDesc}}}`);
+        blocks.push(`{{desc=${abilityDesc} }}`);
       }
 
       startRoll(blocks.join(' '), (results) => {
@@ -57,6 +76,93 @@ VOIES_INDICES.forEach((voieIdx) => {
     on(`change:voie_${voieIdx}_rang_${rangIdx}`, async () => {
       void updateRanks(voieIdx);
     });
+  });
+});
+
+// Toggle description textarea visibility via gear icon
+on(clickedEvent(['roll-toggle-btn'], 'rolls') as string, async (eventInfo) => {
+  const { section, rowId } = rptParse(eventInfo.sourceAttribute);
+  if (!section || !rowId) return;
+
+  const toggleAttr = rptAttr(section, 'roll-options-open', rowId);
+  const values = await getAttrsAsync([toggleAttr]);
+  const isOpen = toBool(values[toggleAttr]);
+
+  setAttrs({
+    [toggleAttr]: isOpen ? '0' : '1',
+  });
+});
+
+// Execute custom ability roll
+on(clickedEvent(['roll-btn'], 'rolls') as string, async (eventInfo) => {
+  const { section, rowId } = rptParse(eventInfo.sourceAttribute);
+  if (!section || !rowId) return;
+
+  const nameAttr = rptAttr(section, 'roll-nom', rowId);
+  const caracAttr = rptAttr(section, 'roll-carac', rowId);
+  const modeAttr = rptAttr(section, 'roll-mode', rowId);
+  const bonusAttr = rptAttr(section, 'roll-bonus', rowId);
+  const descAttr = rptAttr(section, 'roll-desc', rowId);
+
+  const voieCheckAttrs = VOIES_INDICES.map((v) => rptAttr(section, `roll-voie-${v}`, rowId));
+  const voieRankAttrs = VOIES_INDICES.map((v) => `rang_voie_${v}`);
+  const caracKeys = CARACTERISTIQUES.map((c) => c.key);
+
+  const values = await getAttrsAsync([
+    nameAttr,
+    caracAttr,
+    modeAttr,
+    bonusAttr,
+    descAttr,
+    ...voieCheckAttrs,
+    ...voieRankAttrs,
+    ...caracKeys,
+  ]);
+
+  const rollName = toStr(values[nameAttr], 'Capacité');
+  const selectedCarac = toStr(values[caracAttr], 'none') as CaracteristiqueKey | 'none';
+  const rawMode = toStr(values[modeAttr]);
+  const miscBonus = toInt(values[bonusAttr], 0);
+  const descText = toStr(values[descAttr]).trim();
+
+  // Determine dice mode: '-' (2d20kl1), '+' (2d20kh1), or normal (1d20)
+  const diceMode: ModeDeValue =
+    rawMode === '2d20kl1' || rawMode === '2d20kh1' ? rawMode : '1d20';
+
+  // Sum characteristic bonus + checked voie ranks + free numeric bonus
+  let totalBonus = miscBonus;
+  const labelParts: string[] = [];
+
+  if (selectedCarac !== 'none') {
+    const caracDef = CARACTERISTIQUES.find((c) => c.key === selectedCarac);
+    totalBonus += toInt(values[selectedCarac], 0);
+    if (caracDef) labelParts.push(caracDef.abbr);
+  }
+
+  VOIES_INDICES.forEach((v) => {
+    const isChecked = toBool(values[rptAttr(section, `roll-voie-${v}`, rowId)]);
+    if (isChecked) {
+      totalBonus += toInt(values[`rang_voie_${v}`], 0);
+      labelParts.push(`V${v}`);
+    }
+  });
+
+  if (miscBonus !== 0) {
+    labelParts.push('Bonus');
+  }
+
+  const hasCharacteristic = selectedCarac !== 'none';
+  const bonusLabel = labelParts.length > 0 ? labelParts.join('+') : 'Bonus';
+  const isPhysical =
+    hasCharacteristic && CARACS_PHYSIQUES.includes(selectedCarac);
+
+  rollDice({
+    subtitle: rollName,
+    baseBonus: hasCharacteristic ? totalBonus : null,
+    bonusLabel,
+    diceModeOverride: diceMode,
+    applyHealthPenalty: isPhysical,
+    specialText: descText,
   });
 });
 
