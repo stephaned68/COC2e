@@ -16,12 +16,13 @@ export type CaracteristiqueKey = (typeof CARACTERISTIQUES)[number]['key'];
 
 /** 2. Les onglets de la fiche */
 export const TABS = [
-  { key: 'caracteristiques', label: 'Caractéristiques' },
-  { key: 'capacites', label: 'Capacités' },
-  { key: 'equipement', label: 'Équipement' },
+  { key: 'caracteristiques', label: 'Caractéristiques', icon: '' },
+  { key: 'capacites', label: 'Capacités', icon: '' },
+  { key: 'equipement', label: 'Équipement', icon: '' },
+  { key: 'parametres', label: 'Paramètres', icon: 'settings' },
 ] as const;
 
-// Type inféré automatiquement : 'caracteristiques' | 'capacites' | 'equipement'
+// Type inféré automatiquement : 'caracteristiques' | 'capacites' | 'equipement' | 'parametres'
 export type TabKey = (typeof TABS)[number]['key'];
 
 /** 3. Les paliers de l'échelle de santé */
@@ -73,3 +74,20 @@ export const BUFF_TARGETS = [
 ] as const;
 
 export type BuffTargetKey = (typeof BUFF_TARGETS)[number]['key'];
+
+/** Notes de version synthétiques de la fiche COC 2e */
+
+export const CHANGELOG = [
+  {
+    version: '1.0.0',
+    date: 'Décembre 2026',
+    changes: [
+      'Création de la fiche Chroniques Oubliées Contemporain 2e édition.',
+      'Gestion des caractéristiques (Base + Buff), valeurs de combat (Initiative, ATC, ATD, Défense) et échelle de santé (0–20) avec malus automatiques.',
+      'Support des jets normaux, avec dé bonus (2d20kh1) ou dé malus (2d20kl1) et modificateur circonstanciel optionnel.',
+      'Grille de 6 Voies, jets de capacités personnalisables et système de buffs dynamiques.',
+    ],
+  },
+] as const;
+
+export const CURRENT_SHEET_VERSION = CHANGELOG[0].version;

@@ -15,6 +15,8 @@
     
       <input type="hidden" name="attr_vol_buff_list" value="">
     
+  <input type="hidden" name="attr_version" value="1.0.0">
+  <input type="hidden" name="attr_version_fiche" value="">
 </div>
   
   <header class="header">
@@ -101,6 +103,8 @@
         Capacit&#xe9;s
       </button><button type="action" name="act_tab_equipement" class="tab-btn btn-equipement">
         &#xc9;quipement
+      </button><button type="action" name="act_tab_parametres" class="tab-btn btn-parametres">
+        <span class="material-icons">settings</span>
       </button>
   </nav>
 
@@ -1289,6 +1293,70 @@
 </div>
   </div>
 
+  <div class="tab-panel panel-parametres">
+    <div class="tab-parametres">
+  <input type="hidden" class="param-subtab-state" name="attr_param_subtab" value="parametres">
+
+  <nav class="subtabs-nav">
+    <button type="action" name="act_param_subtab_parametres" class="subtab-btn btn-sub-parametres">
+      Param&#xe8;tres
+    </button>
+    <button type="action" name="act_param_subtab_version" class="subtab-btn btn-sub-version">
+      Version
+    </button>
+  </nav>
+
+  
+  <div class="subtab-panel panel-sub-parametres">
+    <div class="panel">
+      <h3>Configuration g&#xe9;n&#xe9;rale de la fiche</h3>
+
+      <div class="settings-list">
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">Visibilit&#xe9; des jets</span>
+            <span class="setting-desc">Envoyer les jets publiquement dans le chat ou les chuchoter au MJ (/w gm)</span>
+          </div>
+          <select name="attr_prm_whisper_mode" class="setting-select">
+            <option value="">Public (Tout le monde)</option>
+            <option value="/w gm ">Chuchoter au MJ (/w gm)</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">R&#xe9;initialiser le mode de d&#xe9; apr&#xe8;s chaque jet</span>
+            <span class="setting-desc">Repasse automatiquement sur &#xab; Normal (1d20) &#xbb; apr&#xe8;s un jet avec d&#xe9; bonus ou d&#xe9; malus</span>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" name="attr_prm_reset_mode_de" value="1">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="subtab-panel panel-sub-version">
+    <div class="panel">
+      <h3>Notes de version</h3>
+
+      <div class="changelog-list">
+        <div class="release-card">
+            <div class="release-header">
+              <span class="release-version">Version 1.0.0</span>
+              <span class="release-date">D&#xe9;cembre 2026</span>
+            </div>
+            <ul class="release-changes">
+              <li>Cr&#xe9;ation de la fiche Chroniques Oubli&#xe9;es Contemporain 2e &#xe9;dition.</li><li>Gestion des caract&#xe9;ristiques (Base + Buff), valeurs de combat (Initiative, ATC, ATD, D&#xe9;fense) et &#xe9;chelle de sant&#xe9; (0&#x2013;20) avec malus automatiques.</li><li>Support des jets normaux, avec d&#xe9; bonus (2d20kh1) ou d&#xe9; malus (2d20kl1) et modificateur circonstanciel optionnel.</li><li>Grille de 6 Voies, jets de capacit&#xe9;s personnalisables et syst&#xe8;me de buffs dynamiques.</li>
+            </ul>
+          </div>
+      </div>
+    </div>
+  </div>
+</div>
+  </div>
 </div>
 
 <rolltemplate class="sheet-rolltemplate-coc2">
@@ -1354,9 +1422,10 @@
     { key: "vol", abbr: "VOL", name: "Volont\xE9" }
   ];
   var TABS = [
-    { key: "caracteristiques", label: "Caract\xE9ristiques" },
-    { key: "capacites", label: "Capacit\xE9s" },
-    { key: "equipement", label: "\xC9quipement" }
+    { key: "caracteristiques", label: "Caract\xE9ristiques", icon: "" },
+    { key: "capacites", label: "Capacit\xE9s", icon: "" },
+    { key: "equipement", label: "\xC9quipement", icon: "" },
+    { key: "parametres", label: "Param\xE8tres", icon: "settings" }
   ];
   var PALIERS_SANTE = [
     { key: "indemne", threshold: 0, label: "Indemne (0\u20134)", malus: 0 },
@@ -1381,6 +1450,19 @@
     { key: "atd", label: "ATD (Distance)" },
     { key: "def", label: "D\xE9fense (DEF)" }
   ];
+  var CHANGELOG = [
+    {
+      version: "1.0.0",
+      date: "D\xE9cembre 2026",
+      changes: [
+        "Cr\xE9ation de la fiche Chroniques Oubli\xE9es Contemporain 2e \xE9dition.",
+        "Gestion des caract\xE9ristiques (Base + Buff), valeurs de combat (Initiative, ATC, ATD, D\xE9fense) et \xE9chelle de sant\xE9 (0\u201320) avec malus automatiques.",
+        "Support des jets normaux, avec d\xE9 bonus (2d20kh1) ou d\xE9 malus (2d20kl1) et modificateur circonstanciel optionnel.",
+        "Grille de 6 Voies, jets de capacit\xE9s personnalisables et syst\xE8me de buffs dynamiques."
+      ]
+    }
+  ];
+  var CURRENT_SHEET_VERSION = CHANGELOG[0].version;
 
   // src/workers/utils/async.ts
   function restoreCharId(targetId) {
@@ -1515,10 +1597,19 @@
       useTracker = false,
       askModifier = true
     } = options;
-    getAttrs(["character_name", "mode_de", "malus_sante", "demander_mod"], (values) => {
+    getAttrs([
+      "character_name",
+      "mode_de",
+      "malus_sante",
+      "demander_mod",
+      "prm_whisper_mode",
+      "prm_reset_mode_de"
+    ], (values) => {
       const charName = values.character_name || "Personnage";
       const baseDice = diceModeOverride ?? (values.mode_de || "1d20");
       const shouldAskMod = askModifier && toBool(values.demander_mod);
+      const whisperPrefix = toStr(values.prm_whisper_mode);
+      const shouldResetMode = toBool(values.prm_reset_mode_de);
       const modeSuffix = baseDice === "2d20kh1" ? " (D\xE9 bonus)" : baseDice === "2d20kl1" ? " (D\xE9 malus)" : "";
       const diceWithCrit = `${baseDice}cf1cs>${critThreshold}`;
       const blocks = [
@@ -1534,7 +1625,7 @@
         if (applyHealthPenalty) {
           const healthPenalty = toInt(values.malus_sante);
           if (healthPenalty !== 0) {
-            termesPush(terms, `${healthPenalty}[Sant\xE9]`);
+            terms.push(`${healthPenalty}[Sant\xE9]`);
           }
         }
         if (shouldAskMod) {
@@ -1552,7 +1643,8 @@
       if (specialText && specialText.trim() !== "") {
         blocks.push(`{{desc=${specialText.trim()} }}`);
       }
-      startRoll(blocks.join(" "), (results) => {
+      const rollFormula = `${whisperPrefix}${blocks.join(" ")}`;
+      startRoll(rollFormula, (results) => {
         const rollData = results.results.roll;
         let isCrit = false;
         if (rollData && Array.isArray(rollData.dice) && rollData.dice.length > 0) {
@@ -1566,11 +1658,11 @@
           computed.critbonus = isCrit ? critDamageBonus : 0;
         }
         finishRoll(results.rollId, computed);
+        if (shouldResetMode && values.mode_de !== "1d20") {
+          setAttrs({ mode_de: "1d20" });
+        }
       });
     });
-  }
-  function termesPush(arr, val) {
-    arr.push(val);
   }
 
   // src/workers/stats.ts
@@ -2105,7 +2197,42 @@
     }
   });
 
+  // src/workers/settings.ts
+  on("clicked:param_subtab_parametres", () => {
+    setAttrs({ param_subtab: "parametres" });
+  });
+  on("clicked:param_subtab_version", () => {
+    setAttrs({ param_subtab: "version" });
+  });
+  async function checkAndMigrateSheet() {
+    const values = await getAttrsAsync(["version_fiche"]);
+    const sheetVersion = toStr(values.version_fiche).trim();
+    if (sheetVersion === CURRENT_SHEET_VERSION) {
+      return;
+    }
+    console.log(
+      `[COC2e] Migration de la fiche : "${sheetVersion || "initiale"}" -> "${CURRENT_SHEET_VERSION}"`
+    );
+    setAttrs({
+      version: CURRENT_SHEET_VERSION,
+      version_fiche: CURRENT_SHEET_VERSION
+    });
+  }
+  on("sheet:opened", () => {
+    void checkAndMigrateSheet();
+  });
+
   // src/workers/index.ts
+  on("sheet:opened", function() {
+    getAttrs(["character_token"], function(values) {
+      const url = toStr(values.character_token);
+      if (url !== "") {
+        const [token_url] = url.split("?");
+        if (token_url)
+          setAttrs({ token_url });
+      }
+    });
+  });
   TABS.forEach(({ key }) => {
     on(`clicked:tab_${key}`, () => {
       setAttrs({ tab: key });

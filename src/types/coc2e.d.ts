@@ -80,6 +80,13 @@ export interface COC2StaticAttributes extends COC2CaracAttributes {
   av_equilibre: 'ok' | 'desequilibre' | 'depassement';
 
   bdm: Roll20Number;
+
+  param_subtab: 'parametres' | 'version';
+  prm_whisper_mode: '' | '/w gm ';
+  prm_reset_mode_de: '0' | '1';
+
+  version: string;
+  version_fiche: string;
 }
 
 // Structure d'une ligne de repeating_avantages

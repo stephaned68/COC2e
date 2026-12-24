@@ -1,0 +1,195 @@
+---
+// src/components/TabParametres.astro
+import { CHANGELOG } from '../data/coc2e';
+---
+
+<div class="tab-parametres">
+  <input type="hidden" class="param-subtab-state" name="attr_param_subtab" value="parametres" />
+
+  <nav class="subtabs-nav">
+    <button type="action" name="act_param_subtab_parametres" class="subtab-btn btn-sub-parametres">
+      Paramètres
+    </button>
+    <button type="action" name="act_param_subtab_version" class="subtab-btn btn-sub-version">
+      Version
+    </button>
+  </nav>
+
+  <!-- Sous-onglet 1 : PARAMÈTRES -->
+  <div class="subtab-panel panel-sub-parametres">
+    <div class="panel">
+      <h3>Configuration générale de la fiche</h3>
+
+      <div class="settings-list">
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">Visibilité des jets</span>
+            <span class="setting-desc">Envoyer les jets publiquement dans le chat ou les chuchoter au MJ (/w gm)</span>
+          </div>
+          <select name="attr_prm_whisper_mode" class="setting-select">
+            <option value="">Public (Tout le monde)</option>
+            <option value="/w gm ">Chuchoter au MJ (/w gm)</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">Réinitialiser le mode de dé après chaque jet</span>
+            <span class="setting-desc">Repasse automatiquement sur « Normal (1d20) » après un jet avec dé bonus ou dé malus</span>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" name="attr_prm_reset_mode_de" value="1" />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sous-onglet 2 : VERSION -->
+  <div class="subtab-panel panel-sub-version">
+    <div class="panel">
+      <h3>Notes de version</h3>
+
+      <div class="changelog-list">
+        {CHANGELOG.map((release) => (
+          <div class="release-card">
+            <div class="release-header">
+              <span class="release-version">Version {release.version}</span>
+              <span class="release-date">{release.date}</span>
+            </div>
+            <ul class="release-changes">
+              {release.changes.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style is:global lang="scss">
+  /* Pilotage de l'état actif et de l'affichage des sous-onglets Paramètres / Version */
+  .param-subtab-state[value="parametres"] ~ .subtabs-nav .btn-sub-parametres,
+  .param-subtab-state[value="version"] ~ .subtabs-nav .btn-sub-version {
+    background: var(--color-primary);
+    color: var(--color-bg-card);
+  }
+
+  .param-subtab-state[value="parametres"] ~ .panel-sub-parametres,
+  .param-subtab-state[value="version"] ~ .panel-sub-version {
+    display: block;
+  }
+
+  /* Liste des paramètres */
+  .settings-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--color-bg-subtle);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: 8px 10px;
+  }
+
+  .setting-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    .setting-title {
+      font-weight: 700;
+      font-size: 0.9em;
+      color: var(--color-text);
+    }
+
+    .setting-desc {
+      font-size: 0.78em;
+      color: var(--color-text-muted);
+    }
+  }
+  
+  label.toggle-switch {
+    display: inline-block !important;
+    width: 38px !important;
+    min-width: 38px !important;
+    height: 20px;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex-shrink: 0;
+  }
+
+  .setting-select {
+    width: auto !important;
+    min-width: 190px;
+    height: 28px;
+    margin: 0;
+    font-weight: 600;
+    font-size: 0.85em;
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    padding: 2px 6px;
+  }
+
+  /* Notes de version */
+  .changelog-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .release-card {
+    background: var(--color-bg-subtle);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: 8px 10px;
+  }
+
+  .release-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--color-border);
+
+    .release-version {
+      font-weight: 800;
+      font-size: 0.92em;
+      color: var(--color-primary);
+    }
+
+    .release-date {
+      font-size: 0.78em;
+      font-weight: 600;
+      color: var(--color-text-muted);
+    }
+  }
+
+  .release-changes {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.84em;
+    line-height: 1.45;
+    color: var(--color-text);
+
+    li {
+      margin-bottom: 3px;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+</style>

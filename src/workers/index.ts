@@ -8,7 +8,7 @@ import {
 } from '../data/coc2e';
 
 // Utilitaires (conversions + wrappers async Roll20)
-import { toInt } from './utils';
+import { toInt, toStr } from './utils';
 
 // Moteur de jets factorisé
 import { rollDice } from './rolls';
@@ -20,6 +20,21 @@ import './health';
 import './traits';
 import './abilities';
 import './buffs';
+import './settings';
+
+/* ==========================================================================
+   OUVERTURE DE LA FICHE
+   ========================================================================== */
+on('sheet:opened', function() {
+  getAttrs([ 'character_token' ], function(values) {
+    const url = toStr(values.character_token);
+    if (url !== "") {
+      const [ token_url ] = url.split("?");
+      if (token_url)
+        setAttrs({ token_url });
+    }
+  });
+});
 
 /* ==========================================================================
    GESTION DES ONGLETS

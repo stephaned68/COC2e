@@ -1,6 +1,7 @@
 ---
 // src/components/Hidden.astro
 import { CARACTERISTIQUES } from '../data/coc2e';
+import { CURRENT_SHEET_VERSION } from '../data/coc2e';
 ---
 
 <div class="hidden-attributes" style="display: none;">
@@ -9,4 +10,6 @@ import { CARACTERISTIQUES } from '../data/coc2e';
       <input type="hidden" name={`attr_${c.key}_buff_list`} value="" />
     </>
   ))}
+  <input type="hidden" name="attr_version" value={CURRENT_SHEET_VERSION} />
+  <input type="hidden" name="attr_version_fiche" value="" />
 </div>

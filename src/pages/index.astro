@@ -7,6 +7,7 @@ import { TABS } from '../data/coc2e';
 import TabCaracteristiques from '../components/TabCaracs.astro';
 import TabCapacites from '../components/TabCapacites.astro';
 import TabEquipement from '../components/TabEquipement.astro';
+import TabParametres from '../components/TabParametres.astro';
 import RollTemplate from '../components/RollTemplates.astro';
 ---
 
@@ -21,8 +22,16 @@ import RollTemplate from '../components/RollTemplates.astro';
 
   <nav class="tabs-nav">
     {TABS.map((t) => (
-      <button type="action" name={`act_tab_${t.key}`} class={`tab-btn btn-${t.key}`}>
-        {t.label}
+      <button
+        type="action"
+        name={`act_tab_${t.key}`}
+        class={`tab-btn btn-${t.key}`}
+      >
+        {t.icon ? (
+          <span class="material-icons">{t.icon}</span>
+        ) : (
+          t.label
+        )}
       </button>
     ))}
   </nav>
@@ -39,6 +48,9 @@ import RollTemplate from '../components/RollTemplates.astro';
     <TabEquipement />
   </div>
 
+  <div class="tab-panel panel-parametres">
+    <TabParametres />
+  </div>
 </div>
 
 <RollTemplate />
@@ -128,7 +140,8 @@ import RollTemplate from '../components/RollTemplates.astro';
 
   .tab-state[value="caracteristiques"] ~ .tabs-nav .btn-caracteristiques,
   .tab-state[value="capacites"] ~ .tabs-nav .btn-capacites,
-  .tab-state[value="equipement"] ~ .tabs-nav .btn-equipement {
+  .tab-state[value="equipement"] ~ .tabs-nav .btn-equipement,
+  .tab-state[value="parametres"] ~ .tabs-nav .btn-parametres {
     background: var(--color-primary);
     color: var(--color-bg-card);
   }
@@ -139,7 +152,22 @@ import RollTemplate from '../components/RollTemplates.astro';
 
   .tab-state[value="caracteristiques"] ~ .panel-caracteristiques,
   .tab-state[value="capacites"] ~ .panel-capacites,
-  .tab-state[value="equipement"] ~ .panel-equipement {
+  .tab-state[value="equipement"] ~ .panel-equipement,
+  .tab-state[value="parametres"] ~ .panel-parametres {
     display: block;
   }
+
+  /* Pousse le bouton Paramètres tout à droite de la barre d'onglets */
+  button[type="action"].btn-parametres {
+    margin-left: auto;
+    padding: 5px 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    .material-icons {
+      font-size: 18px;
+    }
+  }
+
 </style>

@@ -1,7 +1,7 @@
 // src/workers/rolls.ts
 
 import type { ModeDeValue } from '../data/coc2e';
-import { toBool, toInt } from './utils';
+import { toBool, toInt, toStr } from './utils';
 
 export interface RollOptions {
   /** subtitle */
@@ -50,10 +50,19 @@ export function rollDice(options: RollOptions): void {
     askModifier = true,
   } = options;
 
-  getAttrs(['character_name', 'mode_de', 'malus_sante', 'demander_mod'], (values) => {
+  getAttrs([
+    'character_name',
+    'mode_de',
+    'malus_sante',
+    'demander_mod',
+    'prm_whisper_mode',
+    'prm_reset_mode_de'
+  ], (values) => {
     const charName = values.character_name || 'Personnage';
     const baseDice = diceModeOverride ?? (values.mode_de || '1d20');
     const shouldAskMod = askModifier && toBool(values.demander_mod);
+    const whisperPrefix = toStr(values.prm_whisper_mode);
+    const shouldResetMode = toBool(values.prm_reset_mode_de);
 
     const modeSuffix =
       baseDice === '2d20kh1'
@@ -81,7 +90,7 @@ export function rollDice(options: RollOptions): void {
       if (applyHealthPenalty) {
         const healthPenalty = toInt(values.malus_sante);
         if (healthPenalty !== 0) {
-          termesPush(terms, `${healthPenalty}[Santé]`);
+          terms.push(`${healthPenalty}[Santé]`);
         }
       }
       
@@ -104,7 +113,9 @@ export function rollDice(options: RollOptions): void {
       blocks.push(`{{desc=${ specialText.trim() } }}`);
     }
 
-    startRoll(blocks.join(' '), (results) => {
+    const rollFormula = `${whisperPrefix}${blocks.join(' ')}`;
+
+    startRoll(rollFormula, (results) => {
       const rollData = results.results.roll;
       let isCrit = false;
 
@@ -127,11 +138,11 @@ export function rollDice(options: RollOptions): void {
       }
 
       finishRoll(results.rollId, computed);
+
+      if (shouldResetMode && values.mode_de !== '1d20') {
+        setAttrs({ mode_de: '1d20' });
+      }
     });
 
   });
-}
-
-function termesPush(arr: string[], val: string): void {
-  arr.push(val);
 }
