@@ -1,5 +1,5 @@
 // src/workers/combat.ts
-import { getAttrsAsync, rptAttr, rptParse, toInt, toStr } from './utils';
+import { changeEvent, getAttrsAsync, rptAttr, rptParse, toInt, toStr } from './utils';
 import { rollDice } from './rolls';
 
 /**
@@ -50,9 +50,17 @@ async function updateCombatStats(): Promise<void> {
   });
 }
 
-on(
-  'change:for change:agi change:int change:per change:init_buff change:atc_buff change:atd_buff change:def_buff change:malus_sante',
-  () => {
+on(changeEvent([ 
+  'agi',
+  'for',
+  'int',
+  'per',
+  'init_buff',
+  'atc_buff',
+  'atd_buff',
+  'def_buff',
+  'malus_sante'
+]), () => {
     void updateCombatStats();
   }
 );
@@ -123,12 +131,13 @@ on('change:repeating_armes:arme-dm', async (eventInfo) => {
   const values = await getAttrsAsync([dmgAttr]);
   const formula = toStr(values[dmgAttr]).trim();
 
-  const match = formula.match(/^(\d+)d(\d+)/i);
+  const match = formula.match(/^(\d+)d(\d+)([ ]*\+[ ]*\d+)?/i);
   if (match) {
     const diceCount = toInt(match[1], 1);
     const dieFaces = toInt(match[2], 0);
+    const plus = toInt(match[3], 0);
     setAttrs({
-      [critBonusAttr]: diceCount * dieFaces,
+      [critBonusAttr]: plus + diceCount * dieFaces,
     });
   }
 });

@@ -1,5 +1,10 @@
 // src/workers/traits.ts
-import { getAttrsAsync, getRepeatingRowsAsync, rptAttr, toInt } from './utils';
+import {
+  getAttrsAsync,
+  getRepeatingRowsAsync,
+  repeatEvents,
+  toInt
+} from './utils';
 
 const MAX_ADVANTAGE_POINTS = 5;
 
@@ -34,7 +39,7 @@ async function updateTraitsBalance(): Promise<void> {
   });
 }
 
-on('change:repeating_avantages:av-cout remove:repeating_avantages', () => {
+on(repeatEvents('avantages', [ 'av-cout' ], true), () => {
   void updateTraitsBalance();
 });
 

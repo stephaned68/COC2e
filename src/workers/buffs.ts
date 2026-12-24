@@ -5,7 +5,16 @@ import {
   VOIES_INDICES,
   type BuffTargetKey,
 } from '../data/coc2e';
-import { getAttrsAsync, getRepeatingRowsAsync, rptParse, toBool, toInt, toStr } from './utils';
+import {
+  changeEvent,
+  repeatEvents,
+  getAttrsAsync,
+  getRepeatingRowsAsync,
+  rptParse,
+  toBool,
+  toInt,
+  toStr 
+} from './utils';
 
 const VALID_TARGETS = new Set<string>(BUFF_TARGETS.map((t) => t.key));
 
@@ -63,8 +72,7 @@ async function rebuildBuffLists(specificTargets?: BuffTargetKey[]): Promise<void
 }
 
 // When active flag, name, or value changes on a row, rebuild only that row's target list
-on(
-  'change:repeating_buffs:buff-actif change:repeating_buffs:buff-nom change:repeating_buffs:buff-valeur',
+on(changeEvent([ 'buff-actif', 'buff-nom', 'buff-valeur' ], 'buffs'),
   async (eventInfo) => {
     const { section, rowId } = rptParse(eventInfo.sourceAttribute);
     if (!section || !rowId) return;
@@ -80,7 +88,7 @@ on(
 );
 
 // When target changes or a row is deleted, rebuild all target lists cleanly
-on('change:repeating_buffs:buff-cible remove:repeating_buffs', () => {
+on(repeatEvents('buffs', [ 'buff_cible' ], true), () => {
   void rebuildBuffLists();
 });
 
@@ -153,7 +161,6 @@ BUFF_TARGETS.forEach(({ key }) => {
 const DYNAMIC_SOURCE_EVENTS = [
   ...CARACTERISTIQUES.map((c) => `change:${c.key}`),
   ...VOIES_INDICES.map((v) => `change:rang_voie_${v}`),
-  'change:niveau',
 ].join(' ');
 
 on(DYNAMIC_SOURCE_EVENTS, async () => {

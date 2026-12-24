@@ -1271,18 +1271,6 @@
     { key: "def", label: "D\xE9fense (DEF)" }
   ];
 
-  // src/workers/utils/cast.ts
-  function toInt(val, fallback = 0) {
-    const parsed = parseInt(String(val ?? ""), 10);
-    return Number.isNaN(parsed) ? fallback : parsed;
-  }
-  function toBool(val) {
-    return toInt(val) === 1;
-  }
-  function toStr(val, fallback = "") {
-    return val || fallback;
-  }
-
   // src/workers/utils/async.ts
   function restoreCharId(targetId) {
     const previousId = getActiveCharacterId();
@@ -1319,6 +1307,39 @@
         reject(err);
       }
     }).finally(() => restoreCharId(priorId));
+  }
+
+  // src/workers/utils/cast.ts
+  function toInt(val, fallback = 0) {
+    const parsed = parseInt(String(val ?? ""), 10);
+    return Number.isNaN(parsed) ? fallback : parsed;
+  }
+  function toBool(val) {
+    return toInt(val) === 1;
+  }
+  function toStr(val, fallback = "") {
+    return val || fallback;
+  }
+
+  // src/workers/utils/events.ts
+  function eventList(eventName, attributes, joinChar = "") {
+    const result = attributes.map((attr) => `${eventName}:${attr.toLowerCase()}`);
+    return joinChar !== "" ? result.join(joinChar) : result;
+  }
+  function changeEvent(attributes, section = "") {
+    if (section !== "")
+      attributes = attributes.map((attr) => `repeating_${section}:${attr}`);
+    return eventList("change", attributes, " ");
+  }
+  function repeatEvents(section, attributes = [], withRemove = true, withReorder = false) {
+    let change = "";
+    if (attributes.length > 0)
+      change = changeEvent(attributes, section);
+    else
+      change = `change:repeating_${section}`;
+    const remove = withRemove ? ` remove:repeating_${section}` : "";
+    const reorder = withReorder ? ` change:_reporder:${section}` : "";
+    return `${change}${remove}${reorder}`;
   }
 
   // src/workers/utils/repeat.ts
@@ -1497,7 +1518,17 @@
     });
   }
   on(
-    "change:for change:agi change:int change:per change:init_buff change:atc_buff change:atd_buff change:def_buff change:malus_sante",
+    changeEvent([
+      "agi",
+      "for",
+      "int",
+      "per",
+      "init_buff",
+      "atc_buff",
+      "atd_buff",
+      "def_buff",
+      "malus_sante"
+    ]),
     () => {
       void updateCombatStats();
     }
@@ -1548,12 +1579,13 @@
     const critBonusAttr = rptAttr(section, "arme-crit-bonus", rowId);
     const values = await getAttrsAsync([dmgAttr]);
     const formula = toStr(values[dmgAttr]).trim();
-    const match = formula.match(/^(\d+)d(\d+)/i);
+    const match = formula.match(/^(\d+)d(\d+)([ ]*\+[ ]*\d+)?/i);
     if (match) {
       const diceCount = toInt(match[1], 1);
       const dieFaces = toInt(match[2], 0);
+      const plus = toInt(match[3], 0);
       setAttrs({
-        [critBonusAttr]: diceCount * dieFaces
+        [critBonusAttr]: plus + diceCount * dieFaces
       });
     }
   });
@@ -1820,7 +1852,7 @@
     setAttrs(updates);
   }
   on(
-    "change:repeating_buffs:buff-actif change:repeating_buffs:buff-nom change:repeating_buffs:buff-valeur",
+    changeEvent(["buff-actif", "buff-nom", "buff-valeur"], "buffs"),
     async (eventInfo) => {
       const { section, rowId } = rptParse(eventInfo.sourceAttribute);
       if (!section || !rowId) return;
@@ -1832,7 +1864,7 @@
       }
     }
   );
-  on("change:repeating_buffs:buff-cible remove:repeating_buffs", () => {
+  on(repeatEvents("buffs", ["buff_cible"], true), () => {
     void rebuildBuffLists();
   });
   on("sheet:opened", () => {
@@ -1877,8 +1909,7 @@
   });
   var DYNAMIC_SOURCE_EVENTS = [
     ...CARACTERISTIQUES.map((c) => `change:${c.key}`),
-    ...VOIES_INDICES.map((v) => `change:rang_voie_${v}`),
-    "change:niveau"
+    ...VOIES_INDICES.map((v) => `change:rang_voie_${v}`)
   ].join(" ");
   on(DYNAMIC_SOURCE_EVENTS, async () => {
     const listKeys = BUFF_TARGETS.map((t) => `${t.key}_buff_list`);
