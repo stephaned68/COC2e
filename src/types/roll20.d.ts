@@ -52,6 +52,10 @@ declare global {
     callback: (results: Roll20RollResult) => void
   ): void;
 
+  function startRoll(
+    rollString: string
+  ): Promise<Roll20RollResult>;
+
   function finishRoll(
     rollId: string,
     computedResults?: Record<string, string | number>
