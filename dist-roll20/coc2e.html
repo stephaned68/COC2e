@@ -38,6 +38,7 @@
 
   <div class="dice-mode-bar">
   <span class="dice-mode-title">Type de jet :</span>
+
   <div class="dice-mode-group">
     <label class="dice-mode-option">
         <input type="radio" name="attr_mode_de" value="2d20kl1">
@@ -50,6 +51,15 @@
         <span class="dice-mode-btn mode-2d20kh1">D&#xe9; bonus</span>
       </label>
   </div>
+
+  
+  <label class="mod-switch-label" title="Afficher une fen&#xea;tre de saisie pour un modificateur circonstanciel avant chaque jet">
+    <span class="mod-switch-text">Mod. circonstanciel</span>
+    <span class="toggle-switch">
+      <input type="checkbox" name="attr_demander_mod" value="1" checked>
+      <span class="toggle-slider"></span>
+    </span>
+  </label>
 </div>
 
   <input type="hidden" class="tab-state" name="attr_tab" value="caracteristiques">
@@ -1367,9 +1377,10 @@
       useTracker = false,
       askModifier = true
     } = options;
-    getAttrs(["character_name", "mode_de", "malus_sante"], (values) => {
+    getAttrs(["character_name", "mode_de", "malus_sante", "demander_mod"], (values) => {
       const charName = values.character_name || "Personnage";
       const baseDice = values.mode_de || "1d20";
+      const shouldAskMod = askModifier && toBool(values.demander_mod);
       const modeSuffix = baseDice === "2d20kh1" ? " (D\xE9 bonus)" : baseDice === "2d20kl1" ? " (D\xE9 malus)" : "";
       const diceWithCrit = `${baseDice}cf1cs>${critThreshold}`;
       const blocks = [
@@ -1388,7 +1399,7 @@
             termesPush(terms, `${healthPenalty}[Sant\xE9]`);
           }
         }
-        if (askModifier) {
+        if (shouldAskMod) {
           terms.push("?{Modificateur|0}[Mod.]");
         }
         const trackerSuffix = useTracker ? " &{tracker}" : "";
@@ -1800,11 +1811,11 @@
       const rawVal = toStr(row["buff-valeur"]).trim();
       if (rawVal === "") continue;
       const label = toStr(row["buff-nom"], "Buff").trim();
-      listsByTarget[target].push(`${label}: ${rawVal};`);
+      listsByTarget[target].push(`${label}: ${rawVal}`);
     }
     const updates = {};
     targetsToUpdate.forEach((target) => {
-      updates[`${target}_buff_list`] = listsByTarget[target].join(" ");
+      updates[`${target}_buff_list`] = listsByTarget[target].join("\n");
     });
     setAttrs(updates);
   }
@@ -1838,7 +1849,7 @@
     const refMatches = [...rawList.matchAll(/\[([a-z0-9_-]+)\]/gi)];
     const referencedAttrs = Array.from(new Set(refMatches.map((m) => m[1])));
     const refValues = referencedAttrs.length > 0 ? await getAttrsAsync(referencedAttrs) : {};
-    const entries = rawList.split(";").map((entry) => entry.trim()).filter((entry) => entry !== "");
+    const entries = rawList.split("\n").map((entry) => entry.trim()).filter((entry) => entry !== "");
     let totalBuff = 0;
     for (const entry of entries) {
       const colonIdx = entry.indexOf(":");

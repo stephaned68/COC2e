@@ -5,6 +5,7 @@ import { MODES_DE } from '../data/coc2e';
 
 <div class="dice-mode-bar">
   <span class="dice-mode-title">Type de jet :</span>
+
   <div class="dice-mode-group">
     {MODES_DE.map((mode) => (
       <label class="dice-mode-option">
@@ -18,6 +19,15 @@ import { MODES_DE } from '../data/coc2e';
       </label>
     ))}
   </div>
+
+  <!-- Interrupteur pour la Roll Query ?{Modificateur|0} -->
+  <label class="mod-switch-label" title="Afficher une fenêtre de saisie pour un modificateur circonstanciel avant chaque jet">
+    <span class="mod-switch-text">Mod. circonstanciel</span>
+    <span class="toggle-switch">
+      <input type="checkbox" name="attr_demander_mod" value="1" checked />
+      <span class="toggle-slider"></span>
+    </span>
+  </label>
 </div>
 
 <style is:global lang="scss">
@@ -96,5 +106,71 @@ import { MODES_DE } from '../data/coc2e';
       color: var(--color-bg-card);
     }
   }
-</style>
 
+  /* ========================================================================
+     INTERRUPTEUR (TOGGLE SWITCH) POUR LA ROLL QUERY
+     ======================================================================== */
+  label.mod-switch-label {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 0 0 8px;
+    border-left: 1px solid var(--color-border);
+    cursor: pointer;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  .mod-switch-text {
+    font-size: 0.78em;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--color-primary);
+  }
+
+  .toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 38px;
+    height: 20px;
+    flex-shrink: 0;
+
+    input[type="checkbox"] {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      margin: 0;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      inset: 0;
+      background-color: var(--color-border);
+      border-radius: 20px;
+      transition: background-color 0.2s ease;
+
+      &::before {
+        content: '';
+        position: absolute;
+        height: 14px;
+        width: 14px;
+        left: 3px;
+        bottom: 3px;
+        background-color: var(--color-bg-card);
+        border-radius: 50%;
+        transition: transform 0.2s ease;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+      }
+    }
+
+    input[type="checkbox"]:checked + .toggle-slider {
+      background-color: var(--color-primary);
+
+      &::before {
+        transform: translateX(18px);
+      }
+    }
+  }
+</style>

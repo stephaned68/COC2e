@@ -51,12 +51,12 @@ async function rebuildBuffLists(specificTargets?: BuffTargetKey[]): Promise<void
     if (rawVal === '') continue;
 
     const label = toStr(row['buff-nom'], 'Buff').trim();
-    listsByTarget[target].push(`${label}: ${rawVal};`);
+    listsByTarget[target].push(`${label}: ${rawVal}`);
   }
 
   const updates: Record<string, string> = {};
   targetsToUpdate.forEach((target) => {
-    updates[`${target}_buff_list`] = listsByTarget[target].join(' ');
+    updates[`${target}_buff_list`] = listsByTarget[target].join('\n');
   });
 
   setAttrs(updates);
@@ -110,7 +110,7 @@ async function evaluateBuffList(target: BuffTargetKey): Promise<void> {
 
   // Parse each entry formatted as "Name: expression;"
   const entries = rawList
-    .split(';')
+    .split('\n')
     .map((entry) => entry.trim())
     .filter((entry) => entry !== '');
 

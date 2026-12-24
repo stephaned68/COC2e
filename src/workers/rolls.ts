@@ -1,5 +1,5 @@
 // src/workers/rolls.ts
-import { toInt } from './utils';
+import { toBool, toInt } from './utils';
 
 export interface RollOptions {
   /** subtitle */
@@ -45,9 +45,10 @@ export function rollDice(options: RollOptions): void {
     askModifier = true,
   } = options;
 
-  getAttrs(['character_name', 'mode_de', 'malus_sante'], (values) => {
+  getAttrs(['character_name', 'mode_de', 'malus_sante', 'demander_mod'], (values) => {
     const charName = values.character_name || 'Personnage';
     const baseDice = values.mode_de || '1d20';
+    const shouldAskMod = askModifier && toBool(values.demander_mod);
 
     const modeSuffix =
       baseDice === '2d20kh1'
@@ -78,8 +79,8 @@ export function rollDice(options: RollOptions): void {
           termesPush(terms, `${healthPenalty}[Santé]`);
         }
       }
-
-      if (askModifier) {
+      
+      if (shouldAskMod) {
         terms.push('?{Modificateur|0}[Mod.]');
       }
 

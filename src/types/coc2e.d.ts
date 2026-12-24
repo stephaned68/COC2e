@@ -39,6 +39,7 @@ type COC2BuffListAttributes = {
 export interface COC2StaticAttributes extends COC2CaracAttributes {
   tab: TabKey;
   mode_de: ModeDeValue;
+  demander_mod: '0' | '1';
   character_name: string;
   character_token: string;
   profil: string;
