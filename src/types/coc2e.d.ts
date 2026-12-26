@@ -86,10 +86,17 @@ export interface COC2StaticAttributes extends COC2CaracAttributes {
   av_equilibre: 'ok' | 'desequilibre' | 'depassement';
 
   bdm: Roll20Number;
+  
+  cap_subtab: 'rolls' | 'buffs' | 'import';
+  import_voie_cible: VoieIndex;
+  import_voie_texte: string;
+  import_voie_statut: string;
 
   param_subtab: 'parametres' | 'version';
   prm_whisper_mode: '' | '/w gm ';
   prm_reset_mode_de: '0' | '1';
+  prm_echelle_nom: string; // Ex: "du Héros", "du Blues"...
+  echelle_evolution: Roll20Number; // 0 à 20
 
   version: string;
   version_fiche: string;

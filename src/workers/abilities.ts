@@ -79,6 +79,30 @@ VOIES_INDICES.forEach((voieIdx) => {
   });
 });
 
+function updateEvolutionScale(forcedValue?: number): void {
+  if (forcedValue !== undefined) {
+    setAttrs({ echelle_evolution: forcedValue });
+    return;
+  }
+
+  getAttrs(['echelle_evolution'], (values) => {
+    const clamped = Math.max(0, Math.min(20, toInt(values.echelle_evolution, 0)));
+    setAttrs({ echelle_evolution: clamped });
+  });
+}
+
+on('change:echelle_univers', (eventInfo) => {
+  if (eventInfo.sourceType === 'player') {
+    updateEvolutionScale();
+  }
+});
+
+Array.from({ length: 21 }, (_, idx) => {
+  on(`clicked:set_evolution_${idx}`, () => {
+    updateEvolutionScale(idx);
+  });
+});
+
 // Toggle description textarea visibility via gear icon
 on(clickedEvent(['roll-toggle-btn'], 'rolls') as string, async (eventInfo) => {
   const { section, rowId } = rptParse(eventInfo.sourceAttribute);

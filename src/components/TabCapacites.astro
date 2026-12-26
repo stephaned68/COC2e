@@ -5,14 +5,52 @@ import { CARACTERISTIQUES, VOIES_INDICES, BUFF_TARGETS } from '../data/coc2e';
 ---
 
 <div class="tab-capacites">
-  <!-- 1. Grille 3x2 des 6 Voies -->
+  <!-- Grille 3x2 des 6 Voies -->
   <div class="voies-grid">
     {VOIES_INDICES.map((v) => (
       <VoieCard voieIndex={v} />
     ))}
   </div>
 
-  <!-- 2. Sous-onglets : Jets de capacités (en premier) & Buffs -->
+    <!-- Seconde échelle (0 à 20) liée à l'univers -->
+  <div class="panel evolution-scale-panel">
+    <div class="evolution-scale-top">
+      <h3>Échelle <span name="attr_prm_echelle_nom"></span></h3>
+
+      <div class="health-counter">
+        <span>Valeur :</span>
+        <input
+          type="number"
+          name="attr_echelle_evolution"
+          value="0"
+          min="0"
+          max="20"
+          class="health-num-input"
+        />
+        <span class="health-max">/ 20</span>
+      </div>
+    </div>
+
+    <input type="hidden" class="evolution-tracker" name="attr_echelle_evolution" value="0" />
+    <div class="health-bar-steps">
+      {Array.from({ length: 21 }, (_, idx) => {
+        const isThreshold = idx === 5 || idx === 10 || idx === 15 || idx === 20;
+        return (
+          <button
+            type="action"
+            name={`act_set_evolution_${idx}`}
+            class={`wound-step u-step-${idx} ${isThreshold ? 'step-major' : ''}`}
+            title={`Fixer l'échelle à ${idx}`}
+          >
+            {idx}
+          </button>
+        );
+      })}
+    </div>
+  </div>
+
+
+  <!-- Sous-onglets : Jets de capacités & Buffs -->
   <div class="cap-subtabs-section">
     <input type="hidden" class="subtab-state" name="attr_cap_subtab" value="rolls" />
 
@@ -22,6 +60,9 @@ import { CARACTERISTIQUES, VOIES_INDICES, BUFF_TARGETS } from '../data/coc2e';
       </button>
       <button type="action" name="act_cap_subtab_buffs" class="subtab-btn btn-sub-buffs">
         Buffs
+      </button>
+      <button type="action" name="act_cap_subtab_import" class="subtab-btn btn-sub-import">
+        Import
       </button>
     </nav>
 
@@ -177,6 +218,44 @@ import { CARACTERISTIQUES, VOIES_INDICES, BUFF_TARGETS } from '../data/coc2e';
         </fieldset>
       </div>
     </div>
+    
+    <!-- Sous-onglet 3 : IMPORT DE VOIE DEPUIS LE PDF -->
+    <div class="subtab-panel panel-sub-import">
+      <div class="panel">
+        <h3>Importer une Voie depuis le livre de règles (PDF)</h3>
+
+        <div class="import-controls-row">
+          <label class="import-target-label">
+            <span>Voie cible :</span>
+            <select name="attr_import_voie_cible" class="import-voie-select">
+              {VOIES_INDICES.map((v) => (
+                <option value={v}>Voie {v} (V{v})</option>
+              ))}
+            </select>
+          </label>
+
+          <button
+            type="action"
+            name="act_import_voie_btn"
+            class="cbt-btn import-exec-btn"
+            title="Analyser le texte et remplir la voie sélectionnée"
+          >
+            <span class="material-icons">download</span>
+            <span>Importer dans la voie</span>
+          </button>
+
+          <span name="attr_import_voie_statut" class="import-status-msg"></span>
+        </div>
+
+        <textarea
+          name="attr_import_voie_texte"
+          rows="8"
+          placeholder="Collez ici le texte d'une voie copié depuis le PDF (Titre de la voie suivi des rangs 1. à 5.)..."
+          class="import-raw-textarea"
+        ></textarea>
+      </div>
+    </div>
+
   </div>
 </div>
 
@@ -188,6 +267,33 @@ import { CARACTERISTIQUES, VOIES_INDICES, BUFF_TARGETS } from '../data/coc2e';
     align-items: start;
     margin-bottom: 12px;
   }
+
+  .evolution-scale-panel {
+    margin-bottom: 12px;
+  }
+
+  .evolution-scale-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+
+    h3 {
+      flex: 1;
+      margin: 0;
+    }
+  }
+
+  /* Surbrillance du cran actif (0 à 20) pour l'échelle d'univers */
+  @for $i from 0 through 20 {
+    .evolution-tracker[value="#{$i}"] + .health-bar-steps .u-step-#{$i} {
+      background: var(--color-primary);
+      color: var(--color-bg-card);
+      font-weight: 800;
+    }
+  }
+
 
   /* ========================================================================
      SOUS-ONGLETS CAPACITÉS (BUFFS / JETS)
@@ -219,7 +325,8 @@ import { CARACTERISTIQUES, VOIES_INDICES, BUFF_TARGETS } from '../data/coc2e';
   }
 
   .subtab-state[value="buffs"] ~ .subtabs-nav .btn-sub-buffs,
-  .subtab-state[value="rolls"] ~ .subtabs-nav .btn-sub-rolls {
+  .subtab-state[value="rolls"] ~ .subtabs-nav .btn-sub-rolls,
+  .subtab-state[value="import"] ~ .subtabs-nav .btn-sub-import  {
     background: var(--color-primary);
     color: var(--color-bg-card);
   }
@@ -229,7 +336,8 @@ import { CARACTERISTIQUES, VOIES_INDICES, BUFF_TARGETS } from '../data/coc2e';
   }
 
   .subtab-state[value="buffs"] ~ .panel-sub-buffs,
-  .subtab-state[value="rolls"] ~ .panel-sub-rolls {
+  .subtab-state[value="rolls"] ~ .panel-sub-rolls,
+  .subtab-state[value="import"] ~ .panel-sub-import {
     display: block;
   }
   
@@ -490,4 +598,68 @@ import { CARACTERISTIQUES, VOIES_INDICES, BUFF_TARGETS } from '../data/coc2e';
     text-align: center;
     font-weight: 700;
   }
+
+  /* Interface d'import PDF */
+  .import-controls-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  label.import-target-label {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-weight: 700;
+    font-size: 0.85em;
+    color: var(--color-primary);
+  }
+
+  .import-voie-select {
+    width: auto !important;
+    height: 28px;
+    margin: 0;
+    font-weight: 700;
+    font-size: 0.85em;
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    padding: 2px 6px;
+  }
+
+  button[type="action"].import-exec-btn {
+    width: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    font-size: 0.82em;
+
+    .material-icons {
+      font-size: 16px;
+    }
+  }
+
+  .import-status-msg {
+    font-size: 0.82em;
+    font-weight: 700;
+    color: var(--color-success);
+  }
+
+  .import-raw-textarea {
+    width: 100% !important;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 8px;
+    font-size: 0.85em;
+    line-height: 1.4;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    resize: vertical;
+  }
+  
 </style>

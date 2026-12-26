@@ -1209,6 +1209,67 @@
 </div>
   </div>
 
+    
+  <div class="panel evolution-scale-panel">
+    <div class="evolution-scale-top">
+      <h3>&#xc9;chelle <span name="attr_prm_echelle_nom"></span></h3>
+
+      <div class="health-counter">
+        <span>Valeur :</span>
+        <input type="number" name="attr_echelle_evolution" value="0" min="0" max="20" class="health-num-input">
+        <span class="health-max">/ 20</span>
+      </div>
+    </div>
+
+    <input type="hidden" class="evolution-tracker" name="attr_echelle_evolution" value="0">
+    <div class="health-bar-steps">
+      <button type="action" name="act_set_evolution_0" class="wound-step u-step-0 " title="Fixer l'&#xe9;chelle &#xe0; 0">
+            0
+          </button><button type="action" name="act_set_evolution_1" class="wound-step u-step-1 " title="Fixer l'&#xe9;chelle &#xe0; 1">
+            1
+          </button><button type="action" name="act_set_evolution_2" class="wound-step u-step-2 " title="Fixer l'&#xe9;chelle &#xe0; 2">
+            2
+          </button><button type="action" name="act_set_evolution_3" class="wound-step u-step-3 " title="Fixer l'&#xe9;chelle &#xe0; 3">
+            3
+          </button><button type="action" name="act_set_evolution_4" class="wound-step u-step-4 " title="Fixer l'&#xe9;chelle &#xe0; 4">
+            4
+          </button><button type="action" name="act_set_evolution_5" class="wound-step u-step-5 step-major" title="Fixer l'&#xe9;chelle &#xe0; 5">
+            5
+          </button><button type="action" name="act_set_evolution_6" class="wound-step u-step-6 " title="Fixer l'&#xe9;chelle &#xe0; 6">
+            6
+          </button><button type="action" name="act_set_evolution_7" class="wound-step u-step-7 " title="Fixer l'&#xe9;chelle &#xe0; 7">
+            7
+          </button><button type="action" name="act_set_evolution_8" class="wound-step u-step-8 " title="Fixer l'&#xe9;chelle &#xe0; 8">
+            8
+          </button><button type="action" name="act_set_evolution_9" class="wound-step u-step-9 " title="Fixer l'&#xe9;chelle &#xe0; 9">
+            9
+          </button><button type="action" name="act_set_evolution_10" class="wound-step u-step-10 step-major" title="Fixer l'&#xe9;chelle &#xe0; 10">
+            10
+          </button><button type="action" name="act_set_evolution_11" class="wound-step u-step-11 " title="Fixer l'&#xe9;chelle &#xe0; 11">
+            11
+          </button><button type="action" name="act_set_evolution_12" class="wound-step u-step-12 " title="Fixer l'&#xe9;chelle &#xe0; 12">
+            12
+          </button><button type="action" name="act_set_evolution_13" class="wound-step u-step-13 " title="Fixer l'&#xe9;chelle &#xe0; 13">
+            13
+          </button><button type="action" name="act_set_evolution_14" class="wound-step u-step-14 " title="Fixer l'&#xe9;chelle &#xe0; 14">
+            14
+          </button><button type="action" name="act_set_evolution_15" class="wound-step u-step-15 step-major" title="Fixer l'&#xe9;chelle &#xe0; 15">
+            15
+          </button><button type="action" name="act_set_evolution_16" class="wound-step u-step-16 " title="Fixer l'&#xe9;chelle &#xe0; 16">
+            16
+          </button><button type="action" name="act_set_evolution_17" class="wound-step u-step-17 " title="Fixer l'&#xe9;chelle &#xe0; 17">
+            17
+          </button><button type="action" name="act_set_evolution_18" class="wound-step u-step-18 " title="Fixer l'&#xe9;chelle &#xe0; 18">
+            18
+          </button><button type="action" name="act_set_evolution_19" class="wound-step u-step-19 " title="Fixer l'&#xe9;chelle &#xe0; 19">
+            19
+          </button><button type="action" name="act_set_evolution_20" class="wound-step u-step-20 step-major" title="Fixer l'&#xe9;chelle &#xe0; 20">
+            20
+          </button>
+    </div>
+  </div>
+
+
   
   <div class="cap-subtabs-section">
     <input type="hidden" class="subtab-state" name="attr_cap_subtab" value="rolls">
@@ -1220,6 +1281,9 @@
       <button type="action" name="act_cap_subtab_buffs" class="subtab-btn btn-sub-buffs">
         Buffs
       </button>
+      <button type="action" name="act_cap_subtab_import" class="subtab-btn btn-sub-import">
+        Import
+      </button>
     </nav>
 
     
@@ -1228,7 +1292,7 @@
         <div class="cap-rolls-header">
           <span></span>
           <span class="col-left">Nom du jet</span>
-          <span>Carac. &amp; Mode de d&#xe9;</span>
+          <span>Carac. &amp; D&#xe9;</span>
           <span>Rangs de Voies &amp; Bonus</span>
           <span></span>
         </div>
@@ -1339,6 +1403,32 @@
         </fieldset>
       </div>
     </div>
+    
+    
+    <div class="subtab-panel panel-sub-import">
+      <div class="panel">
+        <h3>Importer une Voie depuis le livre de r&#xe8;gles (PDF)</h3>
+
+        <div class="import-controls-row">
+          <label class="import-target-label">
+            <span>Voie cible :</span>
+            <select name="attr_import_voie_cible" class="import-voie-select">
+              <option value="1">Voie 1 (V1)</option><option value="2">Voie 2 (V2)</option><option value="3">Voie 3 (V3)</option><option value="4">Voie 4 (V4)</option><option value="5">Voie 5 (V5)</option><option value="6">Voie 6 (V6)</option>
+            </select>
+          </label>
+
+          <button type="action" name="act_import_voie_btn" class="cbt-btn import-exec-btn" title="Analyser le texte et remplir la voie s&#xe9;lectionn&#xe9;e">
+            <span class="material-icons">download</span>
+            <span>Importer dans la voie</span>
+          </button>
+
+          <span name="attr_import_voie_statut" class="import-status-msg"></span>
+        </div>
+
+        <textarea name="attr_import_voie_texte" rows="8" placeholder="Collez ici le texte d'une voie copi&#xe9; depuis le PDF (Titre de la voie suivi des rangs 1. &#xe0; 5.)..." class="import-raw-textarea"></textarea>
+      </div>
+    </div>
+
   </div>
 </div>
   </div>
@@ -1396,6 +1486,14 @@
             <span class="toggle-slider"></span>
           </label>
         </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-title">Nom de l'&#xe9;chelle d'&#xe9;volution</span>
+          <span class="setting-desc"></span>
+        </div>
+        <input type="text" name="attr_prm_echelle_nom" value="du H&#xe9;ros" placeholder="du H&#xe9;ros" class="setting-text-input">
       </div>
     </div>
   </div>
@@ -1717,6 +1815,16 @@
       });
       return { rowId, ...fieldsData };
     });
+  }
+
+  // src/workers/utils/text.ts
+  function capitalize(txt, forceLower = true) {
+    if (txt && txt !== "")
+      return txt.charAt(0).toUpperCase() + (forceLower ? txt.substring(1).toLowerCase() : txt.substring(1));
+    return txt;
+  }
+  function singleSpace(str) {
+    return str.replace(/\s\s+/g, " ");
   }
 
   // src/workers/rolls.ts
@@ -2207,6 +2315,26 @@
       });
     });
   });
+  function updateEvolutionScale(forcedValue) {
+    if (forcedValue !== void 0) {
+      setAttrs({ echelle_evolution: forcedValue });
+      return;
+    }
+    getAttrs(["echelle_evolution"], (values) => {
+      const clamped = Math.max(0, Math.min(20, toInt(values.echelle_evolution, 0)));
+      setAttrs({ echelle_evolution: clamped });
+    });
+  }
+  on("change:echelle_univers", (eventInfo) => {
+    if (eventInfo.sourceType === "player") {
+      updateEvolutionScale();
+    }
+  });
+  Array.from({ length: 21 }, (_, idx) => {
+    on(`clicked:set_evolution_${idx}`, () => {
+      updateEvolutionScale(idx);
+    });
+  });
   on(clickedEvent(["roll-toggle-btn"], "rolls"), async (eventInfo) => {
     const { section, rowId } = rptParse(eventInfo.sourceAttribute);
     if (!section || !rowId) return;
@@ -2419,6 +2547,81 @@
         await evaluateBuffList(key);
       }
     }
+  });
+
+  // src/workers/import.ts
+  function cleanVoieTitle(rawHeader) {
+    const withoutPrefix = rawHeader.replace(/^voie\s+(?:de\s+la\s+|de\s+l['’]\s*|des\s+|du\s+|de\s+|d['’]\s*)/i, "").trim();
+    return withoutPrefix ? capitalize(withoutPrefix, true) : "Voie import\xE9e";
+  }
+  function parseVoieFromPdfText(rawText) {
+    const sanitized = rawText.replace(/\r\n?/g, "\n").replace(/[\u0000-\u0009\u000B-\u001F\u007F-\u009F\uFFFD]+/g, "").replace(/\u00A0/g, " ").trim();
+    if (!sanitized) return null;
+    const firstRankMatch = sanitized.match(/(?:^|\n)\s*1\s*[-.):]\s+/);
+    if (!firstRankMatch || firstRankMatch.index === void 0) {
+      return null;
+    }
+    let headerBlock = sanitized.slice(0, firstRankMatch.index).trim();
+    headerBlock = headerBlock.replace(/\n?\s*[ÉE]quipement\s+de\s+d[ée]part\s*:[\s\S]*$/i, "").trim();
+    const flattenedHeader = singleSpace(headerBlock.replace(/\n+/g, " ")).trim();
+    const voieName = cleanVoieTitle(flattenedHeader);
+    const ranksSection = sanitized.slice(firstRankMatch.index).trim();
+    const rankBlocks = ranksSection.split(/(?=(?:^|\n)\s*[1-5]\s*[-.):]\s+)/);
+    const ranks = {};
+    for (const block of rankBlocks) {
+      const trimmedBlock = block.trim();
+      const firstNewlineIdx = trimmedBlock.indexOf("\n");
+      const firstLine = firstNewlineIdx !== -1 ? trimmedBlock.slice(0, firstNewlineIdx).trim() : trimmedBlock;
+      const rawDesc = firstNewlineIdx !== -1 ? trimmedBlock.slice(firstNewlineIdx + 1).trim() : "";
+      const titleMatch = firstLine.match(/^([1-5])\s*[-.):]\s+(.+)$/);
+      if (!titleMatch) continue;
+      const rankNum = toInt(titleMatch[1], 0);
+      if (rankNum < 1 || rankNum > 5) continue;
+      const abilityTitle = singleSpace(titleMatch[2]).trim();
+      const cleanDesc = singleSpace(
+        rawDesc.replace(/([a-zàâäéèêëîïôöùûüç])-\n\s*([a-zàâäéèêëîïôöùûüç])/gi, "$1$2").replace(/\n+/g, " ")
+      ).trim();
+      ranks[rankNum] = {
+        title: abilityTitle || `Capacit\xE9 rang ${rankNum}`,
+        description: cleanDesc
+      };
+    }
+    if (Object.keys(ranks).length === 0) {
+      return null;
+    }
+    return { name: voieName, ranks };
+  }
+  on("clicked:cap_subtab_import", () => {
+    setAttrs({
+      cap_subtab: "import",
+      import_voie_statut: ""
+    });
+  });
+  on("clicked:import_voie_btn", async () => {
+    const values = await getAttrsAsync(["import_voie_cible", "import_voie_texte"]);
+    const targetVoie = toInt(values.import_voie_cible, 1) || 1;
+    const rawText = toStr(values.import_voie_texte);
+    if (!VOIES_INDICES.includes(targetVoie)) return;
+    const parsed = parseVoieFromPdfText(rawText);
+    if (!parsed) {
+      setAttrs({
+        import_voie_statut: "Format non reconnu (v\xE9rifiez la pr\xE9sence des rangs 1 - \xE0 5 -)."
+      });
+      return;
+    }
+    const updates = {
+      [`voie_${targetVoie}_nom`]: parsed.name,
+      import_voie_texte: "",
+      import_voie_statut: `Voie V${targetVoie} (\xAB ${parsed.name} \xBB) import\xE9e avec succ\xE8s !`
+    };
+    RANGS_INDICES.forEach((r) => {
+      const rankData = parsed.ranks[r];
+      if (rankData) {
+        updates[`voie_${targetVoie}_titre_${r}`] = rankData.title;
+        updates[`voie_${targetVoie}_desc_${r}`] = rankData.description;
+      }
+    });
+    setAttrs(updates);
   });
 
   // src/workers/settings.ts

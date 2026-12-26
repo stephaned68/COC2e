@@ -1299,6 +1299,149 @@ button[type=action].rang-chat-btn .material-icons {
   margin-bottom: 12px;
 }
 
+.evolution-scale-panel {
+  margin-bottom: 12px;
+}
+
+.evolution-scale-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.evolution-scale-top h3 {
+  flex: 1;
+  margin: 0;
+}
+
+/* Surbrillance du cran actif (0 à 20) pour l'échelle d'univers */
+.evolution-tracker[value="0"] + .health-bar-steps .u-step-0 {
+  background: var(--color-primary);
+  color: var(--color-bg-card);
+  font-weight: 800;
+}
+
+.evolution-tracker[value="1"] + .health-bar-steps .u-step-1 {
+  background: var(--color-primary);
+  color: var(--color-bg-card);
+  font-weight: 800;
+}
+
+.evolution-tracker[value="2"] + .health-bar-steps .u-step-2 {
+  background: var(--color-primary);
+  color: var(--color-bg-card);
+  font-weight: 800;
+}
+
+.evolution-tracker[value="3"] + .health-bar-steps .u-step-3 {
+  background: var(--color-primary);
+  color: var(--color-bg-card);
+  font-weight: 800;
+}
+
+.evolution-tracker[value="4"] + .health-bar-steps .u-step-4 {
+  background: var(--color-primary);
+  color: var(--color-bg-card);
+  font-weight: 800;
+}
+
+.evolution-tracker[value="5"] + .health-bar-steps .u-step-5 {
+  background: var(--color-primary);
+  color: var(--color-bg-card);
+  font-weight: 800;
+}
+
+.evolution-tracker[value="6"] + .health-bar-steps .u-step-6 {
+  background: var(--color-primary);
+  color: var(--color-bg-card);
+  font-weight: 800;
+}
+
+.evolution-tracker[value="7"] + .health-bar-steps .u-step-7 {
+  background: var(--color-primary);
+  color: var(--color-bg-card);
+  font-weight: 800;
+}
+
+.evolution-tracker[value="8"] + .health-bar-steps .u-step-8 {
+  background: var(--color-primary);
+  color: var(--color-bg-card);
+  font-weight: 800;
+}
+
+.evolution-tracker[value="9"] + .health-bar-steps .u-step-9 {
+  background: var(--color-primary);
+  color: var(--color-bg-card);
+  font-weight: 800;
+}
+
+.evolution-tracker[value="10"] + .health-bar-steps .u-step-10 {
+  background: var(--color-primary);
+  color: var(--color-bg-card);
+  font-weight: 800;
+}
+
+.evolution-tracker[value="11"] + .health-bar-steps .u-step-11 {
+  background: var(--color-primary);
+  color: var(--color-bg-card);
+  font-weight: 800;
+}
+
+.evolution-tracker[value="12"] + .health-bar-steps .u-step-12 {
+  background: var(--color-primary);
+  color: var(--color-bg-card);
+  font-weight: 800;
+}
+
+.evolution-tracker[value="13"] + .health-bar-steps .u-step-13 {
+  background: var(--color-primary);
+  color: var(--color-bg-card);
+  font-weight: 800;
+}
+
+.evolution-tracker[value="14"] + .health-bar-steps .u-step-14 {
+  background: var(--color-primary);
+  color: var(--color-bg-card);
+  font-weight: 800;
+}
+
+.evolution-tracker[value="15"] + .health-bar-steps .u-step-15 {
+  background: var(--color-primary);
+  color: var(--color-bg-card);
+  font-weight: 800;
+}
+
+.evolution-tracker[value="16"] + .health-bar-steps .u-step-16 {
+  background: var(--color-primary);
+  color: var(--color-bg-card);
+  font-weight: 800;
+}
+
+.evolution-tracker[value="17"] + .health-bar-steps .u-step-17 {
+  background: var(--color-primary);
+  color: var(--color-bg-card);
+  font-weight: 800;
+}
+
+.evolution-tracker[value="18"] + .health-bar-steps .u-step-18 {
+  background: var(--color-primary);
+  color: var(--color-bg-card);
+  font-weight: 800;
+}
+
+.evolution-tracker[value="19"] + .health-bar-steps .u-step-19 {
+  background: var(--color-primary);
+  color: var(--color-bg-card);
+  font-weight: 800;
+}
+
+.evolution-tracker[value="20"] + .health-bar-steps .u-step-20 {
+  background: var(--color-primary);
+  color: var(--color-bg-card);
+  font-weight: 800;
+}
+
 /* ========================================================================
    SOUS-ONGLETS CAPACITÉS (BUFFS / JETS)
    ======================================================================== */
@@ -1328,7 +1471,8 @@ button[type=action].subtab-btn:hover {
 }
 
 .subtab-state[value=buffs] ~ .subtabs-nav .btn-sub-buffs,
-.subtab-state[value=rolls] ~ .subtabs-nav .btn-sub-rolls {
+.subtab-state[value=rolls] ~ .subtabs-nav .btn-sub-rolls,
+.subtab-state[value=import] ~ .subtabs-nav .btn-sub-import {
   background: var(--color-primary);
   color: var(--color-bg-card);
 }
@@ -1338,7 +1482,8 @@ button[type=action].subtab-btn:hover {
 }
 
 .subtab-state[value=buffs] ~ .panel-sub-buffs,
-.subtab-state[value=rolls] ~ .panel-sub-rolls {
+.subtab-state[value=rolls] ~ .panel-sub-rolls,
+.subtab-state[value=import] ~ .panel-sub-import {
   display: block;
 }
 
@@ -1586,6 +1731,68 @@ label.voie-check-pill input[type=checkbox]:checked + span {
 .buff-val-input {
   text-align: center;
   font-weight: 700;
+}
+
+/* Interface d'import PDF */
+.import-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+label.import-target-label {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-weight: 700;
+  font-size: 0.85em;
+  color: var(--color-primary);
+}
+
+.import-voie-select {
+  width: auto !important;
+  height: 28px;
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.85em;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  padding: 2px 6px;
+}
+
+button[type=action].import-exec-btn {
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  font-size: 0.82em;
+}
+button[type=action].import-exec-btn .material-icons {
+  font-size: 16px;
+}
+
+.import-status-msg {
+  font-size: 0.82em;
+  font-weight: 700;
+  color: var(--color-success);
+}
+
+.import-raw-textarea {
+  width: 100% !important;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 8px;
+  font-size: 0.85em;
+  line-height: 1.4;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  resize: vertical;
 }.panel {
   border: 1px solid #334155;
   border-radius: 4px;
@@ -1683,6 +1890,17 @@ label.toggle-switch {
   border: 1px solid var(--color-border);
   border-radius: 3px;
   padding: 2px 6px;
+}
+
+.setting-text-input {
+  width: 190px !important;
+  height: 28px;
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.85em;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  padding: 2px 8px;
 }
 
 /* Notes de version */
