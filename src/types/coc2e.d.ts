@@ -19,6 +19,12 @@ type COC2CaracAttributes = {
   [K in `${CaracteristiqueKey}_base`]: Roll20Number;
 } & {
   [K in `${CaracteristiqueKey}_buff`]: Roll20Number;
+} & {
+  [K in `${CaracteristiqueKey}_action`]: string;
+};
+
+type COC2ConditionsAttributes = {
+  [K in `etat_${EtatPrejudiciableKey}`]: '0' | '1';
 };
 
 /** Génération dynamique des clés des 6 Voies × 5 rangs */
@@ -98,8 +104,10 @@ export interface COC2AvantageRow {
 
 // Structure d'une ligne de repeating_armes
 export interface COC2ArmeRow {
+  'arme-action': string;
   'arme-nom': string;
   'arme-type': 'none' | 'atc' | 'atd';
+  'arme-mode': ModeDeValue | '0' | '';
   'arme-atk-bonus': Roll20Number;
   'arme-crit': Roll20Number;
   'arme-dm': string;
@@ -111,6 +119,7 @@ export interface COC2ArmeRow {
 }
 
 export interface COC2RollRow extends COC2RollVoieFlags {
+  'roll-action': string;
   'roll-nom': string;
   'roll-carac': CaracteristiqueKey | 'none';
   'roll-mode': ModeDeValue | '0' | '';
@@ -126,7 +135,10 @@ export interface COC2BuffRow {
   'buff-valeur': string; // ex: "+2", "-1", "[cha]", "[rang_voie_2]"
 }
 
-export type COC2Attributes = COC2StaticAttributes & COC2VoiesAttributes & COC2BuffListAttributes;
+export type COC2Attributes = COC2StaticAttributes &
+  COC2VoiesAttributes &
+  COC2BuffListAttributes &
+  COC2ConditionsAttributes;
 
 export const REPEATING_SECTIONS = [
   'avantages',

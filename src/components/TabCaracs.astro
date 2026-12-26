@@ -1,6 +1,7 @@
 ---
 // src/components/TabCaracteristiques.astro
 import StatsGrid from './StatsGrid.astro';
+import { ETATS_PREJUDICIABLES } from '../data/coc2e';
 import { PALIERS_SANTE } from '../data/coc2e';
 ---
 
@@ -9,94 +10,112 @@ import { PALIERS_SANTE } from '../data/coc2e';
   <div class="top-two-cols">
     <StatsGrid />
     
-    <!-- Bloc Combat & Défense -->
-    <div class="panel combat-panel">
-      <div class="combat-header-row">
-        <span class="col-label">Combat</span>
-        <span class="col-val" title="Valeur calculée depuis les caractéristiques">Base</span>
-        <span class="col-val" title="Bonus de capacités">Buff</span>
-        <span class="col-val" title="Total final">Total</span>
+    <div class="right-combat-col">
+      <!-- Bloc Combat & Défense -->
+      <div class="panel combat-panel">
+        <div class="combat-header-row">
+          <span class="col-label">Combat</span>
+          <span class="col-val" title="Valeur calculée depuis les caractéristiques">Base</span>
+          <span class="col-val" title="Bonus de capacités">Buff</span>
+          <span class="col-val" title="Total final">Total</span>
+        </div>
+  
+        <div class="combat-list">
+          <!-- 1. INITIATIVE -->
+          <div class="combat-row">
+            <button type="action" class="cbt-btn" name="act_roll_init" title="Envoyer l'Initiative fixe (10 + INT + PER + Buff) au Tracker">
+              INITIATIVE
+            </button>
+            <span name="attr_init_base" class="cbt-span cbt-base"></span>
+  
+            <div class="buff-cell-wrapper">
+              <input type="hidden" class="signed-val" name="attr_init_buff" value="0" />
+              <span name="attr_init_buff" class="cbt-span cbt-buff"></span>
+              
+              <input type="hidden" class="buff-list-state" name="attr_init_buff_list" value="" />
+              <span name="attr_init_buff_list" class="buff-tooltip"></span>
+            </div>
+  
+            <span name="attr_init" class="cbt-span cbt-total"></span>
+          </div>
+  
+          <!-- 2. ATC -->
+          <div class="combat-row">
+            <button type="action" class="cbt-btn" name="act_roll_atc" title="Attaque au Contact (FOR + Buff)">
+              ATC
+            </button>
+            <input type="hidden" class="signed-val" name="attr_atc_base" value="0" />
+            <span name="attr_atc_base" class="cbt-span cbt-base"></span>
+  
+            <div class="buff-cell-wrapper">
+              <input type="hidden" class="signed-val" name="attr_atc_buff" value="0" />
+              <span name="attr_atc_buff" class="cbt-span cbt-buff"></span>
+  
+              <input type="hidden" class="buff-list-state" name="attr_atc_buff_list" value="" />
+              <span name="attr_atc_buff_list" class="buff-tooltip"></span>
+            </div>
+  
+            <input type="hidden" class="signed-val" name="attr_atc" value="0" />
+            <span name="attr_atc" class="cbt-span cbt-total"></span>
+          </div>
+  
+          <!-- 3. ATD -->
+          <div class="combat-row">
+            <button type="action" class="cbt-btn" name="act_roll_atd" title="Attaque à Distance (AGI + Buff)">
+              ATD
+            </button>
+            <input type="hidden" class="signed-val" name="attr_atd_base" value="0" />
+            <span name="attr_atd_base" class="cbt-span cbt-base"></span>
+  
+            <div class="buff-cell-wrapper">
+              <input type="hidden" class="signed-val" name="attr_atd_buff" value="0" />
+              <span name="attr_atd_buff" class="cbt-span cbt-buff"></span>
+              
+              <input type="hidden" class="buff-list-state" name="attr_atd_buff_list" value="" />
+              <span name="attr_atd_buff_list" class="buff-tooltip"></span>
+            </div>
+  
+            <input type="hidden" class="signed-val" name="attr_atd" value="0" />
+            <span name="attr_atd" class="cbt-span cbt-total"></span>
+          </div>
+  
+          <!-- 4. DÉFENSE -->
+          <div class="combat-row">
+            <div class="cbt-static-label" title="Défense (10 + AGI + PER + Buff)">
+              DÉFENSE
+            </div>
+            <span name="attr_def_base" class="cbt-span cbt-base"></span>
+  
+            <div class="buff-cell-wrapper">
+              <input type="hidden" class="signed-val" name="attr_def_buff" value="0" />
+              <span name="attr_def_buff" class="cbt-span cbt-buff"></span>
+              
+              <input type="hidden" class="buff-list-state" name="attr_def_buff_list" value="" />
+              <span name="attr_def_buff_list" class="buff-tooltip"></span>
+            </div>
+  
+            <span name="attr_def" class="cbt-span cbt-total"></span>
+          </div>
+        </div>
       </div>
 
-      <div class="combat-list">
-        <!-- 1. INITIATIVE -->
-        <div class="combat-row">
-          <button type="action" class="cbt-btn" name="act_roll_init" title="Envoyer l'Initiative fixe (10 + INT + PER + Buff) au Tracker">
-            INITIATIVE
-          </button>
-          <span name="attr_init_base" class="cbt-span cbt-base"></span>
-
-          <div class="buff-cell-wrapper">
-            <input type="hidden" class="signed-val" name="attr_init_buff" value="0" />
-            <span name="attr_init_buff" class="cbt-span cbt-buff"></span>
-            
-            <input type="hidden" class="buff-list-state" name="attr_init_buff_list" value="" />
-            <span name="attr_init_buff_list" class="buff-tooltip"></span>
-          </div>
-
-          <span name="attr_init" class="cbt-span cbt-total"></span>
-        </div>
-
-        <!-- 2. ATC -->
-        <div class="combat-row">
-          <button type="action" class="cbt-btn" name="act_roll_atc" title="Attaque au Contact (FOR + Buff)">
-            ATC
-          </button>
-          <input type="hidden" class="signed-val" name="attr_atc_base" value="0" />
-          <span name="attr_atc_base" class="cbt-span cbt-base"></span>
-
-          <div class="buff-cell-wrapper">
-            <input type="hidden" class="signed-val" name="attr_atc_buff" value="0" />
-            <span name="attr_atc_buff" class="cbt-span cbt-buff"></span>
-
-            <input type="hidden" class="buff-list-state" name="attr_atc_buff_list" value="" />
-            <span name="attr_atc_buff_list" class="buff-tooltip"></span>
-          </div>
-
-          <input type="hidden" class="signed-val" name="attr_atc" value="0" />
-          <span name="attr_atc" class="cbt-span cbt-total"></span>
-        </div>
-
-        <!-- 3. ATD -->
-        <div class="combat-row">
-          <button type="action" class="cbt-btn" name="act_roll_atd" title="Attaque à Distance (AGI + Buff)">
-            ATD
-          </button>
-          <input type="hidden" class="signed-val" name="attr_atd_base" value="0" />
-          <span name="attr_atd_base" class="cbt-span cbt-base"></span>
-
-          <div class="buff-cell-wrapper">
-            <input type="hidden" class="signed-val" name="attr_atd_buff" value="0" />
-            <span name="attr_atd_buff" class="cbt-span cbt-buff"></span>
-            
-            <input type="hidden" class="buff-list-state" name="attr_atd_buff_list" value="" />
-            <span name="attr_atd_buff_list" class="buff-tooltip"></span>
-          </div>
-
-          <input type="hidden" class="signed-val" name="attr_atd" value="0" />
-          <span name="attr_atd" class="cbt-span cbt-total"></span>
-        </div>
-
-        <!-- 4. DÉFENSE -->
-        <div class="combat-row">
-          <div class="cbt-static-label" title="Défense (10 + AGI + PER + Buff)">
-            DÉFENSE
-          </div>
-          <span name="attr_def_base" class="cbt-span cbt-base"></span>
-
-          <div class="buff-cell-wrapper">
-            <input type="hidden" class="signed-val" name="attr_def_buff" value="0" />
-            <span name="attr_def_buff" class="cbt-span cbt-buff"></span>
-            
-            <input type="hidden" class="buff-list-state" name="attr_def_buff_list" value="" />
-            <span name="attr_def_buff_list" class="buff-tooltip"></span>
-          </div>
-
-          <span name="attr_def" class="cbt-span cbt-total"></span>
+      <!-- Bloc États préjudiciables -->
+      <div class="panel conditions-panel">
+        <h3>États préjudiciables</h3>
+        <div class="conditions-grid">
+          {ETATS_PREJUDICIABLES.map((etat) => (
+            <label class="condition-item" title={`${etat.label} : ${etat.description}`}>
+              <input type="checkbox" name={`attr_etat_${etat.key}`} value="1" />
+              <div class="condition-btn">
+                <span class="material-icons">{etat.icon}</span>
+                <span class="condition-label">{etat.label}</span>
+              </div>
+            </label>
+          ))}
         </div>
       </div>
-    </div>
-    
+    </div>    
+
   </div>
 
   <!-- 2. Échelle de santé (0 à 20) sur toute la largeur -->
@@ -237,13 +256,16 @@ import { PALIERS_SANTE } from '../data/coc2e';
         <!-- Ligne principale sans labels redondants -->
         <div class="weapon-main-row">
           <button
-            type="action"
-            name="act_arme-btn"
+            type="roll"
+            name="roll_arme-roll"
+            value="@{arme-action}"
             class="cbt-btn weapon-roll-btn"
             title="Lancer l'attaque et les dégâts"
           >
             <span class="d20-icon">0</span>
           </button>
+          <input type="hidden" name="attr_arme-action" value="" />
+          <button type="action" name="act_arme-btn" class="hidden"></button>
 
           <input
             type="text"
@@ -252,7 +274,7 @@ import { PALIERS_SANTE } from '../data/coc2e';
             class="weapon-name-input"
           />
 
-          <!-- Type d'attaque + Bonus divers -->
+          <!-- Type d'attaque + Bonus divers  + Mode dé -->
           <div class="weapon-subbox" title="Type d'attaque et bonus divers">
             <select name="attr_arme-type" class="weapon-type-select">
               <option value="none">-</option>
@@ -266,6 +288,20 @@ import { PALIERS_SANTE } from '../data/coc2e';
               class="weapon-num-sm"
               title="Bonus divers à l'attaque"
             />
+            <div class="die-mode-checks" title="Dé bonus (+), Normal (aucun) ou Dé malus (-)">
+              <label class="mode-check-label" title="Dé bonus (2d20kh1)">
+                <input type="checkbox" name="attr_arme-mode" value="2d20kh1" />
+                <span class="mode-check-btn mode-plus">
+                  <span class="material-icons">add</span>
+                </span>
+              </label>
+              <label class="mode-check-label" title="Dé malus (2d20kl1)">
+                <input type="checkbox" name="attr_arme-mode" value="2d20kl1" />
+                <span class="mode-check-btn mode-minus">
+                  <span class="material-icons">remove</span>
+                </span>
+              </label>
+            </div>
           </div>
 
           <!-- Seuil Critique -->
@@ -380,13 +416,33 @@ import { PALIERS_SANTE } from '../data/coc2e';
   /* ========================================================================
      COMBAT & DÉFENSE
      ======================================================================== */
+  .right-combat-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
   .combat-panel {
     display: flex;
     flex-direction: column;
 
     .combat-list {
-      flex: 1;
-      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .combat-row {
+      padding: 3px 6px;
+    }
+
+    button[type="action"].cbt-btn,
+    .cbt-static-label {
+      padding: 4px;
+      font-size: 0.84em;
+    }
+
+    .cbt-span {
+      height: 23px;
     }
   }
 
@@ -438,7 +494,8 @@ import { PALIERS_SANTE } from '../data/coc2e';
     text-align: center;
   }
 
-  button[type="action"].cbt-btn {
+  button[type="action"].cbt-btn,
+  button[type="roll"].cbt-btn {
     background: var(--color-primary);
     color: var(--color-bg-card);
     border: none;
@@ -459,6 +516,10 @@ import { PALIERS_SANTE } from '../data/coc2e';
       background: var(--color-primary-dark);
       transform: translateY(2px);
       box-shadow: 0 0 0 var(--color-primary-dark), 0 1px 2px rgba(42, 17, 38, 0.2);
+    }
+
+    &::before {
+      content: none !important;
     }
   }
 
@@ -493,6 +554,72 @@ import { PALIERS_SANTE } from '../data/coc2e';
   .cbt-total {
     background: var(--color-primary);
     color: var(--color-bg-card);
+  }
+
+  /* Bloc États préjudiciables */
+  .conditions-panel {
+    h3 {
+      margin-bottom: 6px;
+      padding: 3px 8px;
+      font-size: 0.82em;
+    }
+  }
+
+  .conditions-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 5px;
+  }
+
+  label.condition-item {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    cursor: pointer;
+    user-select: none;
+
+    input[type="checkbox"] {
+      display: none;
+    }
+
+    .condition-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 5px 2px;
+      background: var(--color-bg-subtle);
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      color: var(--color-text-muted);
+      transition: all 0.15s ease;
+
+      .material-icons {
+        font-size: 18px;
+      }
+
+      .condition-label {
+        font-size: 0.68em;
+        font-weight: 700;
+        text-align: center;
+        line-height: 1.1;
+      }
+
+      &:hover {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+      }
+    }
+
+    /* État actif : passe en rouge alerte avec ombre intérieure */
+    input[type="checkbox"]:checked + .condition-btn {
+      background: var(--color-danger);
+      border-color: var(--color-danger);
+      color: var(--color-bg-card);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+    }
   }
 
   /* ========================================================================
@@ -742,13 +869,10 @@ import { PALIERS_SANTE } from '../data/coc2e';
   /* ========================================================================
      SECTION ARMES & ATTAQUES
      ======================================================================== */
-  /* ========================================================================
-     SECTION ARMES & ATTAQUES
-     ======================================================================== */
   .weapons-header-row,
   .weapon-main-row {
     display: grid;
-    grid-template-columns: 32px minmax(140px, 1fr) 130px 48px 186px 68px 30px;
+    grid-template-columns: 32px minmax(140px, 1fr) 152px 48px 186px 68px 30px;
     align-items: center;
     gap: 6px;
   }

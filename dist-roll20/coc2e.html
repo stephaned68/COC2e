@@ -1,5 +1,5 @@
 <div class="coc2">
-  <div class="hidden-attributes" style="display: none;">
+  <div class="hidden">
   
       <input type="hidden" name="attr_agi_buff_list" value="">
     
@@ -244,94 +244,140 @@
   </div>
 </section>
     
-    
-    <div class="panel combat-panel">
-      <div class="combat-header-row">
-        <span class="col-label">Combat</span>
-        <span class="col-val" title="Valeur calcul&#xe9;e depuis les caract&#xe9;ristiques">Base</span>
-        <span class="col-val" title="Bonus de capacit&#xe9;s">Buff</span>
-        <span class="col-val" title="Total final">Total</span>
+    <div class="right-combat-col">
+      
+      <div class="panel combat-panel">
+        <div class="combat-header-row">
+          <span class="col-label">Combat</span>
+          <span class="col-val" title="Valeur calcul&#xe9;e depuis les caract&#xe9;ristiques">Base</span>
+          <span class="col-val" title="Bonus de capacit&#xe9;s">Buff</span>
+          <span class="col-val" title="Total final">Total</span>
+        </div>
+  
+        <div class="combat-list">
+          
+          <div class="combat-row">
+            <button type="action" class="cbt-btn" name="act_roll_init" title="Envoyer l'Initiative fixe (10 + INT + PER + Buff) au Tracker">
+              INITIATIVE
+            </button>
+            <span name="attr_init_base" class="cbt-span cbt-base"></span>
+  
+            <div class="buff-cell-wrapper">
+              <input type="hidden" class="signed-val" name="attr_init_buff" value="0">
+              <span name="attr_init_buff" class="cbt-span cbt-buff"></span>
+              
+              <input type="hidden" class="buff-list-state" name="attr_init_buff_list" value="">
+              <span name="attr_init_buff_list" class="buff-tooltip"></span>
+            </div>
+  
+            <span name="attr_init" class="cbt-span cbt-total"></span>
+          </div>
+  
+          
+          <div class="combat-row">
+            <button type="action" class="cbt-btn" name="act_roll_atc" title="Attaque au Contact (FOR + Buff)">
+              ATC
+            </button>
+            <input type="hidden" class="signed-val" name="attr_atc_base" value="0">
+            <span name="attr_atc_base" class="cbt-span cbt-base"></span>
+  
+            <div class="buff-cell-wrapper">
+              <input type="hidden" class="signed-val" name="attr_atc_buff" value="0">
+              <span name="attr_atc_buff" class="cbt-span cbt-buff"></span>
+  
+              <input type="hidden" class="buff-list-state" name="attr_atc_buff_list" value="">
+              <span name="attr_atc_buff_list" class="buff-tooltip"></span>
+            </div>
+  
+            <input type="hidden" class="signed-val" name="attr_atc" value="0">
+            <span name="attr_atc" class="cbt-span cbt-total"></span>
+          </div>
+  
+          
+          <div class="combat-row">
+            <button type="action" class="cbt-btn" name="act_roll_atd" title="Attaque &#xe0; Distance (AGI + Buff)">
+              ATD
+            </button>
+            <input type="hidden" class="signed-val" name="attr_atd_base" value="0">
+            <span name="attr_atd_base" class="cbt-span cbt-base"></span>
+  
+            <div class="buff-cell-wrapper">
+              <input type="hidden" class="signed-val" name="attr_atd_buff" value="0">
+              <span name="attr_atd_buff" class="cbt-span cbt-buff"></span>
+              
+              <input type="hidden" class="buff-list-state" name="attr_atd_buff_list" value="">
+              <span name="attr_atd_buff_list" class="buff-tooltip"></span>
+            </div>
+  
+            <input type="hidden" class="signed-val" name="attr_atd" value="0">
+            <span name="attr_atd" class="cbt-span cbt-total"></span>
+          </div>
+  
+          
+          <div class="combat-row">
+            <div class="cbt-static-label" title="D&#xe9;fense (10 + AGI + PER + Buff)">
+              D&#xc9;FENSE
+            </div>
+            <span name="attr_def_base" class="cbt-span cbt-base"></span>
+  
+            <div class="buff-cell-wrapper">
+              <input type="hidden" class="signed-val" name="attr_def_buff" value="0">
+              <span name="attr_def_buff" class="cbt-span cbt-buff"></span>
+              
+              <input type="hidden" class="buff-list-state" name="attr_def_buff_list" value="">
+              <span name="attr_def_buff_list" class="buff-tooltip"></span>
+            </div>
+  
+            <span name="attr_def" class="cbt-span cbt-total"></span>
+          </div>
+        </div>
       </div>
 
-      <div class="combat-list">
-        
-        <div class="combat-row">
-          <button type="action" class="cbt-btn" name="act_roll_init" title="Envoyer l'Initiative fixe (10 + INT + PER + Buff) au Tracker">
-            INITIATIVE
-          </button>
-          <span name="attr_init_base" class="cbt-span cbt-base"></span>
-
-          <div class="buff-cell-wrapper">
-            <input type="hidden" class="signed-val" name="attr_init_buff" value="0">
-            <span name="attr_init_buff" class="cbt-span cbt-buff"></span>
-            
-            <input type="hidden" class="buff-list-state" name="attr_init_buff_list" value="">
-            <span name="attr_init_buff_list" class="buff-tooltip"></span>
-          </div>
-
-          <span name="attr_init" class="cbt-span cbt-total"></span>
-        </div>
-
-        
-        <div class="combat-row">
-          <button type="action" class="cbt-btn" name="act_roll_atc" title="Attaque au Contact (FOR + Buff)">
-            ATC
-          </button>
-          <input type="hidden" class="signed-val" name="attr_atc_base" value="0">
-          <span name="attr_atc_base" class="cbt-span cbt-base"></span>
-
-          <div class="buff-cell-wrapper">
-            <input type="hidden" class="signed-val" name="attr_atc_buff" value="0">
-            <span name="attr_atc_buff" class="cbt-span cbt-buff"></span>
-
-            <input type="hidden" class="buff-list-state" name="attr_atc_buff_list" value="">
-            <span name="attr_atc_buff_list" class="buff-tooltip"></span>
-          </div>
-
-          <input type="hidden" class="signed-val" name="attr_atc" value="0">
-          <span name="attr_atc" class="cbt-span cbt-total"></span>
-        </div>
-
-        
-        <div class="combat-row">
-          <button type="action" class="cbt-btn" name="act_roll_atd" title="Attaque &#xe0; Distance (AGI + Buff)">
-            ATD
-          </button>
-          <input type="hidden" class="signed-val" name="attr_atd_base" value="0">
-          <span name="attr_atd_base" class="cbt-span cbt-base"></span>
-
-          <div class="buff-cell-wrapper">
-            <input type="hidden" class="signed-val" name="attr_atd_buff" value="0">
-            <span name="attr_atd_buff" class="cbt-span cbt-buff"></span>
-            
-            <input type="hidden" class="buff-list-state" name="attr_atd_buff_list" value="">
-            <span name="attr_atd_buff_list" class="buff-tooltip"></span>
-          </div>
-
-          <input type="hidden" class="signed-val" name="attr_atd" value="0">
-          <span name="attr_atd" class="cbt-span cbt-total"></span>
-        </div>
-
-        
-        <div class="combat-row">
-          <div class="cbt-static-label" title="D&#xe9;fense (10 + AGI + PER + Buff)">
-            D&#xc9;FENSE
-          </div>
-          <span name="attr_def_base" class="cbt-span cbt-base"></span>
-
-          <div class="buff-cell-wrapper">
-            <input type="hidden" class="signed-val" name="attr_def_buff" value="0">
-            <span name="attr_def_buff" class="cbt-span cbt-buff"></span>
-            
-            <input type="hidden" class="buff-list-state" name="attr_def_buff_list" value="">
-            <span name="attr_def_buff_list" class="buff-tooltip"></span>
-          </div>
-
-          <span name="attr_def" class="cbt-span cbt-total"></span>
+      
+      <div class="panel conditions-panel">
+        <h3>&#xc9;tats pr&#xe9;judiciables</h3>
+        <div class="conditions-grid">
+          <label class="condition-item" title="Aveugl&#xe9; : -5 en DEF. -10 aux actions bas&#xe9;es sur la vue (r&#xe9;duit &#xe0; -5 sur un test de PER difficult&#xe9; 15 r&#xe9;ussi pour utiliser un autre sens).">
+              <input type="checkbox" name="attr_etat_aveugle" value="1">
+              <div class="condition-btn">
+                <span class="material-icons">visibility_off</span>
+                <span class="condition-label">Aveugl&#xe9;</span>
+              </div>
+            </label><label class="condition-item" title="Ralenti : -5 en Init., en DEF et aux attaques. Mouvements limit&#xe9;s &#xe0; 5 m OU une seule action par round (attaque ou mouvement).">
+              <input type="checkbox" name="attr_etat_ralenti" value="1">
+              <div class="condition-btn">
+                <span class="material-icons">hourglass_bottom</span>
+                <span class="condition-label">Ralenti</span>
+              </div>
+            </label><label class="condition-item" title="Immobilis&#xe9; : Aucune action physique possible. Toute attaque au contact ou &#xe0; bout portant contre le personnage est une r&#xe9;ussite critique automatique. Sinon, -5 en DEF.">
+              <input type="checkbox" name="attr_etat_immobilise" value="1">
+              <div class="condition-btn">
+                <span class="material-icons">lock</span>
+                <span class="condition-label">Immobilis&#xe9;</span>
+              </div>
+            </label><label class="condition-item" title="Inconscient : Aucune action possible. Toute attaque au contact ou &#xe0; bout portant contre le personnage est une r&#xe9;ussite critique automatique. Sinon, -5 en DEF.">
+              <input type="checkbox" name="attr_etat_inconscient" value="1">
+              <div class="condition-btn">
+                <span class="material-icons">bedtime</span>
+                <span class="condition-label">Inconscient</span>
+              </div>
+            </label><label class="condition-item" title="Surpris : Aucune action possible. -5 en DEF.">
+              <input type="checkbox" name="attr_etat_surpris" value="1">
+              <div class="condition-btn">
+                <span class="material-icons">priority_high</span>
+                <span class="condition-label">Surpris</span>
+              </div>
+            </label><label class="condition-item" title="Renvers&#xe9; : -5 en attaque et en DEF. N&#xe9;cessite une action d&#x2019;attaque pour se relever.">
+              <input type="checkbox" name="attr_etat_renverse" value="1">
+              <div class="condition-btn">
+                <span class="material-icons">person_off</span>
+                <span class="condition-label">Renvers&#xe9;</span>
+              </div>
+            </label>
         </div>
       </div>
-    </div>
-    
+    </div>    
+
   </div>
 
   
@@ -492,9 +538,11 @@
       <div class="weapon-item">
         
         <div class="weapon-main-row">
-          <button type="action" name="act_arme-btn" class="cbt-btn weapon-roll-btn" title="Lancer l'attaque et les d&#xe9;g&#xe2;ts">
+          <button type="roll" name="roll_arme-roll" value="@{arme-action}" class="cbt-btn weapon-roll-btn" title="Lancer l'attaque et les d&#xe9;g&#xe2;ts">
             <span class="d20-icon">0</span>
           </button>
+          <input type="hidden" name="attr_arme-action" value="">
+          <button type="action" name="act_arme-btn" class="hidden"></button>
 
           <input type="text" name="attr_arme-nom" placeholder="Nom de l'arme..." class="weapon-name-input">
 
@@ -506,6 +554,20 @@
               <option value="atd">Distance</option>
             </select>
             <input type="number" name="attr_arme-atk-bonus" value="0" class="weapon-num-sm" title="Bonus divers &#xe0; l'attaque">
+            <div class="die-mode-checks" title="D&#xe9; bonus (+), Normal (aucun) ou D&#xe9; malus (-)">
+              <label class="mode-check-label" title="D&#xe9; bonus (2d20kh1)">
+                <input type="checkbox" name="attr_arme-mode" value="2d20kh1">
+                <span class="mode-check-btn mode-plus">
+                  <span class="material-icons">add</span>
+                </span>
+              </label>
+              <label class="mode-check-label" title="D&#xe9; malus (2d20kl1)">
+                <input type="checkbox" name="attr_arme-mode" value="2d20kl1">
+                <span class="mode-check-btn mode-minus">
+                  <span class="material-icons">remove</span>
+                </span>
+              </label>
+            </div>
           </div>
 
           
@@ -1175,9 +1237,11 @@
           <div class="cap-roll-item">
             <div class="cap-roll-main">
               
-              <button type="action" name="act_roll-btn" class="cbt-btn weapon-roll-btn" title="Effectuer le jet de capacit&#xe9;">
+              <button type="roll" name="roll_roll-roll" value="@{roll-action}" class="cbt-btn weapon-roll-btn" title="Effectuer le jet de capacit&#xe9;">
                 <span class="d20-icon">0</span>
               </button>
+              <input type="hidden" name="attr_roll-action" value="">
+              <button type="action" name="act_roll-btn" class="hidden"></button>
 
               
               <input type="text" name="attr_roll-nom" placeholder="Nom de la capacit&#xe9;..." class="cap-roll-name">
@@ -1190,17 +1254,16 @@
                 </select>
 
                 <div class="die-mode-checks" title="D&#xe9; malus (-), Normal (aucun) ou D&#xe9; bonus (+)">
-                  <label class="mode-check-label" title="D&#xe9; malus (2d20kl1)">
-                    <input type="checkbox" name="attr_roll-mode" value="2d20kl1">
-                    <span class="mode-check-btn mode-minus">
-                      <span class="material-icons">remove</span>
-                    </span>
-                  </label>
-
                   <label class="mode-check-label" title="D&#xe9; bonus (2d20kh1)">
                     <input type="checkbox" name="attr_roll-mode" value="2d20kh1">
                     <span class="mode-check-btn mode-plus">
                       <span class="material-icons">add</span>
+                    </span>
+                  </label>
+                  <label class="mode-check-label" title="D&#xe9; malus (2d20kl1)">
+                    <input type="checkbox" name="attr_roll-mode" value="2d20kl1">
+                    <span class="mode-check-btn mode-minus">
+                      <span class="material-icons">remove</span>
                     </span>
                   </label>
                 </div>
@@ -1382,7 +1445,11 @@
       {{/roll}}
 
       {{#rollGreater() computed::roll 0}}
-        <div class="sheet-tpl-crit-banner">COUP CRITIQUE !</div>
+        <div class="sheet-tpl-crit-banner">
+          {{#degats}}COUP{{/degats}}
+          {{^degats}}SUCC&#xc8;S{{/degats}}    
+          <span> CRITIQUE !</span>
+        </div>
       {{/rollGreater() computed::roll 0}}
 
       {{#degats}}
@@ -1450,6 +1517,50 @@
     { key: "atd", label: "ATD (Distance)" },
     { key: "def", label: "D\xE9fense (DEF)" }
   ];
+  var ETATS_PREJUDICIABLES = [
+    {
+      key: "aveugle",
+      label: "Aveugl\xE9",
+      icon: "visibility_off",
+      penalties: { def: -5 },
+      description: "-5 en DEF. -10 aux actions bas\xE9es sur la vue (r\xE9duit \xE0 -5 sur un test de PER difficult\xE9 15 r\xE9ussi pour utiliser un autre sens)."
+    },
+    {
+      key: "ralenti",
+      label: "Ralenti",
+      icon: "hourglass_bottom",
+      penalties: { init: -5, def: -5, atc: -5, atd: -5 },
+      description: "-5 en Init., en DEF et aux attaques. Mouvements limit\xE9s \xE0 5 m OU une seule action par round (attaque ou mouvement)."
+    },
+    {
+      key: "immobilise",
+      label: "Immobilis\xE9",
+      icon: "lock",
+      penalties: { def: -5 },
+      description: "Aucune action physique possible. Toute attaque au contact ou \xE0 bout portant contre le personnage est une r\xE9ussite critique automatique. Sinon, -5 en DEF."
+    },
+    {
+      key: "inconscient",
+      label: "Inconscient",
+      icon: "bedtime",
+      penalties: { def: -5 },
+      description: "Aucune action possible. Toute attaque au contact ou \xE0 bout portant contre le personnage est une r\xE9ussite critique automatique. Sinon, -5 en DEF."
+    },
+    {
+      key: "surpris",
+      label: "Surpris",
+      icon: "priority_high",
+      penalties: { def: -5 },
+      description: "Aucune action possible. -5 en DEF."
+    },
+    {
+      key: "renverse",
+      label: "Renvers\xE9",
+      icon: "person_off",
+      penalties: { atc: -5, atd: -5, def: -5 },
+      description: "-5 en attaque et en DEF. N\xE9cessite une action d\u2019attaque pour se relever."
+    }
+  ];
   var CHANGELOG = [
     {
       version: "1.0.0",
@@ -1512,6 +1623,33 @@
   }
   function toStr(val, fallback = "") {
     return val || fallback;
+  }
+
+  // src/workers/utils/chat.ts
+  function sendChatCmd(chatCmd) {
+    startRoll(chatCmd, (roll) => {
+      if (chatCmd.startsWith("!"))
+        console.log(chatCmd, roll);
+      finishRoll(roll.rollId);
+    });
+  }
+  function askCommand(askParams) {
+    if (!Array.isArray(askParams)) {
+      askParams = [askParams, "Non", "Oui"];
+    }
+    const [prompt, ...choices] = askParams;
+    const choice = choices.map((ch, ix) => `${ch},${ix + 1}`).join("|");
+    return {
+      ask: `! {{ask=[[?{${prompt}|${choice}}]]}}`,
+      choices
+    };
+  }
+  async function askAsync(askParams) {
+    const { ask, choices } = askCommand(askParams);
+    const question = await startRoll(ask);
+    const selected = question.results.ask.result;
+    finishRoll(question.rollId);
+    return { selected, choices };
   }
 
   // src/workers/utils/events.ts
@@ -1665,6 +1803,49 @@
     });
   }
 
+  // src/workers/actbtns.ts
+  async function syncAllMacros() {
+    const [charValues, weaponIds, rollIds] = await Promise.all([
+      getAttrsAsync(["character_name"]),
+      getSectionIDsAsync("armes"),
+      getSectionIDsAsync("rolls")
+    ]);
+    const charName = toStr(charValues.character_name, "Personnage");
+    const updates = {};
+    weaponIds.forEach((rowId) => {
+      updates[rptAttr("armes", "arme-action", rowId)] = `%{${charName}|${rptAttr("armes", "arme-btn", rowId)}}`;
+    });
+    rollIds.forEach((rowId) => {
+      updates[rptAttr("rolls", "roll-action", rowId)] = `%{${charName}|${rptAttr("rolls", "roll-btn", rowId)}}`;
+    });
+    setAttrs(updates);
+  }
+  on("sheet:opened change:character_name", () => {
+    void syncAllMacros();
+  });
+  on(changeEvent(["arme-nom", "arme-type", "arme-dm"], "armes"), async (eventInfo) => {
+    const { section, rowId } = rptParse(eventInfo.sourceAttribute);
+    if (!section || !rowId) return;
+    const macroAttr = rptAttr("armes", "arme-action", rowId);
+    const values = await getAttrsAsync(["character_name", macroAttr]);
+    if (toStr(values[macroAttr]) !== "") return;
+    const charName = toStr(values.character_name, "Personnage");
+    setAttrs({
+      [macroAttr]: `%{${charName}|${rptAttr("armes", "arme-btn", rowId)}}`
+    });
+  });
+  on(changeEvent(["roll-nom", "roll-carac"], "rolls"), async (eventInfo) => {
+    const { section, rowId } = rptParse(eventInfo.sourceAttribute);
+    if (!section || !rowId) return;
+    const macroAttr = rptAttr("rolls", "roll-macro", rowId);
+    const values = await getAttrsAsync(["character_name", macroAttr]);
+    if (toStr(values[macroAttr]) !== "") return;
+    const charName = toStr(values.character_name, "Personnage");
+    setAttrs({
+      [macroAttr]: `%{${charName}|${rptAttr("rolls", "roll-btn", rowId)}}`
+    });
+  });
+
   // src/workers/stats.ts
   function updateStatTotal(statKey) {
     const baseAttr = `${statKey}_base`;
@@ -1803,6 +1984,7 @@
     if (!section || !rowId) return;
     const nameAttr = rptAttr(section, "arme-nom", rowId);
     const typeAttr = rptAttr(section, "arme-type", rowId);
+    const modeAttr = rptAttr(section, "arme-mode", rowId);
     const atkBonusAttr = rptAttr(section, "arme-atk-bonus", rowId);
     const critThreshAttr = rptAttr(section, "arme-crit", rowId);
     const dmgAttr = rptAttr(section, "arme-dm", rowId);
@@ -1813,6 +1995,7 @@
     const values = await getAttrsAsync([
       nameAttr,
       typeAttr,
+      modeAttr,
       atkBonusAttr,
       critThreshAttr,
       dmgAttr,
@@ -1842,6 +2025,8 @@
       baseBonus = toInt(values.atd) + atkMisc;
       bonusLabel = "ATD";
     }
+    const rawMode = toStr(values[modeAttr]);
+    const diceMode = rawMode === "2d20kh1" || rawMode === "2d20kl1" ? rawMode : void 0;
     let damageFormula;
     if (baseDice !== "") {
       const dmgParts = [baseDice];
@@ -1865,6 +2050,7 @@
       subtitleRight,
       baseBonus,
       bonusLabel,
+      diceModeOverride: diceMode,
       applyHealthPenalty: false,
       // ATC and ATD already include malus_sante
       critThreshold,
@@ -2100,11 +2286,15 @@
     setAttrs({ cap_subtab: "buffs" });
   });
   async function rebuildBuffLists(specificTargets) {
-    const rows = await getRepeatingRowsAsync("buffs", [
-      "buff-actif",
-      "buff-nom",
-      "buff-cible",
-      "buff-valeur"
+    const conditionAttrs = ETATS_PREJUDICIABLES.map((e) => `etat_${e.key}`);
+    const [rows, conditionValues] = await Promise.all([
+      getRepeatingRowsAsync("buffs", [
+        "buff-actif",
+        "buff-nom",
+        "buff-cible",
+        "buff-valeur"
+      ]),
+      getAttrsAsync(conditionAttrs)
     ]);
     const targetsToUpdate = specificTargets && specificTargets.length > 0 ? specificTargets : BUFF_TARGETS.map((t) => t.key);
     const listsByTarget = {};
@@ -2120,12 +2310,42 @@
       const label = toStr(row["buff-nom"], "Buff").trim();
       listsByTarget[target].push(`${label}: ${rawVal}`);
     }
+    const activeConditions = ETATS_PREJUDICIABLES.filter(
+      (e) => toBool(conditionValues[`etat_${e.key}`])
+    );
+    targetsToUpdate.forEach((target) => {
+      let worstPenalty = 0;
+      let worstConditionLabel = "";
+      for (const cond of activeConditions) {
+        const penalty = cond.penalties[target] ?? 0;
+        if (penalty < worstPenalty) {
+          worstPenalty = penalty;
+          worstConditionLabel = cond.label;
+        }
+      }
+      if (worstPenalty !== 0) {
+        listsByTarget[target].push(`\xC9tat (${worstConditionLabel}): ${worstPenalty}`);
+      }
+    });
     const updates = {};
     targetsToUpdate.forEach((target) => {
       updates[`${target}_buff_list`] = listsByTarget[target].join("\n");
     });
     setAttrs(updates);
   }
+  var CONDITION_ATTRS = ETATS_PREJUDICIABLES.map((e) => `etat_${e.key}`);
+  on(changeEvent(CONDITION_ATTRS), async (eventInfo) => {
+    await rebuildBuffLists(["init", "def", "atc", "atd"]);
+    if (eventInfo.sourceType === "player" && eventInfo.newValue === "1") {
+      const condKey = eventInfo.sourceAttribute.replace(/^etat_/, "");
+      const condDef = ETATS_PREJUDICIABLES.find((e) => e.key === condKey);
+      if (!condDef) return;
+      const { character_name } = await getAttrsAsync(["character_name"]);
+      const charName = toStr(character_name, "Personnage");
+      const whisperFormula = `/w "${charName}" &{template:coc2} {{title=${charName}}} {{subtitle=\xC9tat pr\xE9judiciable : ${condDef.label}}} {{desc=${condDef.description}}}`;
+      startRoll(whisperFormula, (roll) => finishRoll(roll.rollId));
+    }
+  });
   on(
     changeEvent(["buff-actif", "buff-nom", "buff-valeur"], "buffs"),
     async (eventInfo) => {
@@ -2150,7 +2370,10 @@
     const listValues = await getAttrsAsync([listAttr]);
     const rawList = toStr(listValues[listAttr]).trim();
     if (rawList === "") {
-      setAttrs({ [`${target}_buff`]: 0 });
+      const emptyUpdate = {
+        [`${target}_buff`]: 0
+      };
+      setAttrs(emptyUpdate);
       return;
     }
     const refMatches = [...rawList.matchAll(/\[([a-z0-9_-]+)\]/gi)];
@@ -2173,9 +2396,10 @@
         }
       }
     }
-    setAttrs({
+    const buffUpdate = {
       [`${target}_buff`]: totalBuff
-    });
+    };
+    setAttrs(buffUpdate);
   }
   BUFF_TARGETS.forEach(({ key }) => {
     on(`change:${key}_buff_list`, () => {
@@ -2238,16 +2462,45 @@
       setAttrs({ tab: key });
     });
   });
-  CARACTERISTIQUES.forEach(({ key, name }) => {
-    on(`clicked:roll_${key}`, () => {
-      getAttrs([key], (values) => {
+  CARACTERISTIQUES.forEach(({ key, abbr, name }) => {
+    on(clickedEvent([`roll_${key}`]), async () => {
+      const [charValues, rollRows] = await Promise.all([
+        getAttrsAsync(["character_name", key]),
+        getRepeatingRowsAsync("rolls", ["roll-nom", "roll-carac"])
+      ]);
+      const charName = toStr(charValues.character_name, "Personnage");
+      const caracScore = toInt(charValues[key], 0);
+      const isPhysical = CARACS_PHYSIQUES.includes(key);
+      const matchingRolls = rollRows.filter((row) => row["roll-carac"] === key);
+      const runRawCharacteristicRoll = () => {
         rollDice({
           subtitle: `Test de ${name}`,
-          baseBonus: toInt(values[key]),
+          baseBonus: caracScore,
           bonusLabel: name,
-          applyHealthPenalty: CARACS_PHYSIQUES.includes(key)
+          applyHealthPenalty: isPhysical
         });
-      });
+      };
+      if (matchingRolls.length === 0) {
+        runRawCharacteristicRoll();
+        return;
+      }
+      const choiceLabels = matchingRolls.map(
+        (row, idx) => toStr(row["roll-nom"], `Capacit\xE9 ${idx + 1}`).replace(/[|,{}]/g, "")
+      );
+      const { selected } = await askAsync([
+        `Jet de ${name}`,
+        `Test ${abbr}`,
+        ...choiceLabels
+      ]);
+      if (selected === 1) {
+        runRawCharacteristicRoll();
+      } else if (selected >= 2) {
+        const chosenRow = matchingRolls[selected - 2];
+        if (chosenRow) {
+          const abilityCmd = `%{${charName}|${rptAttr("rolls", "roll-btn", chosenRow.rowId)}}`;
+          sendChatCmd(abilityCmd);
+        }
+      }
     });
   });
 })();

@@ -2,9 +2,11 @@
 import {
   BUFF_TARGETS,
   CARACTERISTIQUES,
+  ETATS_PREJUDICIABLES,
   VOIES_INDICES,
   type BuffTargetKey,
 } from '../data/coc2e';
+
 import {
   changeEvent,
   repeatEvents,
@@ -30,14 +32,18 @@ on('clicked:cap_subtab_buffs', () => {
 });
 
 /* ==========================================================================
-   2. STEP 1: REBUILD xxx_buff_list FROM repeating_buffs
+   REBUILD xxx_buff_list FROM repeating_buffs
    ========================================================================== */
 async function rebuildBuffLists(specificTargets?: BuffTargetKey[]): Promise<void> {
-  const rows = await getRepeatingRowsAsync('buffs', [
-    'buff-actif',
-    'buff-nom',
-    'buff-cible',
-    'buff-valeur',
+  const conditionAttrs = ETATS_PREJUDICIABLES.map((e) => `etat_${e.key}`);
+  const [ rows, conditionValues ] = await Promise.all([
+    getRepeatingRowsAsync('buffs', [
+      'buff-actif',
+      'buff-nom',
+      'buff-cible',
+      'buff-valeur',
+    ]),
+    getAttrsAsync(conditionAttrs),
   ]);
 
   const targetsToUpdate: readonly BuffTargetKey[] =
@@ -50,6 +56,7 @@ async function rebuildBuffLists(specificTargets?: BuffTargetKey[]): Promise<void
     listsByTarget[target] = [];
   });
 
+  // 1. Buffs répétables de l'onglet Capacités
   for (const row of rows) {
     if (!toBool(row['buff-actif'])) continue;
 
@@ -63,13 +70,57 @@ async function rebuildBuffLists(specificTargets?: BuffTargetKey[]): Promise<void
     listsByTarget[target].push(`${label}: ${rawVal}`);
   }
 
-  const updates: Record<string, string> = {};
+  // 2. États préjudiciables actifs (NON CUMULATIFS : seul le pire malus par cible s'applique)
+  const activeConditions = ETATS_PREJUDICIABLES.filter((e) =>
+    toBool(conditionValues[`etat_${e.key}`])
+  );
+
+  targetsToUpdate.forEach((target) => {
+    let worstPenalty = 0;
+    let worstConditionLabel = '';
+
+    for (const cond of activeConditions) {
+      const penalty = cond.penalties[target] ?? 0;
+      if (penalty < worstPenalty) {
+        worstPenalty = penalty;
+        worstConditionLabel = cond.label;
+      }
+    }
+
+    if (worstPenalty !== 0) {
+      listsByTarget[target].push(`État (${worstConditionLabel}): ${worstPenalty}`);
+    }
+  });
+
+  const updates: Partial<Record<`${BuffTargetKey}_buff_list`, string>> = {};
   targetsToUpdate.forEach((target) => {
     updates[`${target}_buff_list`] = listsByTarget[target].join('\n');
   });
 
   setAttrs(updates);
 }
+
+
+// Écouteurs sur les 6 états préjudiciables
+const CONDITION_ATTRS = ETATS_PREJUDICIABLES.map((e) => `etat_${e.key}`);
+
+on(changeEvent(CONDITION_ATTRS), async (eventInfo) => {
+  // Recalcule uniquement les listes impactées par les états
+  await rebuildBuffLists(['init', 'def', 'atc', 'atd']);
+
+  // Si activé manuellement par le joueur, chuchote les effets dans le chat
+  if (eventInfo.sourceType === 'player' && eventInfo.newValue === '1') {
+    const condKey = eventInfo.sourceAttribute.replace(/^etat_/, '');
+    const condDef = ETATS_PREJUDICIABLES.find((e) => e.key === condKey);
+    if (!condDef) return;
+
+    const { character_name } = await getAttrsAsync(['character_name']);
+    const charName = toStr(character_name, 'Personnage');
+
+    const whisperFormula = `/w "${charName}" &{template:coc2} {{title=${charName}}} {{subtitle=État préjudiciable : ${condDef.label}}} {{desc=${condDef.description}}}`;
+    startRoll(whisperFormula, (roll) => finishRoll(roll.rollId));
+  }
+});
 
 // When active flag, name, or value changes on a row, rebuild only that row's target list
 on(changeEvent([ 'buff-actif', 'buff-nom', 'buff-valeur' ], 'buffs'),
@@ -97,15 +148,18 @@ on('sheet:opened', () => {
 });
 
 /* ==========================================================================
-   3. STEP 2: PARSE xxx_buff_list AND COMPUTE FINAL xxx_buff VALUE
+   PARSE xxx_buff_list AND COMPUTE FINAL xxx_buff VALUE
    ========================================================================== */
 async function evaluateBuffList(target: BuffTargetKey): Promise<void> {
   const listAttr = `${target}_buff_list` as const;
   const listValues = await getAttrsAsync([listAttr]);
   const rawList = toStr(listValues[listAttr]).trim();
-
+  
   if (rawList === '') {
-    setAttrs({ [`${target}_buff`]: 0 });
+    const emptyUpdate: Partial<Record<`${BuffTargetKey}_buff`, number>> = {
+      [`${target}_buff`]: 0,
+    };
+    setAttrs(emptyUpdate);
     return;
   }
 
@@ -145,9 +199,10 @@ async function evaluateBuffList(target: BuffTargetKey): Promise<void> {
     }
   }
 
-  setAttrs({
+  const buffUpdate: Partial<Record<`${BuffTargetKey}_buff`, number>> = {
     [`${target}_buff`]: totalBuff,
-  });
+  };
+  setAttrs(buffUpdate);
 }
 
 // Listen to changes on each xxx_buff_list attribute

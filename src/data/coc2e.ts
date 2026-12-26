@@ -75,6 +75,67 @@ export const BUFF_TARGETS = [
 
 export type BuffTargetKey = (typeof BUFF_TARGETS)[number]['key'];
 
+export interface EtatPrejudiciableDef {
+  key: string;
+  label: string;
+  icon: string;
+  penalties: Partial<Record<BuffTargetKey, number>>;
+  description: string;
+}
+
+/** Les 6 états préjudiciables de COC 2e */
+export const ETATS_PREJUDICIABLES: readonly EtatPrejudiciableDef[] = [
+  {
+    key: 'aveugle',
+    label: 'Aveuglé',
+    icon: 'visibility_off',
+    penalties: { def: -5 },
+    description:
+      '-5 en DEF. -10 aux actions basées sur la vue (réduit à -5 sur un test de PER difficulté 15 réussi pour utiliser un autre sens).',
+  },
+  {
+    key: 'ralenti',
+    label: 'Ralenti',
+    icon: 'hourglass_bottom',
+    penalties: { init: -5, def: -5, atc: -5, atd: -5 },
+    description:
+      '-5 en Init., en DEF et aux attaques. Mouvements limités à 5 m OU une seule action par round (attaque ou mouvement).',
+  },
+  {
+    key: 'immobilise',
+    label: 'Immobilisé',
+    icon: 'lock',
+    penalties: { def: -5 },
+    description:
+      'Aucune action physique possible. Toute attaque au contact ou à bout portant contre le personnage est une réussite critique automatique. Sinon, -5 en DEF.',
+  },
+  {
+    key: 'inconscient',
+    label: 'Inconscient',
+    icon: 'bedtime',
+    penalties: { def: -5 },
+    description:
+      'Aucune action possible. Toute attaque au contact ou à bout portant contre le personnage est une réussite critique automatique. Sinon, -5 en DEF.',
+  },
+  {
+    key: 'surpris',
+    label: 'Surpris',
+    icon: 'priority_high',
+    penalties: { def: -5 },
+    description: 'Aucune action possible. -5 en DEF.',
+  },
+  {
+    key: 'renverse',
+    label: 'Renversé',
+    icon: 'person_off',
+    penalties: { atc: -5, atd: -5, def: -5 },
+    description:
+      '-5 en attaque et en DEF. Nécessite une action d’attaque pour se relever.',
+  },
+] as const;
+
+export type EtatPrejudiciableKey = (typeof ETATS_PREJUDICIABLES)[number]['key'];
+
 /** Notes de version synthétiques de la fiche COC 2e */
 
 export const CHANGELOG = [

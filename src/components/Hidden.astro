@@ -4,7 +4,7 @@ import { CARACTERISTIQUES } from '../data/coc2e';
 import { CURRENT_SHEET_VERSION } from '../data/coc2e';
 ---
 
-<div class="hidden-attributes" style="display: none;">
+<div class="hidden">
   {CARACTERISTIQUES.map((c) => (
     <>
       <input type="hidden" name={`attr_${c.key}_buff_list`} value="" />

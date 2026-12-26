@@ -35,7 +35,13 @@ declare global {
   ): void;
 
   function setAttrs(
-    attributes: Partial<COC2Attributes> & Record<string, string | number>,
+    attributes: Partial<COC2Attributes>,
+    options?: { silent?: boolean },
+    callback?: () => void
+  ): void;
+  
+  function setAttrs(
+    attributes: Record<string, string | number>,
     options?: { silent?: boolean },
     callback?: () => void
   ): void;

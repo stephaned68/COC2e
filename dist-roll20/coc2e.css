@@ -372,13 +372,30 @@ label.mod-switch-label {
 /* ========================================================================
    COMBAT & DÉFENSE
    ======================================================================== */
+.right-combat-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 .combat-panel {
   display: flex;
   flex-direction: column;
 }
 .combat-panel .combat-list {
-  flex: 1;
-  justify-content: space-between;
+  gap: 4px;
+}
+.combat-panel .combat-row {
+  padding: 3px 6px;
+}
+.combat-panel button[type=action].cbt-btn,
+.combat-panel .cbt-static-label {
+  padding: 4px;
+  font-size: 0.84em;
+}
+.combat-panel .cbt-span {
+  height: 23px;
 }
 
 .combat-header-row {
@@ -428,7 +445,8 @@ button[type=action].cbt-btn,
   text-align: center;
 }
 
-button[type=action].cbt-btn {
+button[type=action].cbt-btn,
+button[type=roll].cbt-btn {
   background: var(--color-primary);
   color: var(--color-bg-card);
   border: none;
@@ -436,15 +454,21 @@ button[type=action].cbt-btn {
   box-shadow: 0 2px 0 var(--color-primary-dark), 0 2px 4px rgba(42, 17, 38, 0.25);
   transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease;
 }
-button[type=action].cbt-btn:hover {
+button[type=action].cbt-btn:hover,
+button[type=roll].cbt-btn:hover {
   background: var(--color-primary-hover);
   transform: translateY(-1px);
   box-shadow: 0 3px 0 var(--color-primary-dark), 0 4px 8px rgba(42, 17, 38, 0.3);
 }
-button[type=action].cbt-btn:active {
+button[type=action].cbt-btn:active,
+button[type=roll].cbt-btn:active {
   background: var(--color-primary-dark);
   transform: translateY(2px);
   box-shadow: 0 0 0 var(--color-primary-dark), 0 1px 2px rgba(42, 17, 38, 0.2);
+}
+button[type=action].cbt-btn::before,
+button[type=roll].cbt-btn::before {
+  content: none !important;
 }
 
 .cbt-static-label {
@@ -478,6 +502,66 @@ button[type=action].cbt-btn:active {
 .cbt-total {
   background: var(--color-primary);
   color: var(--color-bg-card);
+}
+
+/* Bloc États préjudiciables */
+.conditions-panel h3 {
+  margin-bottom: 6px;
+  padding: 3px 8px;
+  font-size: 0.82em;
+}
+
+.conditions-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+}
+
+label.condition-item {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  cursor: pointer;
+  user-select: none;
+}
+label.condition-item input[type=checkbox] {
+  display: none;
+}
+label.condition-item .condition-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 5px 2px;
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  color: var(--color-text-muted);
+  transition: all 0.15s ease;
+}
+label.condition-item .condition-btn .material-icons {
+  font-size: 18px;
+}
+label.condition-item .condition-btn .condition-label {
+  font-size: 0.68em;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.1;
+}
+label.condition-item .condition-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+label.condition-item {
+  /* État actif : passe en rouge alerte avec ombre intérieure */
+}
+label.condition-item input[type=checkbox]:checked + .condition-btn {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+  color: var(--color-bg-card);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
 }
 
 /* ========================================================================
@@ -833,13 +917,10 @@ button[type=action].chat-icon-btn .material-icons {
 /* ========================================================================
    SECTION ARMES & ATTAQUES
    ======================================================================== */
-/* ========================================================================
-   SECTION ARMES & ATTAQUES
-   ======================================================================== */
 .weapons-header-row,
 .weapon-main-row {
   display: grid;
-  grid-template-columns: 32px minmax(140px, 1fr) 130px 48px 186px 68px 30px;
+  grid-template-columns: 32px minmax(140px, 1fr) 152px 48px 186px 68px 30px;
   align-items: center;
   gap: 6px;
 }
@@ -1267,7 +1348,7 @@ button[type=action].subtab-btn:hover {
 .cap-rolls-header,
 .cap-roll-main {
   display: grid;
-  grid-template-columns: 32px minmax(140px, 1fr) 142px 245px 30px;
+  grid-template-columns: 32px minmax(140px, 1fr) 92px 245px 30px;
   align-items: center;
   gap: 6px;
 }
@@ -1782,6 +1863,13 @@ label.toggle-switch {
   direction: ltr;
 }
 
+.d20-icon {
+  font-family: "dicefontd20" !important;
+  font-size: 20px;
+  font-weight: normal;
+  line-height: 1;
+}
+
 .coc2 {
   min-width: 840px;
 }
@@ -1847,4 +1935,53 @@ button[type=action].btn-parametres {
 }
 button[type=action].btn-parametres .material-icons {
   font-size: 18px;
+}
+
+/* ========================================================================
+  BOUTONS EMPILÉS DÉ BONUS (+) / DÉ MALUS (-)
+  ======================================================================== */
+.die-mode-checks {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  flex-shrink: 0;
+}
+
+label.mode-check-label {
+  display: inline-flex !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  cursor: pointer;
+}
+label.mode-check-label input[type=checkbox] {
+  display: none;
+}
+label.mode-check-label .mode-check-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 2px;
+  background: var(--color-bg-subtle);
+  color: var(--color-text-muted);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+label.mode-check-label .mode-check-btn .material-icons {
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+}
+label.mode-check-label input[type=checkbox]:checked + .mode-plus {
+  background: var(--color-success);
+  border-color: var(--color-success);
+  color: var(--color-bg-card);
+}
+label.mode-check-label input[type=checkbox]:checked + .mode-minus {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+  color: var(--color-bg-card);
 }

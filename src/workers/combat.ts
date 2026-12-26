@@ -1,4 +1,5 @@
 // src/workers/combat.ts
+import type { ModeDeValue } from '../data/coc2e';
 import { changeEvent, getAttrsAsync, rptAttr, rptParse, toInt, toStr } from './utils';
 import { rollDice } from './rolls';
 
@@ -149,6 +150,7 @@ on('clicked:repeating_armes:arme-btn', async (eventInfo) => {
 
   const nameAttr = rptAttr(section, 'arme-nom', rowId);
   const typeAttr = rptAttr(section, 'arme-type', rowId);
+  const modeAttr = rptAttr(section, 'arme-mode', rowId);
   const atkBonusAttr = rptAttr(section, 'arme-atk-bonus', rowId);
   const critThreshAttr = rptAttr(section, 'arme-crit', rowId);
   const dmgAttr = rptAttr(section, 'arme-dm', rowId);
@@ -160,6 +162,7 @@ on('clicked:repeating_armes:arme-btn', async (eventInfo) => {
   const values = await getAttrsAsync([
     nameAttr,
     typeAttr,
+    modeAttr,
     atkBonusAttr,
     critThreshAttr,
     dmgAttr,
@@ -194,6 +197,10 @@ on('clicked:repeating_armes:arme-btn', async (eventInfo) => {
     bonusLabel = 'ATD';
   }
 
+  const rawMode = toStr(values[modeAttr]);
+  const diceMode: ModeDeValue | undefined =
+  rawMode === '2d20kh1' || rawMode === '2d20kl1' ? rawMode : undefined;
+
   // Damage formula construction (adds BDM only for melee 'atc')
   let damageFormula: string | undefined;
   if (baseDice !== '') {
@@ -224,6 +231,7 @@ on('clicked:repeating_armes:arme-btn', async (eventInfo) => {
     subtitleRight,
     baseBonus,
     bonusLabel,
+    diceModeOverride: diceMode,
     applyHealthPenalty: false, // ATC and ATD already include malus_sante
     critThreshold,
     damage: damageFormula,
