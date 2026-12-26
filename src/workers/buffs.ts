@@ -36,7 +36,7 @@ on('clicked:cap_subtab_buffs', () => {
    ========================================================================== */
 async function rebuildBuffLists(specificTargets?: BuffTargetKey[]): Promise<void> {
   const conditionAttrs = ETATS_PREJUDICIABLES.map((e) => `etat_${e.key}`);
-  const [ rows, conditionValues ] = await Promise.all([
+  const [ rows, conditionValues, others ] = await Promise.all([
     getRepeatingRowsAsync('buffs', [
       'buff-actif',
       'buff-nom',
@@ -44,6 +44,7 @@ async function rebuildBuffLists(specificTargets?: BuffTargetKey[]): Promise<void
       'buff-valeur',
     ]),
     getAttrsAsync(conditionAttrs),
+    getAttrsAsync([ 'equipement_malus' ]),
   ]);
 
   const targetsToUpdate: readonly BuffTargetKey[] =
@@ -91,6 +92,11 @@ async function rebuildBuffLists(specificTargets?: BuffTargetKey[]): Promise<void
       listsByTarget[target].push(`État (${worstConditionLabel}): ${worstPenalty}`);
     }
   });
+
+  const equipPenalty = toInt(others.equipement_malus);
+  if (equipPenalty !== 0) {
+    [ 'agi', 'atc', 'def', 'init' ].forEach(target => listsByTarget[target].push(`Protection: ${equipPenalty}`))
+  }
 
   const updates: Partial<Record<`${BuffTargetKey}_buff_list`, string>> = {};
   targetsToUpdate.forEach((target) => {
@@ -141,6 +147,10 @@ on(changeEvent([ 'buff-actif', 'buff-nom', 'buff-valeur' ], 'buffs'),
 // When target changes or a row is deleted, rebuild all target lists cleanly
 on(repeatEvents('buffs', [ 'buff_cible' ], true), () => {
   void rebuildBuffLists();
+});
+
+on("change:equipement_malus", () => {
+  void rebuildBuffLists(['agi', 'atc', 'def', 'init']);
 });
 
 on('sheet:opened', () => {

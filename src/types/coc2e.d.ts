@@ -91,7 +91,10 @@ export interface COC2StaticAttributes extends COC2CaracAttributes {
   import_voie_cible: VoieIndex;
   import_voie_texte: string;
   import_voie_statut: string;
-
+  
+  rd_totale: Roll20Number;
+  equipement_malus: Roll20Number;
+  
   param_subtab: 'parametres' | 'version';
   prm_whisper_mode: '' | '/w gm ';
   prm_reset_mode_de: '0' | '1';
@@ -140,6 +143,15 @@ export interface COC2BuffRow {
   'buff-nom': string;
   'buff-cible': BuffTargetKey;
   'buff-valeur': string; // ex: "+2", "-1", "[cha]", "[rang_voie_2]"
+}
+
+export interface COC2EquipementRow {
+  'eq-qte': Roll20Number;
+  'eq-nom': string;
+  'eq-porte': '0' | '1';
+  'eq-desc': string;
+  'eq-props': string;
+  'eq-options-open': '0' | '1';
 }
 
 export type COC2Attributes = COC2StaticAttributes &

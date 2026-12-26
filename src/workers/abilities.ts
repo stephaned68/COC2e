@@ -180,6 +180,12 @@ on(clickedEvent(['roll-btn'], 'rolls') as string, async (eventInfo) => {
   const isPhysical =
     hasCharacteristic && CARACS_PHYSIQUES.includes(selectedCarac);
 
+  let subtitle = rollName;
+  if (hasCharacteristic) {
+    const signedBonus = totalBonus >= 0 ? `+${totalBonus}` : `${totalBonus}`;
+    subtitle = `${rollName} (${signedBonus})`;
+  }
+  
   rollDice({
     subtitle: rollName,
     baseBonus: hasCharacteristic ? totalBonus : null,

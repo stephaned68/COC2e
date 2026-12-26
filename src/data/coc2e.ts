@@ -43,7 +43,14 @@ export const CARACS_PHYSIQUES: readonly CaracteristiqueKey[] = ['for', 'agi', 'c
 /** 5. Constantes de structure (Voies, Rangs, Sections répétables) */
 export const VOIES_INDICES = [1, 2, 3, 4, 5, 6] as const;
 export const RANGS_INDICES = [1, 2, 3, 4, 5] as const;
-export const REPEATING_SECTIONS = ['avantages', 'armes', 'rolls', 'buffs', 'equipement'] as const;
+export const REPEATING_SECTIONS = [
+  'avantages',
+  'armes',
+  'rolls',
+  'buffs',
+  'equipement',
+  'vehicules'
+] as const;
 
 export type VoieIndex = (typeof VOIES_INDICES)[number];
 export type RangIndex = (typeof RANGS_INDICES)[number];

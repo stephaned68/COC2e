@@ -79,23 +79,26 @@ import { PALIERS_SANTE } from '../data/coc2e';
             <span name="attr_atd" class="cbt-span cbt-total"></span>
           </div>
   
-          <!-- 4. DÉFENSE -->
+          <!-- 4. DÉFENSE (+ rappel RD) -->
           <div class="combat-row">
-            <div class="cbt-static-label" title="Défense (10 + AGI + PER + Buff)">
-              DÉFENSE
+            <div class="cbt-static-label def-label-wrap" title="Défense (10 + AGI + PER + Buff) et Réduction de Dommages (RD)">
+              <span>DÉFENSE</span>
+              <input type="hidden" class="rd-tracker" name="attr_rd_totale" value="0" />
+              <span class="rd-badge">RD <span name="attr_rd_totale"></span></span>
             </div>
             <span name="attr_def_base" class="cbt-span cbt-base"></span>
-  
+
             <div class="buff-cell-wrapper">
               <input type="hidden" class="signed-val" name="attr_def_buff" value="0" />
               <span name="attr_def_buff" class="cbt-span cbt-buff"></span>
-              
+
               <input type="hidden" class="buff-list-state" name="attr_def_buff_list" value="" />
               <span name="attr_def_buff_list" class="buff-tooltip"></span>
             </div>
-  
+
             <span name="attr_def" class="cbt-span cbt-total"></span>
           </div>
+
         </div>
       </div>
 
@@ -556,6 +559,30 @@ import { PALIERS_SANTE } from '../data/coc2e';
     color: var(--color-bg-card);
   }
 
+  .def-label-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .rd-badge {
+    display: none;
+    background: var(--color-primary);
+    color: var(--color-bg-card);
+    font-size: 0.78em;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 3px;
+    line-height: 1.2;
+  }
+
+  /* Affiche le badge RD uniquement lorsqu'une protection (RD > 0) est portée */
+  .rd-tracker:not([value="0"]):not([value=""]) + .rd-badge {
+    display: inline-block;
+  }
+
+
   /* Bloc États préjudiciables */
   .conditions-panel {
     h3 {
@@ -872,13 +899,13 @@ import { PALIERS_SANTE } from '../data/coc2e';
   .weapons-header-row,
   .weapon-main-row {
     display: grid;
-    grid-template-columns: 32px minmax(140px, 1fr) 152px 48px 186px 68px 30px;
+    grid-template-columns: 32px minmax(140px, 1fr) 152px 48px 186px 68px;
     align-items: center;
     gap: 6px;
   }
 
   .weapons-header-row {
-    padding: 0 7px 4px 7px; /* 6px padding + 1px border de .weapon-item */
+    padding: 0 23px 4px 7px;
     margin-bottom: 4px;
     border-bottom: 2px solid var(--color-primary);
     font-size: 0.72em;
@@ -994,29 +1021,6 @@ import { PALIERS_SANTE } from '../data/coc2e';
     border: 1px solid var(--color-border);
     border-radius: 2px;
     padding: 1px 4px;
-  }
-
-  button[type="action"].gear-btn {
-    width: 30px;
-    height: 28px;
-    padding: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--color-bg-card);
-    color: var(--color-primary);
-    border: 1px solid var(--color-border);
-    border-radius: 3px;
-    cursor: pointer;
-
-    &:hover {
-      background: var(--color-primary);
-      color: var(--color-bg-card);
-    }
-
-    .material-icons {
-      font-size: 17px;
-    }
   }
 
   /* Deuxième ligne dépliable : Spécial */

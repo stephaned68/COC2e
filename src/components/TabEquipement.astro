@@ -2,40 +2,255 @@
 // src/components/TabEquipement.astro
 ---
 
-<div class="panel">
-  <h3>Équipement & Matériel</h3>
-  <fieldset class="repeating_equipement">
-    <div class="equip-row">
-      <input type="number" name="attr_eq-qte" value="1" min="0" class="eq-qte" title="Quantité" />
-      <input type="text" name="attr_eq-nom" placeholder="Nom de l'objet..." class="eq-nom" />
-      <input type="text" name="attr_eq-notes" placeholder="Détails, encombrement, notes..." class="eq-notes" />
+<div class="tab-equipement">
+  <!-- 1. Section répétable : Équipement -->
+  <div class="panel full-width">
+    <div class="panel-header-with-stats">
+      <h3>Équipement &amp; Protections</h3>
+      <div class="av-summary-badges">
+        <span class="av-badge" title="Réduction de Dommages totale apportée par les protections portées (propriété rd: X)">
+          RD (Portée) : <span name="attr_rd_totale" class="av-val"></span>
+        </span>
+      </div>
     </div>
-  </fieldset>
+
+    <div class="eq-header-row">
+      <span>Qté</span>
+      <span class="col-left">Nom de l'équipement</span>
+      <span>Porté</span>
+      <span></span>
+    </div>
+
+    <fieldset class="repeating_equipement">
+      <div class="eq-item">
+        <!-- Ligne principale -->
+        <div class="eq-main-row">
+          <input
+            type="number"
+            name="attr_eq-qte"
+            value="1"
+            min="0"
+            class="eq-qty-input"
+            title="Quantité possédée"
+          />
+
+          <input
+            type="text"
+            name="attr_eq-nom"
+            placeholder="Nom de l'objet, arme ou protection..."
+            class="eq-name-input"
+          />
+
+          <label class="eq-worn-label" title="Équipement porté / équipé (active les propriétés rd et malus)">
+            <input type="checkbox" name="attr_eq-porte" value="1" />
+            <span class="eq-worn-btn">
+              <span class="material-icons">shield</span>
+            </span>
+          </label>
+
+          <button
+            type="action"
+            name="act_eq-chat-btn"
+            class="chat-icon-btn eq-chat-btn"
+            title="Afficher l'équipement dans le chat"
+          >
+            <span class="material-icons">chat</span>
+          </button>
+
+          <button
+            type="action"
+            name="act_eq-toggle-btn"
+            class="gear-btn"
+            title="Afficher / Masquer la description et les propriétés"
+          >
+            <span class="material-icons">settings</span>
+          </button>
+        </div>
+
+        <!-- Deuxième ligne dépliable : Description & Propriétés -->
+        <input type="hidden" class="eq-options-state" name="attr_eq-options-open" value="0" />
+        <div class="eq-details-row">
+          <div class="eq-detail-col">
+            <label class="special-label">Notes / Description :</label>
+            <textarea
+              name="attr_eq-desc"
+              rows="1"
+              placeholder="Description, emplacement, détails..."
+              class="weapon-special-textarea"
+            ></textarea>
+          </div>
+
+          <div class="eq-detail-col">
+            <label class="special-label" title="Une paire clé: valeur par ligne (ex: rd: 3, malus: -1, dm: 1d8, portee: 20m)">
+              Propriétés (clé: valeur) :
+            </label>
+            <textarea
+              name="attr_eq-props"
+              rows="1"
+              placeholder="rd: 3&#10;malus: -1&#10;dm: 1d8&#10;portee: 20m"
+              class="weapon-special-textarea eq-props-textarea"
+            ></textarea>
+          </div>
+        </div>
+      </div>
+    </fieldset>
+  </div>
+
+  <!-- 2. Section répétable : Véhicules (structure prête pour la suite) -->
+  <div class="panel full-width">
+    <h3>Véhicules</h3>
+    <fieldset class="repeating_vehicules">
+      <!-- À développer prochainement -->
+    </fieldset>
+  </div>
 </div>
 
 <style is:global lang="scss">
-  .panel {
-    border: 1px solid #334155;
-    border-radius: 4px;
-    background: #ffffff;
-    padding: 8px 10px;
+  /* ========================================================================
+     SECTION RÉPÉTABLE ÉQUIPEMENT
+     ======================================================================== */
+  .eq-header-row,
+  .eq-main-row {
+    display: grid;
+    grid-template-columns: 48px minmax(180px, 1fr) 44px 28px;
+    align-items: center;
+    gap: 6px;
+  }
 
-    h3 {
-      margin: 0 0 8px 0;
-      padding-bottom: 4px;
-      border-bottom: 2px solid #1e293b;
-      font-size: 1em;
-      text-transform: uppercase;
+  .eq-header-row {
+    padding: 0 23px 4px 7px;
+    margin-bottom: 4px;
+    border-bottom: 2px solid var(--color-primary);
+    font-size: 0.72em;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    text-align: center;
+
+    .col-left {
+      text-align: left;
     }
   }
 
-  .equip-row {
-    display: flex;
-    gap: 6px;
-    margin-bottom: 5px;
+  .eq-item {
+    position: relative;
+    background: var(--color-bg-subtle);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: 7px 22px 5px 6px;
+    margin-bottom: 6px;
+    box-sizing: border-box;
+  }
 
-    .eq-qte { width: 50px; text-align: center; }
-    .eq-nom { width: 240px; font-weight: 600; }
-    .eq-notes { flex: 1; }
+  .eq-qty-input {
+    width: 100% !important;
+    height: 25px;
+    margin: 0;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.88em;
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    padding: 2px;
+  }
+
+  .eq-name-input {
+    width: 100% !important;
+    min-width: 0;
+    box-sizing: border-box;
+    height: 25px;
+    font-weight: 700;
+    font-size: 0.88em;
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    padding: 2px 6px;
+    margin: 0;
+  }
+
+  /* Case à cocher "Porté" stylisée */
+  label.eq-worn-label {
+    display: inline-flex !important;
+    justify-content: center;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    cursor: pointer;
+
+    input[type="checkbox"] {
+      display: none;
+    }
+
+    .eq-worn-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 25px;
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: 3px;
+      color: var(--color-text-muted);
+      transition: all 0.15s ease;
+
+      .material-icons {
+        font-size: 16px;
+      }
+
+      &:hover {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+      }
+    }
+
+    input[type="checkbox"]:checked + .eq-worn-btn {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: var(--color-bg-card);
+    }
+  }
+
+  button[type="action"].eq-chat-btn {
+    width: 26px;
+    height: 25px;
+    padding: 0;
+
+    .material-icons {
+      font-size: 15px;
+    }
+  }
+
+  /* Deuxième ligne dépliable : Notes + Propriétés côte à côte */
+  .eq-details-row {
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--color-border);
+  }
+
+  .eq-options-state[value="1"] + .eq-details-row {
+    display: grid;
+  }
+
+  .eq-detail-col {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    label.special-label {
+      display: inline-block;
+      width: auto !important;
+      margin: 0;
+      padding: 0;
+      font-size: 0.72em;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--color-primary);
+    }
+  }
+
+  .eq-props-textarea {
+    font-family: monospace !important;
   }
 </style>

@@ -26,6 +26,7 @@ import './health';
 import './traits';
 import './abilities';
 import './buffs';
+import './gear';
 import './import'
 import './settings';
 

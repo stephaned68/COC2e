@@ -315,21 +315,24 @@
   
           
           <div class="combat-row">
-            <div class="cbt-static-label" title="D&#xe9;fense (10 + AGI + PER + Buff)">
-              D&#xc9;FENSE
+            <div class="cbt-static-label def-label-wrap" title="D&#xe9;fense (10 + AGI + PER + Buff) et R&#xe9;duction de Dommages (RD)">
+              <span>D&#xc9;FENSE</span>
+              <input type="hidden" class="rd-tracker" name="attr_rd_totale" value="0">
+              <span class="rd-badge">RD <span name="attr_rd_totale"></span></span>
             </div>
             <span name="attr_def_base" class="cbt-span cbt-base"></span>
-  
+
             <div class="buff-cell-wrapper">
               <input type="hidden" class="signed-val" name="attr_def_buff" value="0">
               <span name="attr_def_buff" class="cbt-span cbt-buff"></span>
-              
+
               <input type="hidden" class="buff-list-state" name="attr_def_buff_list" value="">
               <span name="attr_def_buff_list" class="buff-tooltip"></span>
             </div>
-  
+
             <span name="attr_def" class="cbt-span cbt-total"></span>
           </div>
+
         </div>
       </div>
 
@@ -1434,15 +1437,78 @@
   </div>
 
   <div class="tab-panel panel-equipement">
-    <div class="panel">
-  <h3>&#xc9;quipement & Mat&#xe9;riel</h3>
-  <fieldset class="repeating_equipement">
-    <div class="equip-row">
-      <input type="number" name="attr_eq-qte" value="1" min="0" class="eq-qte" title="Quantit&#xe9;">
-      <input type="text" name="attr_eq-nom" placeholder="Nom de l'objet..." class="eq-nom">
-      <input type="text" name="attr_eq-notes" placeholder="D&#xe9;tails, encombrement, notes..." class="eq-notes">
+    <div class="tab-equipement">
+  
+  <div class="panel full-width">
+    <div class="panel-header-with-stats">
+      <h3>&#xc9;quipement &amp; Protections</h3>
+      <div class="av-summary-badges">
+        <span class="av-badge" title="R&#xe9;duction de Dommages totale apport&#xe9;e par les protections port&#xe9;es (propri&#xe9;t&#xe9; rd: X)">
+          RD (Port&#xe9;e) : <span name="attr_rd_totale" class="av-val"></span>
+        </span>
+      </div>
     </div>
-  </fieldset>
+
+    <div class="eq-header-row">
+      <span>Qt&#xe9;</span>
+      <span class="col-left">Nom de l'&#xe9;quipement</span>
+      <span>Port&#xe9;</span>
+      <span></span>
+    </div>
+
+    <fieldset class="repeating_equipement">
+      <div class="eq-item">
+        
+        <div class="eq-main-row">
+          <input type="number" name="attr_eq-qte" value="1" min="0" class="eq-qty-input" title="Quantit&#xe9; poss&#xe9;d&#xe9;e">
+
+          <input type="text" name="attr_eq-nom" placeholder="Nom de l'objet, arme ou protection..." class="eq-name-input">
+
+          <label class="eq-worn-label" title="&#xc9;quipement port&#xe9; / &#xe9;quip&#xe9; (active les propri&#xe9;t&#xe9;s rd et malus)">
+            <input type="checkbox" name="attr_eq-porte" value="1">
+            <span class="eq-worn-btn">
+              <span class="material-icons">shield</span>
+            </span>
+          </label>
+
+          <button type="action" name="act_eq-chat-btn" class="chat-icon-btn eq-chat-btn" title="Afficher l'&#xe9;quipement dans le chat">
+            <span class="material-icons">chat</span>
+          </button>
+
+          <button type="action" name="act_eq-toggle-btn" class="gear-btn" title="Afficher / Masquer la description et les propri&#xe9;t&#xe9;s">
+            <span class="material-icons">settings</span>
+          </button>
+        </div>
+
+        
+        <input type="hidden" class="eq-options-state" name="attr_eq-options-open" value="0">
+        <div class="eq-details-row">
+          <div class="eq-detail-col">
+            <label class="special-label">Notes / Description :</label>
+            <textarea name="attr_eq-desc" rows="1" placeholder="Description, emplacement, d&#xe9;tails..." class="weapon-special-textarea"></textarea>
+          </div>
+
+          <div class="eq-detail-col">
+            <label class="special-label" title="Une paire cl&#xe9;: valeur par ligne (ex: rd: 3, malus: -1, dm: 1d8, portee: 20m)">
+              Propri&#xe9;t&#xe9;s (cl&#xe9;: valeur) :
+            </label>
+            <textarea name="attr_eq-props" rows="1" placeholder="rd: 3
+malus: -1
+dm: 1d8
+portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
+          </div>
+        </div>
+      </div>
+    </fieldset>
+  </div>
+
+  
+  <div class="panel full-width">
+    <h3>V&#xe9;hicules</h3>
+    <fieldset class="repeating_vehicules">
+      
+    </fieldset>
+  </div>
 </div>
   </div>
 
@@ -1825,6 +1891,29 @@
   }
   function singleSpace(str) {
     return str.replace(/\s\s+/g, " ");
+  }
+  function normalize(txt, clearTags = true) {
+    txt = toStr(txt).toLowerCase();
+    txt = singleSpace(txt);
+    txt = txt.replace(/[àâä]/g, "a");
+    txt = txt.replace(/[éèêë]/g, "e");
+    txt = txt.replace(/[îï]/g, "i");
+    txt = txt.replace(/[ôö]/g, "o");
+    txt = txt.replace(/[ùûü]/g, "u");
+    txt = txt.replace(/ÿ/g, "y");
+    txt = txt.replace(/ç/g, "c");
+    txt = txt.replace(/œ/g, "oe");
+    txt = txt.replace(/æ/g, "ae");
+    txt = txt.replace(/’/g, "'");
+    if (clearTags) {
+      txt = txt.replace(/\(g\)/, "");
+      txt = txt.replace(/\(m\)/, "");
+      txt = txt.replace(/\(a\)/, "");
+      txt = txt.replace(/\(l\)/, "");
+      txt = txt.replace(/\(e\)/, "");
+      txt = txt.replace(/\*/, "");
+    }
+    return txt.trim();
   }
 
   // src/workers/rolls.ts
@@ -2392,6 +2481,11 @@
     const hasCharacteristic = selectedCarac !== "none";
     const bonusLabel = labelParts.length > 0 ? labelParts.join("+") : "Bonus";
     const isPhysical = hasCharacteristic && CARACS_PHYSIQUES.includes(selectedCarac);
+    let subtitle = rollName;
+    if (hasCharacteristic) {
+      const signedBonus = totalBonus >= 0 ? `+${totalBonus}` : `${totalBonus}`;
+      subtitle = `${rollName} (${signedBonus})`;
+    }
     rollDice({
       subtitle: rollName,
       baseBonus: hasCharacteristic ? totalBonus : null,
@@ -2415,14 +2509,15 @@
   });
   async function rebuildBuffLists(specificTargets) {
     const conditionAttrs = ETATS_PREJUDICIABLES.map((e) => `etat_${e.key}`);
-    const [rows, conditionValues] = await Promise.all([
+    const [rows, conditionValues, others] = await Promise.all([
       getRepeatingRowsAsync("buffs", [
         "buff-actif",
         "buff-nom",
         "buff-cible",
         "buff-valeur"
       ]),
-      getAttrsAsync(conditionAttrs)
+      getAttrsAsync(conditionAttrs),
+      getAttrsAsync(["equipement_malus"])
     ]);
     const targetsToUpdate = specificTargets && specificTargets.length > 0 ? specificTargets : BUFF_TARGETS.map((t) => t.key);
     const listsByTarget = {};
@@ -2455,6 +2550,10 @@
         listsByTarget[target].push(`\xC9tat (${worstConditionLabel}): ${worstPenalty}`);
       }
     });
+    const equipPenalty = toInt(others.equipement_malus);
+    if (equipPenalty !== 0) {
+      ["agi", "atc", "def", "init"].forEach((target) => listsByTarget[target].push(`Protection: ${equipPenalty}`));
+    }
     const updates = {};
     targetsToUpdate.forEach((target) => {
       updates[`${target}_buff_list`] = listsByTarget[target].join("\n");
@@ -2489,6 +2588,9 @@
   );
   on(repeatEvents("buffs", ["buff_cible"], true), () => {
     void rebuildBuffLists();
+  });
+  on("change:equipement_malus", () => {
+    void rebuildBuffLists(["agi", "atc", "def", "init"]);
   });
   on("sheet:opened", () => {
     void rebuildBuffLists();
@@ -2547,6 +2649,98 @@
         await evaluateBuffList(key);
       }
     }
+  });
+
+  // src/workers/gear.ts
+  function parseEquipmentProperties(rawProps) {
+    const result = {};
+    if (!rawProps) return result;
+    const lines = rawProps.split(/\r?\n/);
+    for (const line of lines) {
+      const colonIdx = line.indexOf(":");
+      if (colonIdx === -1) continue;
+      const key = normalize(line.slice(0, colonIdx), false);
+      const val = line.slice(colonIdx + 1).trim();
+      if (key !== "" && val !== "") {
+        result[key] = val;
+      }
+    }
+    return result;
+  }
+  async function syncWornProtection(newlyWornRowId) {
+    const rows = await getRepeatingRowsAsync("equipement", ["eq-porte", "eq-props"]);
+    const updates = {};
+    let newlyWornIsProtection = false;
+    if (newlyWornRowId) {
+      const targetRow = rows.find((r) => r.rowId === newlyWornRowId);
+      if (targetRow && toBool(targetRow["eq-porte"])) {
+        const targetProps = parseEquipmentProperties(targetRow["eq-props"]);
+        newlyWornIsProtection = targetProps.rd !== void 0;
+      }
+    }
+    let activeRd = 0;
+    let activePenalty = 0;
+    for (const row of rows) {
+      if (!toBool(row["eq-porte"])) continue;
+      const props = parseEquipmentProperties(row["eq-props"]);
+      const isProtection = props.rd !== void 0;
+      if (isProtection) {
+        if (newlyWornIsProtection && row.rowId !== newlyWornRowId) {
+          updates[rptAttr("equipement", "eq-porte", row.rowId)] = "0";
+        } else {
+          activeRd = toInt(props.rd, 0);
+          activePenalty = props.malus ? toInt(props.malus, 0) : 0;
+        }
+      }
+    }
+    updates.rd_totale = activeRd;
+    updates.equipement_malus = activePenalty;
+    setAttrs(updates);
+  }
+  on(repeatEvents("equipement", ["eq-porte", "eq-props"]), (eventInfo) => {
+    const { rowId, attribute } = rptParse(eventInfo.sourceAttribute);
+    const newlyCheckedId = attribute === "eq-porte" && eventInfo.newValue === "1" ? rowId : void 0;
+    void syncWornProtection(newlyCheckedId);
+  });
+  on("sheet:opened", () => {
+    void syncWornProtection();
+  });
+  on(clickedEvent(["eq-toggle-btn"], "equipement"), async (eventInfo) => {
+    const { section, rowId } = rptParse(eventInfo.sourceAttribute);
+    if (!section || !rowId) return;
+    const toggleAttr = rptAttr(section, "eq-options-open", rowId);
+    const values = await getAttrsAsync([toggleAttr]);
+    const isOpen = toBool(values[toggleAttr]);
+    setAttrs({
+      [toggleAttr]: isOpen ? "0" : "1"
+    });
+  });
+  on(clickedEvent(["eq-chat-btn"], "equipement"), async (eventInfo) => {
+    const { section, rowId } = rptParse(eventInfo.sourceAttribute);
+    if (!section || !rowId) return;
+    const qtyAttr = rptAttr(section, "eq-qte", rowId);
+    const nameAttr = rptAttr(section, "eq-nom", rowId);
+    const descAttr = rptAttr(section, "eq-desc", rowId);
+    const propsAttr = rptAttr(section, "eq-props", rowId);
+    const values = await getAttrsAsync(["character_name", qtyAttr, nameAttr, descAttr, propsAttr]);
+    const charName = toStr(values.character_name, "Personnage");
+    const qty = toInt(values[qtyAttr], 1);
+    const itemName = toStr(values[nameAttr], "\xC9quipement");
+    const desc = toStr(values[descAttr]).trim();
+    const props = toStr(values[propsAttr]).trim();
+    const subtitle = qty > 1 ? `${itemName} (\xD7${qty})` : itemName;
+    const descParts = [];
+    if (desc !== "") descParts.push(desc);
+    if (props !== "") descParts.push(props.replace(/\r?\n/g, " | "));
+    const blocks = [
+      `&{template:coc2}`,
+      `{{title=${charName}}}`,
+      `{{subtitle=${subtitle}}}`
+    ];
+    if (descParts.length > 0) {
+      blocks.push(`{{desc=${descParts.join("\n")}}}`);
+    }
+    startRoll(blocks.join(" "), (roll) => finishRoll(roll.rollId));
   });
 
   // src/workers/import.ts
