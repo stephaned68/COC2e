@@ -84,16 +84,21 @@ export type BuffTargetKey = (typeof BUFF_TARGETS)[number]['key'];
 
 export interface EtatPrejudiciableDef {
   key: string;
+  attrName: string;
+  checkedValue: string;
   label: string;
   icon: string;
-  penalties: Partial<Record<BuffTargetKey, number>>;
+  penalties: Partial<Record<'init' | 'def' | 'atc' | 'atd', number>>;
+  testPenalty?: number;
   description: string;
 }
 
-/** Les 6 états préjudiciables de COC 2e */
+/** Les états préjudiciables de COC 2e */
 export const ETATS_PREJUDICIABLES: readonly EtatPrejudiciableDef[] = [
   {
     key: 'aveugle',
+    attrName: 'etat_aveugle',
+    checkedValue: '1',
     label: 'Aveuglé',
     icon: 'visibility_off',
     penalties: { def: -5 },
@@ -102,6 +107,8 @@ export const ETATS_PREJUDICIABLES: readonly EtatPrejudiciableDef[] = [
   },
   {
     key: 'ralenti',
+    attrName: 'etat_ralenti',
+    checkedValue: '1',
     label: 'Ralenti',
     icon: 'hourglass_bottom',
     penalties: { init: -5, def: -5, atc: -5, atd: -5 },
@@ -110,6 +117,8 @@ export const ETATS_PREJUDICIABLES: readonly EtatPrejudiciableDef[] = [
   },
   {
     key: 'immobilise',
+    attrName: 'etat_immobilise',
+    checkedValue: '1',
     label: 'Immobilisé',
     icon: 'lock',
     penalties: { def: -5 },
@@ -118,6 +127,8 @@ export const ETATS_PREJUDICIABLES: readonly EtatPrejudiciableDef[] = [
   },
   {
     key: 'inconscient',
+    attrName: 'etat_inconscient',
+    checkedValue: '1',
     label: 'Inconscient',
     icon: 'bedtime',
     penalties: { def: -5 },
@@ -126,6 +137,8 @@ export const ETATS_PREJUDICIABLES: readonly EtatPrejudiciableDef[] = [
   },
   {
     key: 'surpris',
+    attrName: 'etat_surpris',
+    checkedValue: '1',
     label: 'Surpris',
     icon: 'priority_high',
     penalties: { def: -5 },
@@ -133,11 +146,55 @@ export const ETATS_PREJUDICIABLES: readonly EtatPrejudiciableDef[] = [
   },
   {
     key: 'renverse',
+    attrName: 'etat_renverse',
+    checkedValue: '1',
     label: 'Renversé',
-    icon: 'person_off',
+    icon: 'arrow_downward',
     penalties: { atc: -5, atd: -5, def: -5 },
     description:
       '-5 en attaque et en DEF. Nécessite une action d’attaque pour se relever.',
+  },
+  {
+    key: 'essouffle',
+    attrName: 'etat_essouffle',
+    checkedValue: '1',
+    label: 'Essoufflé',
+    icon: 'air',
+    penalties: { init: -2, def: -2 },
+    description:
+      'Déplacement limité à 5 m par action de mouvement. -2 en Init. et en DEF.',
+  },
+  {
+    key: 'asphyxie',
+    attrName: 'etat_asphyxie',
+    checkedValue: '1',
+    label: 'Asphyxié',
+    icon: 'masks',
+    penalties: { init: -5, def: -5, atc: -5, atd: -5 },
+    testPenalty: -5,
+    description:
+      '1d4 DM par tour jusqu’à ce qu’il puisse de nouveau respirer. -5 en Init., en DEF et à toutes les actions.',
+  },
+  {
+    key: 'fatigue',
+    attrName: 'etat_fatigue',
+    checkedValue: 'fatigue',
+    label: 'Fatigué',
+    icon: 'battery_3_bar',
+    penalties: { atc: -2, atd: -2 },
+    testPenalty: -2,
+    description: '-2 à tous les tests tant que dure l’état.',
+  },
+  {
+    key: 'epuise',
+    attrName: 'etat_fatigue',
+    checkedValue: 'epuise',
+    label: 'Épuisé',
+    icon: 'battery_alert',
+    penalties: { atc: -5, atd: -5 },
+    testPenalty: -5,
+    description:
+      '-5 à tous les tests tant que dure l’état. Le personnage est irascible. Il doit faire un test de VOL difficulté 15 chaque fois qu’il est contrarié. Un échec l’oblige à faire preuve d’agressivité verbale ou à fondre en larmes sans se soucier des conséquences que son manque de discrétion ou son état pourrait avoir.',
   },
 ] as const;
 

@@ -4,6 +4,7 @@ import type {
   CaracteristiqueKey,
   TabKey,
   EtatSanteKey,
+  EtatPrejudiciableKey,
   ModeDeValue,
   VoieIndex,
   RangIndex,
@@ -23,9 +24,17 @@ type COC2CaracAttributes = {
   [K in `${CaracteristiqueKey}_action`]: string;
 };
 
-type COC2ConditionsAttributes = {
-  [K in `etat_${EtatPrejudiciableKey}`]: '0' | '1';
-};
+interface COC2ConditionsAttributes {
+  etat_aveugle: '0' | '1';
+  etat_ralenti: '0' | '1';
+  etat_immobilise: '0' | '1';
+  etat_inconscient: '0' | '1';
+  etat_surpris: '0' | '1';
+  etat_renverse: '0' | '1';
+  etat_essouffle: '0' | '1';
+  etat_asphyxie: '0' | '1';
+  etat_fatigue: '0' | 'fatigue' | 'epuise';
+}
 
 /** Génération dynamique des clés des 6 Voies × 5 rangs */
 type COC2VoiesAttributes = {
@@ -80,6 +89,8 @@ export interface COC2StaticAttributes extends COC2CaracAttributes {
   etat_sante: EtatSanteKey;
   malus_sante: Roll20Number;
   cg: Roll20Number;
+  
+  malus_etats_tests: Roll20Number;
 
   av_points_positifs: Roll20Number; // Somme des coûts > 0 (max 5)
   av_solde: Roll20Number;           // Somme algébrique totale (doit être = 0)

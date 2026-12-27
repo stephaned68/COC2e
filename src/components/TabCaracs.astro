@@ -108,7 +108,11 @@ import { PALIERS_SANTE } from '../data/coc2e';
         <div class="conditions-grid">
           {ETATS_PREJUDICIABLES.map((etat) => (
             <label class="condition-item" title={`${etat.label} : ${etat.description}`}>
-              <input type="checkbox" name={`attr_etat_${etat.key}`} value="1" />
+              <input
+                type="checkbox"
+                name={`attr_${etat.attrName}`}
+                value={etat.checkedValue}
+              />
               <div class="condition-btn">
                 <span class="material-icons">{etat.icon}</span>
                 <span class="condition-label">{etat.label}</span>
@@ -594,7 +598,7 @@ import { PALIERS_SANTE } from '../data/coc2e';
 
   .conditions-grid {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 5px;
   }
 

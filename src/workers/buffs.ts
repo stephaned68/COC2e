@@ -6,6 +6,7 @@ import {
   VOIES_INDICES,
   type BuffTargetKey,
 } from '../data/coc2e';
+import type { COC2Attributes } from '../types/coc2e';
 
 import {
   changeEvent,
@@ -73,10 +74,13 @@ async function rebuildBuffLists(specificTargets?: BuffTargetKey[]): Promise<void
 
   // 2. États préjudiciables actifs (NON CUMULATIFS : seul le pire malus par cible s'applique)
   const activeConditions = ETATS_PREJUDICIABLES.filter((e) =>
-    toBool(conditionValues[`etat_${e.key}`])
+    toStr(conditionValues[e.attrName]) === e.checkedValue
   );
 
   targetsToUpdate.forEach((target) => {
+    if (target !== 'init' && target !== 'def' && target !== 'atc' && target !== 'atd') 
+      return;
+
     let worstPenalty = 0;
     let worstConditionLabel = '';
 
@@ -93,12 +97,22 @@ async function rebuildBuffLists(specificTargets?: BuffTargetKey[]): Promise<void
     }
   });
 
+  let worstTestPenalty = 0;
+  for (const cond of activeConditions) {
+    const penalty = cond.testPenalty ?? 0;
+    if (penalty < worstTestPenalty) {
+      worstTestPenalty = penalty;
+    }
+  }
+
   const equipPenalty = toInt(others.equipement_malus);
   if (equipPenalty !== 0) {
     [ 'agi', 'atc', 'def', 'init' ].forEach(target => listsByTarget[target].push(`Protection: ${equipPenalty}`))
   }
 
-  const updates: Partial<Record<`${BuffTargetKey}_buff_list`, string>> = {};
+  const updates: Partial<COC2Attributes> = {
+    malus_etats_tests: worstTestPenalty,
+  };
   targetsToUpdate.forEach((target) => {
     updates[`${target}_buff_list`] = listsByTarget[target].join('\n');
   });

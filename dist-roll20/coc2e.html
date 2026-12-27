@@ -373,8 +373,32 @@
             </label><label class="condition-item" title="Renvers&#xe9; : -5 en attaque et en DEF. N&#xe9;cessite une action d&#x2019;attaque pour se relever.">
               <input type="checkbox" name="attr_etat_renverse" value="1">
               <div class="condition-btn">
-                <span class="material-icons">person_off</span>
+                <span class="material-icons">arrow_downward</span>
                 <span class="condition-label">Renvers&#xe9;</span>
+              </div>
+            </label><label class="condition-item" title="Essouffl&#xe9; : D&#xe9;placement limit&#xe9; &#xe0; 5 m par action de mouvement. -2 en Init. et en DEF.">
+              <input type="checkbox" name="attr_etat_essouffle" value="1">
+              <div class="condition-btn">
+                <span class="material-icons">air</span>
+                <span class="condition-label">Essouffl&#xe9;</span>
+              </div>
+            </label><label class="condition-item" title="Asphyxi&#xe9; : 1d4 DM par tour jusqu&#x2019;&#xe0; ce qu&#x2019;il puisse de nouveau respirer. -5 en Init., en DEF et &#xe0; toutes les actions.">
+              <input type="checkbox" name="attr_etat_asphyxie" value="1">
+              <div class="condition-btn">
+                <span class="material-icons">masks</span>
+                <span class="condition-label">Asphyxi&#xe9;</span>
+              </div>
+            </label><label class="condition-item" title="Fatigu&#xe9; : -2 &#xe0; tous les tests tant que dure l&#x2019;&#xe9;tat.">
+              <input type="checkbox" name="attr_etat_fatigue" value="fatigue">
+              <div class="condition-btn">
+                <span class="material-icons">battery_3_bar</span>
+                <span class="condition-label">Fatigu&#xe9;</span>
+              </div>
+            </label><label class="condition-item" title="&#xc9;puis&#xe9; : -5 &#xe0; tous les tests tant que dure l&#x2019;&#xe9;tat. Le personnage est irascible. Il doit faire un test de VOL difficult&#xe9; 15 chaque fois qu&#x2019;il est contrari&#xe9;. Un &#xe9;chec l&#x2019;oblige &#xe0; faire preuve d&#x2019;agressivit&#xe9; verbale ou &#xe0; fondre en larmes sans se soucier des cons&#xe9;quences que son manque de discr&#xe9;tion ou son &#xe9;tat pourrait avoir.">
+              <input type="checkbox" name="attr_etat_fatigue" value="epuise">
+              <div class="condition-btn">
+                <span class="material-icons">battery_alert</span>
+                <span class="condition-label">&#xc9;puis&#xe9;</span>
               </div>
             </label>
         </div>
@@ -1684,6 +1708,8 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
   var ETATS_PREJUDICIABLES = [
     {
       key: "aveugle",
+      attrName: "etat_aveugle",
+      checkedValue: "1",
       label: "Aveugl\xE9",
       icon: "visibility_off",
       penalties: { def: -5 },
@@ -1691,6 +1717,8 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     },
     {
       key: "ralenti",
+      attrName: "etat_ralenti",
+      checkedValue: "1",
       label: "Ralenti",
       icon: "hourglass_bottom",
       penalties: { init: -5, def: -5, atc: -5, atd: -5 },
@@ -1698,6 +1726,8 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     },
     {
       key: "immobilise",
+      attrName: "etat_immobilise",
+      checkedValue: "1",
       label: "Immobilis\xE9",
       icon: "lock",
       penalties: { def: -5 },
@@ -1705,6 +1735,8 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     },
     {
       key: "inconscient",
+      attrName: "etat_inconscient",
+      checkedValue: "1",
       label: "Inconscient",
       icon: "bedtime",
       penalties: { def: -5 },
@@ -1712,6 +1744,8 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     },
     {
       key: "surpris",
+      attrName: "etat_surpris",
+      checkedValue: "1",
       label: "Surpris",
       icon: "priority_high",
       penalties: { def: -5 },
@@ -1719,10 +1753,51 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     },
     {
       key: "renverse",
+      attrName: "etat_renverse",
+      checkedValue: "1",
       label: "Renvers\xE9",
-      icon: "person_off",
+      icon: "arrow_downward",
       penalties: { atc: -5, atd: -5, def: -5 },
       description: "-5 en attaque et en DEF. N\xE9cessite une action d\u2019attaque pour se relever."
+    },
+    {
+      key: "essouffle",
+      attrName: "etat_essouffle",
+      checkedValue: "1",
+      label: "Essouffl\xE9",
+      icon: "air",
+      penalties: { init: -2, def: -2 },
+      description: "D\xE9placement limit\xE9 \xE0 5 m par action de mouvement. -2 en Init. et en DEF."
+    },
+    {
+      key: "asphyxie",
+      attrName: "etat_asphyxie",
+      checkedValue: "1",
+      label: "Asphyxi\xE9",
+      icon: "masks",
+      penalties: { init: -5, def: -5, atc: -5, atd: -5 },
+      testPenalty: -5,
+      description: "1d4 DM par tour jusqu\u2019\xE0 ce qu\u2019il puisse de nouveau respirer. -5 en Init., en DEF et \xE0 toutes les actions."
+    },
+    {
+      key: "fatigue",
+      attrName: "etat_fatigue",
+      checkedValue: "fatigue",
+      label: "Fatigu\xE9",
+      icon: "battery_3_bar",
+      penalties: { atc: -2, atd: -2 },
+      testPenalty: -2,
+      description: "-2 \xE0 tous les tests tant que dure l\u2019\xE9tat."
+    },
+    {
+      key: "epuise",
+      attrName: "etat_fatigue",
+      checkedValue: "epuise",
+      label: "\xC9puis\xE9",
+      icon: "battery_alert",
+      penalties: { atc: -5, atd: -5 },
+      testPenalty: -5,
+      description: "-5 \xE0 tous les tests tant que dure l\u2019\xE9tat. Le personnage est irascible. Il doit faire un test de VOL difficult\xE9 15 chaque fois qu\u2019il est contrari\xE9. Un \xE9chec l\u2019oblige \xE0 faire preuve d\u2019agressivit\xE9 verbale ou \xE0 fondre en larmes sans se soucier des cons\xE9quences que son manque de discr\xE9tion ou son \xE9tat pourrait avoir."
     }
   ];
   var CHANGELOG = [
@@ -1925,6 +2000,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       bonusLabel = "Bonus",
       diceModeOverride,
       applyHealthPenalty = true,
+      applyConditionPenalty = true,
       critThreshold = 20,
       damage,
       critDamageBonus = 0,
@@ -1936,6 +2012,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       "character_name",
       "mode_de",
       "malus_sante",
+      "malus_etats_tests",
       "demander_mod",
       "prm_whisper_mode",
       "prm_reset_mode_de"
@@ -1961,6 +2038,12 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
           const healthPenalty = toInt(values.malus_sante);
           if (healthPenalty !== 0) {
             terms.push(`${healthPenalty}[Sant\xE9]`);
+          }
+        }
+        if (applyConditionPenalty) {
+          const condPenalty = toInt(values.malus_etats_tests);
+          if (condPenalty !== 0) {
+            terms.push(`${condPenalty}[\xC9tat]`);
           }
         }
         if (shouldAskMod) {
@@ -2137,7 +2220,8 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     rollDice({
       subtitle: "Attaque au contact (ATC)",
       baseBonus: toInt(values.atc),
-      bonusLabel: "ATC"
+      bonusLabel: "ATC",
+      applyConditionPenalty: false
     });
   });
   on("clicked:roll_atd", async () => {
@@ -2145,7 +2229,8 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     rollDice({
       subtitle: "Attaque \xE0 distance (ATD)",
       baseBonus: toInt(values.atd),
-      bonusLabel: "ATD"
+      bonusLabel: "ATD",
+      applyConditionPenalty: false
     });
   });
   on("clicked:repeating_armes:arme-toggle-btn", async (eventInfo) => {
@@ -2249,7 +2334,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       bonusLabel,
       diceModeOverride: diceMode,
       applyHealthPenalty: false,
-      // ATC and ATD already include malus_sante
+      applyConditionPenalty: false,
       critThreshold,
       damage: damageFormula,
       critDamageBonus,
@@ -2534,9 +2619,11 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       listsByTarget[target].push(`${label}: ${rawVal}`);
     }
     const activeConditions = ETATS_PREJUDICIABLES.filter(
-      (e) => toBool(conditionValues[`etat_${e.key}`])
+      (e) => toStr(conditionValues[e.attrName]) === e.checkedValue
     );
     targetsToUpdate.forEach((target) => {
+      if (target !== "init" && target !== "def" && target !== "atc" && target !== "atd")
+        return;
       let worstPenalty = 0;
       let worstConditionLabel = "";
       for (const cond of activeConditions) {
@@ -2550,11 +2637,20 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
         listsByTarget[target].push(`\xC9tat (${worstConditionLabel}): ${worstPenalty}`);
       }
     });
+    let worstTestPenalty = 0;
+    for (const cond of activeConditions) {
+      const penalty = cond.testPenalty ?? 0;
+      if (penalty < worstTestPenalty) {
+        worstTestPenalty = penalty;
+      }
+    }
     const equipPenalty = toInt(others.equipement_malus);
     if (equipPenalty !== 0) {
       ["agi", "atc", "def", "init"].forEach((target) => listsByTarget[target].push(`Protection: ${equipPenalty}`));
     }
-    const updates = {};
+    const updates = {
+      malus_etats_tests: worstTestPenalty
+    };
     targetsToUpdate.forEach((target) => {
       updates[`${target}_buff_list`] = listsByTarget[target].join("\n");
     });

@@ -91,6 +91,7 @@ on('clicked:roll_atc', async () => {
     subtitle: 'Attaque au contact (ATC)',
     baseBonus: toInt(values.atc),
     bonusLabel: 'ATC',
+    applyConditionPenalty: false
   });
 });
 
@@ -100,6 +101,7 @@ on('clicked:roll_atd', async () => {
     subtitle: 'Attaque à distance (ATD)',
     baseBonus: toInt(values.atd),
     bonusLabel: 'ATD',
+    applyConditionPenalty: false
   });
 });
 
@@ -232,7 +234,8 @@ on('clicked:repeating_armes:arme-btn', async (eventInfo) => {
     baseBonus,
     bonusLabel,
     diceModeOverride: diceMode,
-    applyHealthPenalty: false, // ATC and ATD already include malus_sante
+    applyHealthPenalty: false,
+    applyConditionPenalty: false,
     critThreshold,
     damage: damageFormula,
     critDamageBonus,

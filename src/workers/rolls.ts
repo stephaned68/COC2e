@@ -16,6 +16,8 @@ export interface RollOptions {
   diceModeOverride?: ModeDeValue;
   /** Optional penalty due to wounds */
   applyHealthPenalty?: boolean;
+  /** Apply active condition test penalty (malus_etats_tests) to d20 roll (default: true) */
+  applyConditionPenalty?: boolean;
   /** Critical success threshold on d20 (default: 20 -> cs>=20) */
   critThreshold?: number;
   /** Base damage formula (e.g., "1d8+2") */
@@ -42,6 +44,7 @@ export function rollDice(options: RollOptions): void {
     bonusLabel = 'Bonus',
     diceModeOverride,
     applyHealthPenalty = true,
+    applyConditionPenalty = true,
     critThreshold = 20,
     damage,
     critDamageBonus = 0,
@@ -54,6 +57,7 @@ export function rollDice(options: RollOptions): void {
     'character_name',
     'mode_de',
     'malus_sante',
+    'malus_etats_tests',
     'demander_mod',
     'prm_whisper_mode',
     'prm_reset_mode_de'
@@ -91,6 +95,13 @@ export function rollDice(options: RollOptions): void {
         const healthPenalty = toInt(values.malus_sante);
         if (healthPenalty !== 0) {
           terms.push(`${healthPenalty}[Santé]`);
+        }
+      }
+
+      if (applyConditionPenalty) {
+        const condPenalty = toInt(values.malus_etats_tests);
+        if (condPenalty !== 0) {
+          terms.push(`${condPenalty}[État]`);
         }
       }
       
