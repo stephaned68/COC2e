@@ -550,6 +550,52 @@
       </div>
     </div>
 
+        
+    <div class="maneuver-bar">
+      <div class="maneuver-select-group">
+        <span class="maneuver-label">Man&#x153;uvre :</span>
+        <select name="attr_manoeuvre_active" class="maneuver-select">
+          <option value="none">
+              Aucune man&#x153;uvre
+            </option><option value="aveugler">
+              Aveugler (Mains nues)
+            </option><option value="cibler">
+              Cibler (Mains nues, contact, distance)
+            </option><option value="cibler_prot">
+              Cibler protection (Mains nues, contact, distance)
+            </option><option value="cibler_vital">
+              Cibler point vital (Mains nues, contact, distance)
+            </option><option value="degainer">
+              D&#xe9;gainer / Changer d&#x2019;arme / Se relever (Contact et distance)
+            </option><option value="desarmer">
+              D&#xe9;sarmement (Mains nues, contact contondantes)
+            </option><option value="feinter">
+              Feinter (Toutes armes)
+            </option><option value="double_attaque">
+              Double attaque (Mains nues, contact, distance)
+            </option><option value="renverser">
+              Renverser / Projeter (Mains nues)
+            </option><option value="saisir">
+              Saisir (Mains nues)
+            </option><option value="tir_auto_zone">
+              Tir auto. sur plusieurs cibles (Armes &#xe0; distance (auto))
+            </option><option value="tir_auto_cible">
+              Tir auto. sur une seule cible (Armes &#xe0; distance (auto))
+            </option>
+        </select>
+
+        <input type="hidden" class="maneuver-state" name="attr_manoeuvre_active" value="none">
+        <button type="action" name="act_reset_manoeuvre" class="maneuver-reset-btn" title="Annuler la man&#x153;uvre s&#xe9;lectionn&#xe9;e">
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+
+      
+      <div class="maneuver-desc-box">
+        <span name="attr_manoeuvre_desc"></span>
+      </div>
+    </div>
+
     
     <div class="weapons-header-row">
       <span></span>
@@ -1800,6 +1846,125 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       description: "-5 \xE0 tous les tests tant que dure l\u2019\xE9tat. Le personnage est irascible. Il doit faire un test de VOL difficult\xE9 15 chaque fois qu\u2019il est contrari\xE9. Un \xE9chec l\u2019oblige \xE0 faire preuve d\u2019agressivit\xE9 verbale ou \xE0 fondre en larmes sans se soucier des cons\xE9quences que son manque de discr\xE9tion ou son \xE9tat pourrait avoir."
     }
   ];
+  var MANOEUVRES_COMBAT = [
+    {
+      key: "none",
+      label: "Aucune man\u0153uvre",
+      weapons: "",
+      attackPenalty: 0,
+      dealsDamage: true,
+      critRangeBonus: 0,
+      description: ""
+    },
+    {
+      key: "aveugler",
+      label: "Aveugler",
+      weapons: "Mains nues",
+      attackPenalty: -5,
+      dealsDamage: false,
+      critRangeBonus: 0,
+      description: "Aveugle l\u2019adversaire pendant 1 round (1d4+1 rounds sur une r\xE9ussite critique)."
+    },
+    {
+      key: "cibler",
+      label: "Cibler",
+      weapons: "Mains nues, contact, distance",
+      attackPenalty: -5,
+      dealsDamage: false,
+      critRangeBonus: 0,
+      description: "Choisit la zone touch\xE9e : faire chuter (jambe), faire l\xE2cher (bras)."
+    },
+    {
+      key: "cibler_prot",
+      label: "Cibler protection",
+      weapons: "Mains nues, contact, distance",
+      attackPenalty: -5,
+      dealsDamage: true,
+      critRangeBonus: 0,
+      description: "Choisit la zone touch\xE9e : ignorer la protection."
+    },
+    {
+      key: "cibler_vital",
+      label: "Cibler point vital",
+      weapons: "Mains nues, contact, distance",
+      attackPenalty: -5,
+      dealsDamage: true,
+      critRangeBonus: 2,
+      description: "Choisit la zone touch\xE9e : organe vital (+2 \xE0 la plage critique, cumulable)."
+    },
+    {
+      key: "degainer",
+      label: "D\xE9gainer / Changer d\u2019arme / Se relever",
+      weapons: "Contact et distance",
+      attackPenalty: -5,
+      dealsDamage: false,
+      critRangeBonus: 0,
+      description: "D\xE9gainer, changer d\u2019arme ou se relever devient une action gratuite et permet d\u2019attaquer dans la m\xEAme action."
+    },
+    {
+      key: "desarmer",
+      label: "D\xE9sarmement",
+      weapons: "Mains nues, contact contondantes",
+      attackPenalty: -5,
+      dealsDamage: false,
+      critRangeBonus: 0,
+      description: "D\xE9sarme l\u2019adversaire (action de mouvement pour ramasser l\u2019arme \xE0 10 m). Critique : s\u2019emparer de l\u2019arme ou la projeter \xE0 20 m."
+    },
+    {
+      key: "feinter",
+      label: "Feinter",
+      weapons: "Toutes armes",
+      attackPenalty: -5,
+      dealsDamage: false,
+      critRangeBonus: 0,
+      description: "Conf\xE8re un bonus de +5 \xE0 l\u2019Initiative et au test d\u2019attaque au round suivant."
+    },
+    {
+      key: "double_attaque",
+      label: "Double attaque",
+      weapons: "Mains nues, contact, distance",
+      attackPenalty: -5,
+      dealsDamage: true,
+      critRangeBonus: 0,
+      description: "Effectue une seconde attaque durant le tour (-5 aux deux attaques). Incompatible avec les armes \xE0 rechargement apr\xE8s chaque tir."
+    },
+    {
+      key: "renverser",
+      label: "Renverser / Projeter",
+      weapons: "Mains nues",
+      attackPenalty: -5,
+      dealsDamage: false,
+      critRangeBonus: 0,
+      description: "Fait tomber l\u2019adversaire \xE0 ses pieds ou le projetter \xE0 (FOR + 3) m."
+    },
+    {
+      key: "saisir",
+      label: "Saisir",
+      weapons: "Mains nues",
+      attackPenalty: -5,
+      dealsDamage: false,
+      critRangeBonus: 0,
+      description: "Immobilise l\u2019adversaire. \xC0 son tour, il peut tenter de se d\xE9gager via un test oppos\xE9 de FOR contre votre FOR ou AGI."
+    },
+    {
+      key: "tir_auto_zone",
+      label: "Tir auto. sur plusieurs cibles",
+      weapons: "Armes \xE0 distance (auto)",
+      attackPenalty: -5,
+      dealsDamage: true,
+      critRangeBonus: 0,
+      description: "Arrose une zone de 5 m de large (toutes les cibles pr\xE9sentes, alli\xE9s inclus, subissent l\u2019attaque). Vide le chargeur."
+    },
+    {
+      key: "tir_auto_cible",
+      label: "Tir auto. sur une seule cible",
+      weapons: "Armes \xE0 distance (auto)",
+      attackPenalty: -5,
+      dealsDamage: true,
+      critRangeBonus: 2,
+      description: "Concentre le feu sur une cible : plage critique augment\xE9e de +2 (cumulable). Vide le chargeur."
+    }
+  ];
   var CHANGELOG = [
     {
       version: "1.0.0",
@@ -1989,6 +2154,14 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       txt = txt.replace(/\*/, "");
     }
     return txt.trim();
+  }
+  function inLineRolls(txt) {
+    const matched = txt.match(/(\d+[dD]\d+[ ]*[+-][ ]*\d)/);
+    if (matched) {
+      const [diceExpr] = matched.slice(1);
+      txt = txt.replace(diceExpr, `[[${diceExpr.trim()}]]`);
+    }
+    return txt;
   }
 
   // src/workers/rolls.ts
@@ -2261,6 +2434,23 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       });
     }
   });
+  async function updateManeuverDescription() {
+    const { manoeuvre_active } = await getAttrsAsync(["manoeuvre_active"]);
+    const key = toStr(manoeuvre_active, "none") || "none";
+    const maneuver = MANOEUVRES_COMBAT.find((m) => m.key === key) ?? MANOEUVRES_COMBAT[0];
+    setAttrs({
+      manoeuvre_desc: maneuver.description
+    });
+  }
+  on("change:manoeuvre_active", () => {
+    void updateManeuverDescription();
+  });
+  on("clicked:reset_manoeuvre", () => {
+    setAttrs({
+      manoeuvre_active: "none",
+      manoeuvre_desc: ""
+    });
+  });
   on("clicked:repeating_armes:arme-btn", async (eventInfo) => {
     const { section, rowId } = rptParse(eventInfo.sourceAttribute);
     if (!section || !rowId) return;
@@ -2287,7 +2477,8 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       specialAttr,
       "atc",
       "atd",
-      "bdm"
+      "bdm",
+      "manoeuvre_active"
     ]);
     const weaponName = toStr(values[nameAttr], "Attaque");
     const attackType = toStr(values[typeAttr], "atc");
@@ -2298,19 +2489,23 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     const critDamageBonus = toInt(values[critBonusAttr], 0);
     const rangeText = toStr(values[rangeAttr]).trim();
     const specialText = toStr(values[specialAttr]).trim();
+    const maneuverKey = toStr(values.manoeuvre_active, "none") || "none";
+    const maneuver = MANOEUVRES_COMBAT.find((m) => m.key === maneuverKey) ?? MANOEUVRES_COMBAT[0];
+    const hasManeuver = maneuver.key !== "none";
     let baseBonus = null;
     let bonusLabel = "Attaque";
     if (attackType === "atc") {
-      baseBonus = toInt(values.atc) + atkMisc;
-      bonusLabel = "ATC";
+      baseBonus = toInt(values.atc) + atkMisc + maneuver.attackPenalty;
+      bonusLabel = hasManeuver ? "ATC+Man\u0153uvre" : "ATC";
     } else if (attackType === "atd") {
-      baseBonus = toInt(values.atd) + atkMisc;
-      bonusLabel = "ATD";
+      baseBonus = toInt(values.atd) + atkMisc + maneuver.attackPenalty;
+      bonusLabel = hasManeuver ? "ATD+Man\u0153uvre" : "ATD";
     }
     const rawMode = toStr(values[modeAttr]);
     const diceMode = rawMode === "2d20kh1" || rawMode === "2d20kl1" ? rawMode : void 0;
+    const effectiveCritThreshold = Math.max(2, critThreshold - maneuver.critRangeBonus);
     let damageFormula;
-    if (baseDice !== "") {
+    if (baseDice !== "" && maneuver.dealsDamage) {
       const dmgParts = [baseDice];
       if (attackType === "atc") {
         const bdm = toInt(values.bdm, 0);
@@ -2322,9 +2517,20 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       damageFormula = dmgParts.join(" + ");
     }
     let subtitleLeft = weaponName;
+    if (hasManeuver) {
+      subtitleLeft = `${weaponName} \u2014 ${maneuver.label}`;
+    }
     if (baseBonus !== null) {
       const signedBonus = baseBonus >= 0 ? `+${baseBonus}` : `${baseBonus}`;
       subtitleLeft = `${weaponName} (${signedBonus})`;
+    }
+    const descLines = [];
+    if (hasManeuver && maneuver.description !== "") {
+      maneuver.description = inLineRolls(maneuver.description);
+      descLines.push(`*Man\u0153uvre (${maneuver.label}) :* ${maneuver.description}`);
+    }
+    if (specialText !== "") {
+      descLines.push(specialText);
     }
     const subtitleRight = attackType === "atd" && rangeText !== "" ? `Port\xE9e : ${rangeText}` : void 0;
     rollDice({
@@ -2335,10 +2541,10 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       diceModeOverride: diceMode,
       applyHealthPenalty: false,
       applyConditionPenalty: false,
-      critThreshold,
+      critThreshold: effectiveCritThreshold,
       damage: damageFormula,
       critDamageBonus,
-      specialText
+      specialText: descLines.join("\n")
     });
   });
 

@@ -1,8 +1,11 @@
 ---
 // src/components/TabCaracteristiques.astro
 import StatsGrid from './StatsGrid.astro';
-import { ETATS_PREJUDICIABLES } from '../data/coc2e';
-import { PALIERS_SANTE } from '../data/coc2e';
+import { 
+  ETATS_PREJUDICIABLES,
+  PALIERS_SANTE,
+  MANOEUVRES_COMBAT
+} from '../data/coc2e';
 ---
 
 <div class="tab-caracteristiques">
@@ -244,6 +247,35 @@ import { PALIERS_SANTE } from '../data/coc2e';
           <input type="hidden" class="signed-val" name="attr_bdm" value="0" />
           <span name="attr_bdm" class="av-val av-solde-val"></span>
         </span>
+      </div>
+    </div>
+
+        <!-- Cadre Manœuvres de combat -->
+    <div class="maneuver-bar">
+      <div class="maneuver-select-group">
+        <span class="maneuver-label">Manœuvre :</span>
+        <select name="attr_manoeuvre_active" class="maneuver-select">
+          {MANOEUVRES_COMBAT.map((m) => (
+            <option value={m.key}>
+              {m.key === 'none' ? m.label : `${m.label} (${m.weapons})`}
+            </option>
+          ))}
+        </select>
+
+        <input type="hidden" class="maneuver-state" name="attr_manoeuvre_active" value="none" />
+        <button
+          type="action"
+          name="act_reset_manoeuvre"
+          class="maneuver-reset-btn"
+          title="Annuler la manœuvre sélectionnée"
+        >
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+
+      <!-- Rappel de l'effet de la manœuvre sélectionnée -->
+      <div class="maneuver-desc-box">
+        <span name="attr_manoeuvre_desc"></span>
       </div>
     </div>
 
@@ -895,6 +927,87 @@ import { PALIERS_SANTE } from '../data/coc2e';
 
   .av-val {
     font-weight: 800;
+  }
+
+  /* ========================================================================
+     CADRE MANŒUVRES DE COMBAT
+     ======================================================================== */
+  .maneuver-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background: var(--color-bg-subtle);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: 6px 8px;
+    margin-bottom: 8px;
+  }
+
+  .maneuver-select-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .maneuver-label {
+    font-size: 0.78em;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    white-space: nowrap;
+  }
+
+  .maneuver-select {
+    flex: 1;
+    width: 100% !important;
+    min-width: 0;
+    height: 26px;
+    margin: 0;
+    font-weight: 700;
+    font-size: 0.84em;
+    color: var(--color-text);
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    padding: 2px 6px;
+  }
+
+  button[type="action"].maneuver-reset-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    background: var(--color-danger);
+    color: var(--color-bg-card);
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    flex-shrink: 0;
+
+    .material-icons {
+      font-size: 15px;
+    }
+  }
+
+  .maneuver-state:not([value="none"]):not([value=""]) + button[type="action"].maneuver-reset-btn {
+    display: inline-flex;
+  }
+
+  .maneuver-desc-box {
+    display: none;
+    font-size: 0.78em;
+    line-height: 1.35;
+    color: var(--color-text);
+    background: var(--color-bg-card);
+    border-left: 3px solid var(--color-primary);
+    padding: 4px 8px;
+    border-radius: 0 3px 3px 0;
+  }
+
+  .maneuver-bar:has(.maneuver-state:not([value="none"]):not([value=""])) .maneuver-desc-box {
+    display: block;
   }
 
   /* ========================================================================

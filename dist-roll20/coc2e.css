@@ -938,6 +938,86 @@ button[type=action].chat-icon-btn .material-icons {
 }
 
 /* ========================================================================
+   CADRE MANŒUVRES DE COMBAT
+   ======================================================================== */
+.maneuver-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 6px 8px;
+  margin-bottom: 8px;
+}
+
+.maneuver-select-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.maneuver-label {
+  font-size: 0.78em;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.maneuver-select {
+  flex: 1;
+  width: 100% !important;
+  min-width: 0;
+  height: 26px;
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.84em;
+  color: var(--color-text);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  padding: 2px 6px;
+}
+
+button[type=action].maneuver-reset-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: var(--color-danger);
+  color: var(--color-bg-card);
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+button[type=action].maneuver-reset-btn .material-icons {
+  font-size: 15px;
+}
+
+.maneuver-state:not([value=none]):not([value=""]) + button[type=action].maneuver-reset-btn {
+  display: inline-flex;
+}
+
+.maneuver-desc-box {
+  display: none;
+  font-size: 0.78em;
+  line-height: 1.35;
+  color: var(--color-text);
+  background: var(--color-bg-card);
+  border-left: 3px solid var(--color-primary);
+  padding: 4px 8px;
+  border-radius: 0 3px 3px 0;
+}
+
+.maneuver-bar:has(.maneuver-state:not([value=none]):not([value=""])) .maneuver-desc-box {
+  display: block;
+}
+
+/* ========================================================================
    SECTION ARMES & ATTAQUES
    ======================================================================== */
 .weapons-header-row,

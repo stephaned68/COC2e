@@ -1,6 +1,18 @@
 // src/workers/combat.ts
-import type { ModeDeValue } from '../data/coc2e';
-import { changeEvent, getAttrsAsync, rptAttr, rptParse, toInt, toStr } from './utils';
+import {
+  MANOEUVRES_COMBAT,
+  type ManoeuvreKey,
+  type ModeDeValue
+} from '../data/coc2e';
+import { 
+  changeEvent,
+  getAttrsAsync,
+  rptAttr,
+  rptParse,
+  toInt,
+  toStr,
+  inLineRolls,
+} from './utils';
 import { rollDice } from './rolls';
 
 /**
@@ -145,6 +157,30 @@ on('change:repeating_armes:arme-dm', async (eventInfo) => {
   }
 });
 
+/* ==========================================================================
+   COMBAT MANEUVERS
+   ========================================================================== */
+async function updateManeuverDescription(): Promise<void> {
+  const { manoeuvre_active } = await getAttrsAsync(['manoeuvre_active']);
+  const key = (toStr(manoeuvre_active, 'none') || 'none') as ManoeuvreKey;
+  const maneuver = MANOEUVRES_COMBAT.find((m) => m.key === key) ?? MANOEUVRES_COMBAT[0];
+
+  setAttrs({
+    manoeuvre_desc: maneuver.description,
+  });
+}
+
+on('change:manoeuvre_active', () => {
+  void updateManeuverDescription();
+});
+
+on('clicked:reset_manoeuvre', () => {
+  setAttrs({
+    manoeuvre_active: 'none',
+    manoeuvre_desc: '',
+  });
+});
+
 // Execute weapon attack & damage roll
 on('clicked:repeating_armes:arme-btn', async (eventInfo) => {
   const { section, rowId } = rptParse(eventInfo.sourceAttribute);
@@ -175,6 +211,7 @@ on('clicked:repeating_armes:arme-btn', async (eventInfo) => {
     'atc',
     'atd',
     'bdm',
+    'manoeuvre_active',
   ]);
 
   const weaponName = toStr(values[nameAttr], 'Attaque');
@@ -186,26 +223,32 @@ on('clicked:repeating_armes:arme-btn', async (eventInfo) => {
   const critDamageBonus = toInt(values[critBonusAttr], 0);
   const rangeText = toStr(values[rangeAttr]).trim();
   const specialText = toStr(values[specialAttr]).trim();
+  const maneuverKey = (toStr(values.manoeuvre_active, 'none') || 'none') as ManoeuvreKey;
+  const maneuver =
+    MANOEUVRES_COMBAT.find((m) => m.key === maneuverKey) ?? MANOEUVRES_COMBAT[0];
+  const hasManeuver = maneuver.key !== 'none';
 
   // Attack bonus calculation (none / ATC / ATD)
   let baseBonus: number | null = null;
   let bonusLabel = 'Attaque';
 
   if (attackType === 'atc') {
-    baseBonus = toInt(values.atc) + atkMisc;
-    bonusLabel = 'ATC';
+    baseBonus = toInt(values.atc) + atkMisc + maneuver.attackPenalty;
+    bonusLabel = hasManeuver ? 'ATC+Manœuvre' : 'ATC';
   } else if (attackType === 'atd') {
-    baseBonus = toInt(values.atd) + atkMisc;
-    bonusLabel = 'ATD';
+    baseBonus = toInt(values.atd) + atkMisc + maneuver.attackPenalty;
+    bonusLabel = hasManeuver ? 'ATD+Manœuvre' : 'ATD';
   }
 
   const rawMode = toStr(values[modeAttr]);
   const diceMode: ModeDeValue | undefined =
   rawMode === '2d20kh1' || rawMode === '2d20kl1' ? rawMode : undefined;
 
+  const effectiveCritThreshold = Math.max(2, critThreshold - maneuver.critRangeBonus);
+
   // Damage formula construction (adds BDM only for melee 'atc')
   let damageFormula: string | undefined;
-  if (baseDice !== '') {
+  if (baseDice !== '' && maneuver.dealsDamage) {
     const dmgParts: string[] = [baseDice];
     if (attackType === 'atc') {
       const bdm = toInt(values.bdm, 0);
@@ -219,9 +262,21 @@ on('clicked:repeating_armes:arme-btn', async (eventInfo) => {
 
  // Format signed attack bonus next to weapon name (e.g. "Pistolet lourd (+3)")
   let subtitleLeft = weaponName;
+  if (hasManeuver) {
+    subtitleLeft = `${weaponName} — ${maneuver.label}`;
+  }
   if (baseBonus !== null) {
     const signedBonus = baseBonus >= 0 ? `+${baseBonus}` : `${baseBonus}`;
     subtitleLeft = `${weaponName} (${signedBonus})`;
+  }
+
+  const descLines: string[] = [];
+  if (hasManeuver && maneuver.description !== '') {
+    maneuver.description = inLineRolls(maneuver.description);
+    descLines.push(`*Manœuvre (${maneuver.label}) :* ${maneuver.description}`);
+  }
+  if (specialText !== '') {
+    descLines.push(specialText);
   }
 
   // Range goes cleanly to the right side of the subtitle for ranged attacks
@@ -236,9 +291,9 @@ on('clicked:repeating_armes:arme-btn', async (eventInfo) => {
     diceModeOverride: diceMode,
     applyHealthPenalty: false,
     applyConditionPenalty: false,
-    critThreshold,
+    critThreshold: effectiveCritThreshold,
     damage: damageFormula,
     critDamageBonus,
-    specialText,
+    specialText: descLines.join('\n'),
   });
 });

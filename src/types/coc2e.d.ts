@@ -92,6 +92,9 @@ export interface COC2StaticAttributes extends COC2CaracAttributes {
   
   malus_etats_tests: Roll20Number;
 
+  manoeuvre_active: ManoeuvreKey;
+  manoeuvre_desc: string;
+
   av_points_positifs: Roll20Number; // Somme des coûts > 0 (max 5)
   av_solde: Roll20Number;           // Somme algébrique totale (doit être = 0)
   av_equilibre: 'ok' | 'desequilibre' | 'depassement';

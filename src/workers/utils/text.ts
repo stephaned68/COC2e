@@ -75,3 +75,12 @@ export function normalize(txt: string, clearTags: boolean = true): string {
 export function contains(searchIn: string, searchFor: string): boolean {
   return normalize(searchIn).includes(normalize(searchFor));
 }
+
+export function inLineRolls(txt: string): string {
+  const matched = txt.match(/(\d+[dD]\d+[ ]*[+-][ ]*\d)/);
+  if (matched) {
+    const [ diceExpr ] = matched.slice(1);
+    txt = txt.replace(diceExpr, `[[${diceExpr.trim()}]]`);
+  }
+  return txt;
+}

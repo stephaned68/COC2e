@@ -200,6 +200,151 @@ export const ETATS_PREJUDICIABLES: readonly EtatPrejudiciableDef[] = [
 
 export type EtatPrejudiciableKey = (typeof ETATS_PREJUDICIABLES)[number]['key'];
 
+export interface ManoeuvreCombatDef {
+  key: string;
+  label: string;
+  weapons: string;
+  attackPenalty: number;
+  dealsDamage: boolean;
+  critRangeBonus: number;
+  description: string;
+}
+
+export const MANOEUVRES_COMBAT: readonly ManoeuvreCombatDef[] = [
+  {
+    key: 'none',
+    label: 'Aucune manœuvre',
+    weapons: '',
+    attackPenalty: 0,
+    dealsDamage: true,
+    critRangeBonus: 0,
+    description: '',
+  },
+  {
+    key: 'aveugler',
+    label: 'Aveugler',
+    weapons: 'Mains nues',
+    attackPenalty: -5,
+    dealsDamage: false,
+    critRangeBonus: 0,
+    description:
+      'Aveugle l’adversaire pendant 1 round (1d4+1 rounds sur une réussite critique).',
+  },
+  {
+    key: 'cibler',
+    label: 'Cibler',
+    weapons: 'Mains nues, contact, distance',
+    attackPenalty: -5,
+    dealsDamage: false,
+    critRangeBonus: 0,
+    description:
+      'Choisit la zone touchée : faire chuter (jambe), faire lâcher (bras).',
+  },
+  {
+    key: 'cibler_prot',
+    label: 'Cibler protection',
+    weapons: 'Mains nues, contact, distance',
+    attackPenalty: -5,
+    dealsDamage: true,
+    critRangeBonus: 0,
+    description:
+      'Choisit la zone touchée : ignorer la protection.',
+  },
+  {
+    key: 'cibler_vital',
+    label: 'Cibler point vital',
+    weapons: 'Mains nues, contact, distance',
+    attackPenalty: -5,
+    dealsDamage: true,
+    critRangeBonus: 2,
+    description:
+      'Choisit la zone touchée : organe vital (+2 à la plage critique, cumulable).',
+  },
+  {
+    key: 'degainer',
+    label: 'Dégainer / Changer d’arme / Se relever',
+    weapons: 'Contact et distance',
+    attackPenalty: -5,
+    dealsDamage: false,
+    critRangeBonus: 0,
+    description:
+      'Dégainer, changer d’arme ou se relever devient une action gratuite et permet d’attaquer dans la même action.',
+  },
+  {
+    key: 'desarmer',
+    label: 'Désarmement',
+    weapons: 'Mains nues, contact contondantes',
+    attackPenalty: -5,
+    dealsDamage: false,
+    critRangeBonus: 0,
+    description:
+      'Désarme l’adversaire (action de mouvement pour ramasser l’arme à 10 m). Critique : s’emparer de l’arme ou la projeter à 20 m.',
+  },
+  {
+    key: 'feinter',
+    label: 'Feinter',
+    weapons: 'Toutes armes',
+    attackPenalty: -5,
+    dealsDamage: false,
+    critRangeBonus: 0,
+    description:
+      'Confère un bonus de +5 à l’Initiative et au test d’attaque au round suivant.',
+  },
+  {
+    key: 'double_attaque',
+    label: 'Double attaque',
+    weapons: 'Mains nues, contact, distance',
+    attackPenalty: -5,
+    dealsDamage: true,
+    critRangeBonus: 0,
+    description:
+      'Effectue une seconde attaque durant le tour (-5 aux deux attaques). Incompatible avec les armes à rechargement après chaque tir.',
+  },
+  {
+    key: 'renverser',
+    label: 'Renverser / Projeter',
+    weapons: 'Mains nues',
+    attackPenalty: -5,
+    dealsDamage: false,
+    critRangeBonus: 0,
+    description:
+      'Fait tomber l’adversaire à ses pieds ou le projetter à (FOR + 3) m.',
+  },
+  {
+    key: 'saisir',
+    label: 'Saisir',
+    weapons: 'Mains nues',
+    attackPenalty: -5,
+    dealsDamage: false,
+    critRangeBonus: 0,
+    description:
+      'Immobilise l’adversaire. À son tour, il peut tenter de se dégager via un test opposé de FOR contre votre FOR ou AGI.',
+  },
+  {
+    key: 'tir_auto_zone',
+    label: 'Tir auto. sur plusieurs cibles',
+    weapons: 'Armes à distance (auto)',
+    attackPenalty: -5,
+    dealsDamage: true,
+    critRangeBonus: 0,
+    description:
+      'Arrose une zone de 5 m de large (toutes les cibles présentes, alliés inclus, subissent l’attaque). Vide le chargeur.',
+  },
+  {
+    key: 'tir_auto_cible',
+    label: 'Tir auto. sur une seule cible',
+    weapons: 'Armes à distance (auto)',
+    attackPenalty: -5,
+    dealsDamage: true,
+    critRangeBonus: 2,
+    description:
+      'Concentre le feu sur une cible : plage critique augmentée de +2 (cumulable). Vide le chargeur.',
+  },
+] as const;
+
+export type ManoeuvreKey = (typeof MANOEUVRES_COMBAT)[number]['key'];
+
+
 /** Notes de version synthétiques de la fiche COC 2e */
 
 export const CHANGELOG = [
