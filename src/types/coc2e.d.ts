@@ -114,6 +114,7 @@ export interface COC2StaticAttributes extends COC2CaracAttributes {
   prm_reset_mode_de: '0' | '1';
   prm_echelle_nom: string; // Ex: "du Héros", "du Blues"...
   echelle_evolution: Roll20Number; // 0 à 20
+  prm_reset_manoeuvre: '0' | '1';
 
   version: string;
   version_fiche: string;

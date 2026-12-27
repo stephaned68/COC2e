@@ -12,8 +12,10 @@ import {
   toInt,
   toStr,
   inLineRolls,
+  toBool,
 } from './utils';
 import { rollDice } from './rolls';
+import type { COC2Attributes } from '../types/coc2e';
 
 /**
  * Recalculates Initiative (10 + INT + PER + init_buff),
@@ -212,6 +214,7 @@ on('clicked:repeating_armes:arme-btn', async (eventInfo) => {
     'atd',
     'bdm',
     'manoeuvre_active',
+    'prm_reset_manoeuvre',
   ]);
 
   const weaponName = toStr(values[nameAttr], 'Attaque');
@@ -296,4 +299,17 @@ on('clicked:repeating_armes:arme-btn', async (eventInfo) => {
     critDamageBonus,
     specialText: descLines.join('\n'),
   });
+
+  let updates: Partial<COC2Attributes> & Record<`repeating_${string}`, string | number> = {};
+
+  if (hasManeuver && toBool(values.prm_reset_manoeuvre)) {
+    updates = {
+      ...updates,
+      manoeuvre_active: 'none',
+      manoeuvre_desc: '',
+    };
+  }
+
+  if (Object.keys(updates).length > 0)
+    setAttrs(updates);
 });

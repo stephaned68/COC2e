@@ -1,7 +1,9 @@
 // src/workers/traits.ts
+
 import {
   getAttrsAsync,
   getRepeatingRowsAsync,
+  inLineRolls,
   repeatEvents,
   toInt
 } from './utils';
@@ -67,7 +69,8 @@ on('clicked:repeating_avantages:avantage-btn', async (eventInfo) => {
   const formattedCost = cost > 0 ? `+${cost}` : `${cost}`;
   const kindLabel = cost > 0 ? 'Avantage' : 'Désavantage';
 
-  const rollFormula = `&{template:coc2} {{title=${charName}}} {{subtitle=${kindLabel} (${formattedCost} pt) : ${traitName}}} {{desc=${effect}}}`;
+  const rollFormula = 
+    `&{template:coc2} {{title=${charName} }} {{subtitle=${kindLabel} (${formattedCost} pt) : ${traitName} }} {{desc=${ inLineRolls(effect) } }}`;
 
   startRoll(rollFormula, (results) => {
     finishRoll(results.rollId);

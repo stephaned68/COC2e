@@ -12,6 +12,7 @@ import {
 import {
   clickedEvent,
   getAttrsAsync,
+  inLineRolls,
   rptAttr,
   rptParse,
   toBool,
@@ -65,7 +66,7 @@ VOIES_INDICES.forEach((voieIdx) => {
       ];
 
       if (abilityDesc !== '') {
-        blocks.push(`{{desc=${abilityDesc} }}`);
+        blocks.push(`{{desc=${ inLineRolls(abilityDesc) } }}`);
       }
 
       startRoll(blocks.join(' '), (results) => {

@@ -1,7 +1,7 @@
 // src/workers/rolls.ts
 
 import type { ModeDeValue } from '../data/coc2e';
-import { toBool, toInt, toStr } from './utils';
+import { inLineRolls, toBool, toInt, toStr } from './utils';
 
 export interface RollOptions {
   /** subtitle */
@@ -121,7 +121,7 @@ export function rollDice(options: RollOptions): void {
     }
 
     if (specialText && specialText.trim() !== '') {
-      blocks.push(`{{desc=${ specialText.trim() } }}`);
+      blocks.push(`{{desc=${ inLineRolls(specialText.trim()) } }}`);
     }
 
     const rollFormula = `${whisperPrefix}${blocks.join(' ')}`;

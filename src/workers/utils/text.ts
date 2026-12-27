@@ -77,10 +77,7 @@ export function contains(searchIn: string, searchFor: string): boolean {
 }
 
 export function inLineRolls(txt: string): string {
-  const matched = txt.match(/(\d+[dD]\d+[ ]*[+-][ ]*\d)/);
-  if (matched) {
-    const [ diceExpr ] = matched.slice(1);
-    txt = txt.replace(diceExpr, `[[${diceExpr.trim()}]]`);
-  }
-  return txt;
+  if (!txt)
+    return '';
+  return txt.replace(/(\d+[dD]\d+(?:\s*[+-]\s*\d+)?)/g, (match) => `[[${match.trim()}]]`);
 }

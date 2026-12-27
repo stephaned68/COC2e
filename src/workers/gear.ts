@@ -4,6 +4,7 @@ import {
   clickedEvent,
   getAttrsAsync,
   getRepeatingRowsAsync,
+  inLineRolls,
   normalize,
   repeatEvents,
   rptAttr,
@@ -124,8 +125,10 @@ on(clickedEvent(['eq-chat-btn'], 'equipement') as string, async (eventInfo) => {
 
   const subtitle = qty > 1 ? `${itemName} (×${qty})` : itemName;
   const descParts: string[] = [];
-  if (desc !== '') descParts.push(desc);
-  if (props !== '') descParts.push(props.replace(/\r?\n/g, ' | '));
+  if (desc !== '')
+    descParts.push(desc);
+  if (props !== '')
+    descParts.push(props.replace(/\r?\n/g, ' | '));
 
   const blocks: string[] = [
     `&{template:coc2}`,
@@ -134,7 +137,7 @@ on(clickedEvent(['eq-chat-btn'], 'equipement') as string, async (eventInfo) => {
   ];
 
   if (descParts.length > 0) {
-    blocks.push(`{{desc=${descParts.join('\n')}}}`);
+    blocks.push(`{{desc=${ inLineRolls(descParts.join('\n'))} }}`);
   }
 
   startRoll(blocks.join(' '), (roll) => finishRoll(roll.rollId));
