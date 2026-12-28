@@ -31,4 +31,4 @@ jobs:
         env:
           ROLL20_SESSION: ${{ secrets.ROLL20_SESSION }}
           ROLL20_CAMPAIGN_ID: ${{ secrets.ROLL20_CAMPAIGN_ID }}
-        run: node deploy-roll20.js
+        run: node deploy-roll20.cjs
