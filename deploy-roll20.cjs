@@ -2,7 +2,6 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 
 (async () => {
-  // Lecture des fichiers de la fiche (adapte les noms si besoin)
   const htmlContent = fs.readFileSync('dist-roll20/coc2e.html', 'utf8');
   const cssContent = fs.readFileSync('dist-roll20/coc2e.css', 'utf8');
 
@@ -10,9 +9,11 @@ const fs = require('fs');
   const sessionCookie = process.env.ROLL20_SESSION;
 
   const browser = await chromium.launch({ headless: true });
-  const context = await browser.newContext();
+  const context = await browser.newContext({
+    // Ajout d'un User-Agent classique pour éviter les blocages basiques
+    userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
+  });
 
-  // Injection du cookie de session pour contourner le login/captcha
   await context.addCookies([{
     name: 'rack.session',
     value: sessionCookie,
@@ -26,32 +27,33 @@ const fs = require('fs');
   const settingsUrl = `https://app.roll20.net/campaigns/campaignsettings/${campaignId}`;
 
   console.log(`Navigation vers ${settingsUrl}...`);
-  await page.goto(settingsUrl, { waitUntil: 'networkidle' });
+  // Correction : 'domcontentloaded' au lieu de 'networkidle' + timeout étendu à 60s
+  await page.goto(settingsUrl, { waitUntil: 'domcontentloaded', timeout: 60000 });
 
-  // Vérification que la session est toujours valide
   if (page.url().includes('login')) {
-    throw new Error('La session Roll20 a expiré. Mets à jour le secret ROLL20_SESSION.');
+    throw new Error('La session Roll20 a expiré ou le cookie est invalide.');
   }
 
-  // Clic sur l'onglet HTML Layout et injection via l'API interne d'Ace Editor
+  // Attente explicite que l'éditeur de fiche soit chargé dans la page
+  await page.waitForSelector('a[href="#html"]', { timeout: 30000 });
+
+  console.log('Injection du HTML...');
   await page.click('a[href="#html"]');
   await page.evaluate((html) => {
     const editor = ace.edit('htmleditor');
     editor.setValue(html, -1);
   }, htmlContent);
 
-  // Clic sur l'onglet CSS Styling et injection
+  console.log('Injection du CSS...');
   await page.click('a[href="#css"]');
   await page.evaluate((css) => {
     const editor = ace.edit('csseditor');
     editor.setValue(css, -1);
   }, cssContent);
 
-  // Sauvegarde des modifications
   console.log('Sauvegarde de la fiche...');
   await page.click('#savechanges');
   
-  // Attente de la confirmation de sauvegarde
   await page.waitForTimeout(3000);
   console.log('Déploiement terminé avec succès !');
 
