@@ -1,5 +1,6 @@
 ---
 // src/components/Header.astro
+import { CHANGELOG } from "../data/coc2e";
 const LOGO_URL =
   'https://raw.githubusercontent.com/stephaned68/COC2e/master/assets/logo_coc.webp';
 ---
@@ -11,6 +12,7 @@ const LOGO_URL =
       src={LOGO_URL}
       alt="Chroniques Oubliées Contemporain 2e édition"
       class="game-logo"
+      title={CHANGELOG[0].version + ' ' + CHANGELOG[0].date}
     />
   </div>
 
