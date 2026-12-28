@@ -1,0 +1,34 @@
+name: Déployer la fiche sur Roll20
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'sheet.html'
+      - 'sheet.css'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le code du dépôt
+        uses: actions/checkout@v4
+
+      - name: Configurer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Installer Playwright
+        run: |
+          npm init -y
+          npm install playwright
+          npx playwright install chromium
+
+      - name: Exécuter le déploiement Roll20
+        env:
+          ROLL20_SESSION: ${{ secrets.ROLL20_SESSION }}
+          ROLL20_CAMPAIGN_ID: ${{ secrets.ROLL20_CAMPAIGN_ID }}
+        run: node deploy-roll20.js
