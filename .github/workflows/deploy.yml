@@ -5,8 +5,8 @@ on:
     branches:
       - main
     paths:
-      - 'sheet.html'
-      - 'sheet.css'
+      - 'dist-roll20/coc2e.html'
+      - 'dist-roll20/coc2e.css'
 
 jobs:
   deploy:
