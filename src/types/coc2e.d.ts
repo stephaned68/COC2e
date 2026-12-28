@@ -99,6 +99,9 @@ export interface COC2StaticAttributes extends COC2CaracAttributes {
   av_solde: Roll20Number;           // Somme algébrique totale (doit être = 0)
   av_equilibre: 'ok' | 'desequilibre' | 'depassement';
 
+  mod_conditions_att: Roll20Number;
+  mod_conditions_man: Roll20Number;
+
   bdm: Roll20Number;
   
   cap_subtab: 'rolls' | 'buffs' | 'import';
@@ -122,9 +125,9 @@ export interface COC2StaticAttributes extends COC2CaracAttributes {
 
 // Structure d'une ligne de repeating_avantages
 export interface COC2AvantageRow {
-  av_nom: string;
-  av_cout: Roll20Number; // -3 à +3 (non nul)
-  av_effet: string;
+  'av-nom': string;
+  'av-cout': Roll20Number; // -3 à +3 (non nul)
+  'av-effet': string;
 }
 
 // Structure d'une ligne de repeating_armes

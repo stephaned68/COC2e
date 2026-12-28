@@ -18,7 +18,9 @@ export interface RollOptions {
   applyHealthPenalty?: boolean;
   /** Apply active condition test penalty (malus_etats_tests) to d20 roll (default: true) */
   applyConditionPenalty?: boolean;
-  /** Critical success threshold on d20 (default: 20 -> cs>=20) */
+  /** Optional condition modifier attribute (e.g., 'mod_conditions_att' | 'mod_conditions_man') */
+  conditionModAttr?: 'mod_conditions_att' | 'mod_conditions_man';
+  /** Critical success threshold on d20 (default: 20 -> cs>20) */
   critThreshold?: number;
   /** Base damage formula (e.g., "1d8+2") */
   damage?: string;
@@ -45,6 +47,7 @@ export function rollDice(options: RollOptions): void {
     diceModeOverride,
     applyHealthPenalty = true,
     applyConditionPenalty = true,
+    conditionModAttr, 
     critThreshold = 20,
     damage,
     critDamageBonus = 0,
@@ -52,16 +55,22 @@ export function rollDice(options: RollOptions): void {
     useTracker = false,
     askModifier = true,
   } = options;
-
-  getAttrs([
+  
+  const attrs = [
     'character_name',
     'mode_de',
     'malus_sante',
     'malus_etats_tests',
     'demander_mod',
     'prm_whisper_mode',
-    'prm_reset_mode_de'
-  ], (values) => {
+    'prm_reset_mode_de',
+  ];
+
+  if (conditionModAttr) {
+    attrs.push(conditionModAttr);
+  }
+
+  getAttrs(attrs, (values) => {
     const charName = values.character_name || 'Personnage';
     const baseDice = diceModeOverride ?? (values.mode_de || '1d20');
     const shouldAskMod = askModifier && toBool(values.demander_mod);
@@ -105,6 +114,13 @@ export function rollDice(options: RollOptions): void {
         }
       }
       
+      if (conditionModAttr) {
+        const condMod = toInt(values[conditionModAttr]);
+        if (condMod !== 0) {
+          terms.push(`(${condMod})[Conditions]`);
+        }
+      }
+
       if (shouldAskMod) {
         terms.push('?{Modificateur|0}[Mod.]');
       }

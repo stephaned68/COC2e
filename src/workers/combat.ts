@@ -294,6 +294,7 @@ on('clicked:repeating_armes:arme-btn', async (eventInfo) => {
     diceModeOverride: diceMode,
     applyHealthPenalty: false,
     applyConditionPenalty: false,
+    conditionModAttr: 'mod_conditions_att',
     critThreshold: effectiveCritThreshold,
     damage: damageFormula,
     critDamageBonus,

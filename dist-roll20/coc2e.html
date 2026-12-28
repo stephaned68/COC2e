@@ -552,48 +552,89 @@
 
         
     <div class="maneuver-bar">
-      <div class="maneuver-select-group">
-        <span class="maneuver-label">Man&#x153;uvre :</span>
-        <select name="attr_manoeuvre_active" class="maneuver-select">
-          <option value="none">
-              Aucune man&#x153;uvre
-            </option><option value="aveugler">
-              Aveugler (Mains nues)
-            </option><option value="cibler">
-              Cibler (Mains nues, contact, distance)
-            </option><option value="cibler_prot">
-              Cibler protection (Mains nues, contact, distance)
-            </option><option value="cibler_vital">
-              Cibler point vital (Mains nues, contact, distance)
-            </option><option value="degainer">
-              D&#xe9;gainer / Changer d&#x2019;arme / Se relever (Contact et distance)
-            </option><option value="desarmer">
-              D&#xe9;sarmement (Mains nues, contact contondantes)
-            </option><option value="feinter">
-              Feinter (Toutes armes)
-            </option><option value="double_attaque">
-              Double attaque (Mains nues, contact, distance)
-            </option><option value="renverser">
-              Renverser / Projeter (Mains nues)
-            </option><option value="saisir">
-              Saisir (Mains nues)
-            </option><option value="tir_auto_zone">
-              Tir auto. sur plusieurs cibles (Armes &#xe0; distance (auto))
-            </option><option value="tir_auto_cible">
-              Tir auto. sur une seule cible (Armes &#xe0; distance (auto))
-            </option>
-        </select>
+      <div class="maneuver-top-row">
+        <div class="maneuver-select-group">
+          <span class="maneuver-label">Man&#x153;uvre :</span>
+          <select name="attr_manoeuvre_active" class="maneuver-select">
+            <option value="none">
+                Aucune man&#x153;uvre
+              </option><option value="aveugler">
+                Aveugler (Mains nues)
+              </option><option value="cibler">
+                Cibler (Mains nues, contact, distance)
+              </option><option value="cibler_prot">
+                Cibler protection (Mains nues, contact, distance)
+              </option><option value="cibler_vital">
+                Cibler point vital (Mains nues, contact, distance)
+              </option><option value="degainer">
+                D&#xe9;gainer / Changer d&#x2019;arme / Se relever (Contact et distance)
+              </option><option value="desarmer">
+                D&#xe9;sarmement (Mains nues, contact contondantes)
+              </option><option value="feinter">
+                Feinter (Toutes armes)
+              </option><option value="double_attaque">
+                Double attaque (Mains nues, contact, distance)
+              </option><option value="renverser">
+                Renverser / Projeter (Mains nues)
+              </option><option value="saisir">
+                Saisir (Mains nues)
+              </option><option value="tir_auto_zone">
+                Tir auto. sur plusieurs cibles (Armes &#xe0; distance (auto))
+              </option><option value="tir_auto_cible">
+                Tir auto. sur une seule cible (Armes &#xe0; distance (auto))
+              </option>
+          </select>
+          <input type="hidden" class="maneuver-state" name="attr_manoeuvre_active" value="none">
+          <button type="action" name="act_reset_manoeuvre" class="maneuver-reset-btn" title="Annuler la man&#x153;uvre s&#xe9;lectionn&#xe9;e">
+            <span class="material-icons">close</span>
+          </button>
+        </div>
 
-        <input type="hidden" class="maneuver-state" name="attr_manoeuvre_active" value="none">
-        <button type="action" name="act_reset_manoeuvre" class="maneuver-reset-btn" title="Annuler la man&#x153;uvre s&#xe9;lectionn&#xe9;e">
-          <span class="material-icons">close</span>
-        </button>
+        <div class="conditions-modifier" title="Conditions favorables (+) et d&#xe9;favorables (-)">
+  <span class="cond-title">Conditions</span>
+
+  <div class="cond-group cond-defav">
+    <label class="cond-pip" title="Condition d&#xe9;favorable 3">
+      <input type="checkbox" name="attr_mod-conditions-att-def-3" value="1">
+      <span>-</span>
+    </label>
+    <label class="cond-pip" title="Condition d&#xe9;favorable 2">
+      <input type="checkbox" name="attr_mod-conditions-att-def-2" value="1">
+      <span>-</span>
+    </label>
+    <label class="cond-pip" title="Condition d&#xe9;favorable 1">
+      <input type="checkbox" name="attr_mod-conditions-att-def-1" value="1">
+      <span>-</span>
+    </label>
+  </div>
+
+  <div class="cond-result">
+    <input type="hidden" class="signed-val" name="attr_mod_conditions_att" value="0">
+    <span name="attr_mod_conditions_att"></span>
+  </div>
+
+  <div class="cond-group cond-fav">
+    <label class="cond-pip" title="Condition favorable 1">
+      <input type="checkbox" name="attr_mod-conditions-att-fav-1" value="1">
+      <span>+</span>
+    </label>
+    <label class="cond-pip" title="Condition favorable 2">
+      <input type="checkbox" name="attr_mod-conditions-att-fav-2" value="1">
+      <span>+</span>
+    </label>
+    <label class="cond-pip" title="Condition favorable 3">
+      <input type="checkbox" name="attr_mod-conditions-att-fav-3" value="1">
+      <span>+</span>
+    </label>
+  </div>
+</div>
       </div>
 
       
       <div class="maneuver-desc-box">
         <span name="attr_manoeuvre_desc"></span>
       </div>
+
     </div>
 
     
@@ -1622,6 +1663,16 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
             <span class="toggle-slider"></span>
           </label>
         </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">R&#xe9;initialiser la man&#x153;uvre apr&#xe8;s chaque attaque</span>
+            <span class="setting-desc">Repasse automatiquement sur &#xab; Aucune man&#x153;uvre &#xbb; apr&#xe8;s avoir lanc&#xe9; une attaque</span>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" name="attr_prm_reset_manoeuvre" value="1">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
       </div>
 
       <div class="setting-row">
@@ -2156,12 +2207,9 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     return txt.trim();
   }
   function inLineRolls(txt) {
-    const matched = txt.match(/(\d+[dD]\d+[ ]*[+-][ ]*\d)/);
-    if (matched) {
-      const [diceExpr] = matched.slice(1);
-      txt = txt.replace(diceExpr, `[[${diceExpr.trim()}]]`);
-    }
-    return txt;
+    if (!txt)
+      return "";
+    return txt.replace(/(\d+[dD]\d+(?:\s*[+-]\s*\d+)?)/g, (match) => `[[${match.trim()}]]`);
   }
 
   // src/workers/rolls.ts
@@ -2174,6 +2222,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       diceModeOverride,
       applyHealthPenalty = true,
       applyConditionPenalty = true,
+      conditionModAttr,
       critThreshold = 20,
       damage,
       critDamageBonus = 0,
@@ -2181,7 +2230,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       useTracker = false,
       askModifier = true
     } = options;
-    getAttrs([
+    const attrs = [
       "character_name",
       "mode_de",
       "malus_sante",
@@ -2189,7 +2238,11 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       "demander_mod",
       "prm_whisper_mode",
       "prm_reset_mode_de"
-    ], (values) => {
+    ];
+    if (conditionModAttr) {
+      attrs.push(conditionModAttr);
+    }
+    getAttrs(attrs, (values) => {
       const charName = values.character_name || "Personnage";
       const baseDice = diceModeOverride ?? (values.mode_de || "1d20");
       const shouldAskMod = askModifier && toBool(values.demander_mod);
@@ -2219,6 +2272,12 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
             terms.push(`${condPenalty}[\xC9tat]`);
           }
         }
+        if (conditionModAttr) {
+          const condMod = toInt(values[conditionModAttr]);
+          if (condMod !== 0) {
+            terms.push(`(${condMod})[Conditions]`);
+          }
+        }
         if (shouldAskMod) {
           terms.push("?{Modificateur|0}[Mod.]");
         }
@@ -2232,7 +2291,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
         }
       }
       if (specialText && specialText.trim() !== "") {
-        blocks.push(`{{desc=${specialText.trim()} }}`);
+        blocks.push(`{{desc=${inLineRolls(specialText.trim())} }}`);
       }
       const rollFormula = `${whisperPrefix}${blocks.join(" ")}`;
       startRoll(rollFormula, (results) => {
@@ -2298,6 +2357,32 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       [macroAttr]: `%{${charName}|${rptAttr("rolls", "roll-btn", rowId)}}`
     });
   });
+
+  // src/workers/conditions.ts
+  var CONDITION_TARGETS = ["mod_conditions_att", "mod_conditions_man"];
+  var SCORE_TO_MOD = {
+    [-3]: -10,
+    [-2]: -5,
+    [-1]: -2,
+    0: 0,
+    1: 2,
+    2: 5,
+    3: 10
+  };
+  for (const targetAttr of CONDITION_TARGETS) {
+    const base = targetAttr.replace(/_/g, "-");
+    const favAttrs = [`${base}-fav-1`, `${base}-fav-2`, `${base}-fav-3`];
+    const defAttrs = [`${base}-def-1`, `${base}-def-2`, `${base}-def-3`];
+    const allPipAttrs = [...favAttrs, ...defAttrs];
+    on(changeEvent(allPipAttrs), async () => {
+      const attrs = await getAttrsAsync(allPipAttrs);
+      const favCount = favAttrs.reduce((sum, attr) => sum + toInt(attrs[attr]), 0);
+      const defCount = defAttrs.reduce((sum, attr) => sum + toInt(attrs[attr]), 0);
+      const balance = Math.max(-3, Math.min(3, favCount - defCount));
+      const modifier = SCORE_TO_MOD[balance] ?? 0;
+      setAttrs({ [targetAttr]: modifier });
+    });
+  }
 
   // src/workers/stats.ts
   function updateStatTotal(statKey) {
@@ -2478,7 +2563,8 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       "atc",
       "atd",
       "bdm",
-      "manoeuvre_active"
+      "manoeuvre_active",
+      "prm_reset_manoeuvre"
     ]);
     const weaponName = toStr(values[nameAttr], "Attaque");
     const attackType = toStr(values[typeAttr], "atc");
@@ -2541,11 +2627,22 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       diceModeOverride: diceMode,
       applyHealthPenalty: false,
       applyConditionPenalty: false,
+      conditionModAttr: "mod_conditions_att",
       critThreshold: effectiveCritThreshold,
       damage: damageFormula,
       critDamageBonus,
       specialText: descLines.join("\n")
     });
+    let updates = {};
+    if (hasManeuver && toBool(values.prm_reset_manoeuvre)) {
+      updates = {
+        ...updates,
+        manoeuvre_active: "none",
+        manoeuvre_desc: ""
+      };
+    }
+    if (Object.keys(updates).length > 0)
+      setAttrs(updates);
   });
 
   // src/workers/health.ts
@@ -2638,7 +2735,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     const effect = values[`${rowPrefix}_av-effet`] || "";
     const formattedCost = cost > 0 ? `+${cost}` : `${cost}`;
     const kindLabel = cost > 0 ? "Avantage" : "D\xE9savantage";
-    const rollFormula = `&{template:coc2} {{title=${charName}}} {{subtitle=${kindLabel} (${formattedCost} pt) : ${traitName}}} {{desc=${effect}}}`;
+    const rollFormula = `&{template:coc2} {{title=${charName} }} {{subtitle=${kindLabel} (${formattedCost} pt) : ${traitName} }} {{desc=${inLineRolls(effect)} }}`;
     startRoll(rollFormula, (results) => {
       finishRoll(results.rollId);
     });
@@ -2684,7 +2781,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
           `{{capacite=${abilityTitle}}}`
         ];
         if (abilityDesc !== "") {
-          blocks.push(`{{desc=${abilityDesc} }}`);
+          blocks.push(`{{desc=${inLineRolls(abilityDesc)} }}`);
         }
         startRoll(blocks.join(" "), (results) => {
           finishRoll(results.rollId);
@@ -3032,15 +3129,17 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     const props = toStr(values[propsAttr]).trim();
     const subtitle = qty > 1 ? `${itemName} (\xD7${qty})` : itemName;
     const descParts = [];
-    if (desc !== "") descParts.push(desc);
-    if (props !== "") descParts.push(props.replace(/\r?\n/g, " | "));
+    if (desc !== "")
+      descParts.push(desc);
+    if (props !== "")
+      descParts.push(props.replace(/\r?\n/g, " | "));
     const blocks = [
       `&{template:coc2}`,
       `{{title=${charName}}}`,
       `{{subtitle=${subtitle}}}`
     ];
     if (descParts.length > 0) {
-      blocks.push(`{{desc=${descParts.join("\n")}}}`);
+      blocks.push(`{{desc=${inLineRolls(descParts.join("\n"))} }}`);
     }
     startRoll(blocks.join(" "), (roll) => finishRoll(roll.rollId));
   });

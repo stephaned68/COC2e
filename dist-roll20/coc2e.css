@@ -338,6 +338,75 @@ label.mod-switch-label {
 .stat-total {
   background: var(--color-primary);
   color: var(--color-bg-card);
+}.coc2 .conditions-modifier {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 2px 6px;
+  height: 26px;
+}
+.coc2 .conditions-modifier .cond-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  margin-right: 2px;
+}
+.coc2 .conditions-modifier .cond-group {
+  display: inline-flex;
+  gap: 2px;
+}
+.coc2 .conditions-modifier .cond-pip {
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.coc2 .conditions-modifier .cond-pip input[type=checkbox] {
+  display: none;
+}
+.coc2 .conditions-modifier .cond-pip span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 18px;
+  font-size: 12px;
+  font-weight: 800;
+  border-radius: 3px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-card);
+  color: var(--color-text-muted);
+  transition: all 0.12s ease;
+  user-select: none;
+}
+.coc2 .conditions-modifier .cond-defav .cond-pip input:checked + span {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+  color: #ffffff;
+}
+.coc2 .conditions-modifier .cond-fav .cond-pip input:checked + span {
+  background: var(--color-success);
+  border-color: var(--color-success);
+  color: #ffffff;
+}
+.coc2 .conditions-modifier .cond-result {
+  min-width: 26px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 12px;
+  color: var(--color-primary);
+}
+.coc2 .conditions-modifier .cond-result .signed-val[value^="0"] + span {
+  color: var(--color-text-muted);
+}
+.coc2 .conditions-modifier .cond-result .signed-val[value^="-"] + span {
+  color: var(--color-danger);
+}
+.coc2 .conditions-modifier .cond-result .signed-val:not([value="0"]):not([value^="0"]):not([value^="-"]) + span {
+  color: var(--color-success);
 }
 .top-two-cols {
   display: grid;
@@ -951,10 +1020,19 @@ button[type=action].chat-icon-btn .material-icons {
   margin-bottom: 8px;
 }
 
+.maneuver-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
 .maneuver-select-group {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex: 1;
+  min-width: 0;
 }
 
 .maneuver-label {
@@ -1015,6 +1093,10 @@ button[type=action].maneuver-reset-btn .material-icons {
 
 .maneuver-bar:has(.maneuver-state:not([value=none]):not([value=""])) .maneuver-desc-box {
   display: block;
+}
+
+.conditions-modifier {
+  flex-shrink: 0;
 }
 
 /* ========================================================================

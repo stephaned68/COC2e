@@ -1,0 +1,130 @@
+---
+interface Props {
+  attrName: string; // ex: "mod_conditions_att" ou "mod_conditions_man"
+  label?: string;
+}
+
+const { attrName, label = "Conditions" } = Astro.props;
+const base = attrName.replace(/_/g, '-');
+---
+
+<div class="conditions-modifier" title="Conditions favorables (+) et défavorables (-)">
+  {label && <span class="cond-title">{label}</span>}
+
+  <div class="cond-group cond-defav">
+    <label class="cond-pip" title="Condition défavorable 3">
+      <input type="checkbox" name={`attr_${base}-def-3`} value="1" />
+      <span>-</span>
+    </label>
+    <label class="cond-pip" title="Condition défavorable 2">
+      <input type="checkbox" name={`attr_${base}-def-2`} value="1" />
+      <span>-</span>
+    </label>
+    <label class="cond-pip" title="Condition défavorable 1">
+      <input type="checkbox" name={`attr_${base}-def-1`} value="1" />
+      <span>-</span>
+    </label>
+  </div>
+
+  <div class="cond-result">
+    <input type="hidden" class="signed-val" name={`attr_${attrName}`} value="0" />
+    <span name={`attr_${attrName}`}></span>
+  </div>
+
+  <div class="cond-group cond-fav">
+    <label class="cond-pip" title="Condition favorable 1">
+      <input type="checkbox" name={`attr_${base}-fav-1`} value="1" />
+      <span>+</span>
+    </label>
+    <label class="cond-pip" title="Condition favorable 2">
+      <input type="checkbox" name={`attr_${base}-fav-2`} value="1" />
+      <span>+</span>
+    </label>
+    <label class="cond-pip" title="Condition favorable 3">
+      <input type="checkbox" name={`attr_${base}-fav-3`} value="1" />
+      <span>+</span>
+    </label>
+  </div>
+</div>
+
+<style lang="scss" is:global>
+  .coc2 .conditions-modifier {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--color-bg-subtle);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: 2px 6px;
+    height: 26px;
+
+    .cond-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      margin-right: 2px;
+    }
+
+    .cond-group {
+      display: inline-flex;
+      gap: 2px;
+    }
+
+    .cond-pip {
+      margin: 0;
+      padding: 0;
+      cursor: pointer;
+
+      input[type="checkbox"] {
+        display: none;
+      }
+
+      span {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 16px;
+        height: 18px;
+        font-size: 12px;
+        font-weight: 800;
+        border-radius: 3px;
+        border: 1px solid var(--color-border);
+        background: var(--color-bg-card);
+        color: var(--color-text-muted);
+        transition: all 0.12s ease;
+        user-select: none;
+      }
+    }
+
+    .cond-defav .cond-pip input:checked + span {
+      background: var(--color-danger);
+      border-color: var(--color-danger);
+      color: #ffffff;
+    }
+
+    .cond-fav .cond-pip input:checked + span {
+      background: var(--color-success);
+      border-color: var(--color-success);
+      color: #ffffff;
+    }
+
+    .cond-result {
+      min-width: 26px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 12px;
+      color: var(--color-primary);
+
+      .signed-val[value^="0"] + span {
+        color: var(--color-text-muted);
+      }
+      .signed-val[value^="-"] + span {
+        color: var(--color-danger);
+      }
+      .signed-val:not([value="0"]):not([value^="0"]):not([value^="-"]) + span {
+        color: var(--color-success);
+      }
+    }
+  }
+</style>

@@ -20,6 +20,7 @@ import {
 import { rollDice } from './rolls';
 
 import './actbtns';
+import './conditions';
 import './stats';
 import './combat';
 import './health';

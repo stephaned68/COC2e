@@ -1,6 +1,8 @@
 ---
 // src/components/TabCaracteristiques.astro
 import StatsGrid from './StatsGrid.astro';
+import ConditionsModifier from './ConditionsModifier.astro';
+
 import { 
   ETATS_PREJUDICIABLES,
   PALIERS_SANTE,
@@ -252,31 +254,35 @@ import {
 
         <!-- Cadre Manœuvres de combat -->
     <div class="maneuver-bar">
-      <div class="maneuver-select-group">
-        <span class="maneuver-label">Manœuvre :</span>
-        <select name="attr_manoeuvre_active" class="maneuver-select">
-          {MANOEUVRES_COMBAT.map((m) => (
-            <option value={m.key}>
-              {m.key === 'none' ? m.label : `${m.label} (${m.weapons})`}
-            </option>
-          ))}
-        </select>
+      <div class="maneuver-top-row">
+        <div class="maneuver-select-group">
+          <span class="maneuver-label">Manœuvre :</span>
+          <select name="attr_manoeuvre_active" class="maneuver-select">
+            {MANOEUVRES_COMBAT.map((m) => (
+              <option value={m.key}>
+                {m.key === 'none' ? m.label : `${m.label} (${m.weapons})`}
+              </option>
+            ))}
+          </select>
+          <input type="hidden" class="maneuver-state" name="attr_manoeuvre_active" value="none" />
+          <button
+            type="action"
+            name="act_reset_manoeuvre"
+            class="maneuver-reset-btn"
+            title="Annuler la manœuvre sélectionnée"
+          >
+            <span class="material-icons">close</span>
+          </button>
+        </div>
 
-        <input type="hidden" class="maneuver-state" name="attr_manoeuvre_active" value="none" />
-        <button
-          type="action"
-          name="act_reset_manoeuvre"
-          class="maneuver-reset-btn"
-          title="Annuler la manœuvre sélectionnée"
-        >
-          <span class="material-icons">close</span>
-        </button>
+        <ConditionsModifier attrName="mod_conditions_att" label="Conditions" />
       </div>
 
       <!-- Rappel de l'effet de la manœuvre sélectionnée -->
       <div class="maneuver-desc-box">
         <span name="attr_manoeuvre_desc"></span>
       </div>
+
     </div>
 
     <!-- Ligne d'en-têtes alignée sur la grille des lignes répétables -->
@@ -943,10 +949,19 @@ import {
     margin-bottom: 8px;
   }
 
+  .maneuver-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
   .maneuver-select-group {
     display: flex;
     align-items: center;
     gap: 8px;
+    flex: 1;
+    min-width: 0;
   }
 
   .maneuver-label {
@@ -1008,6 +1023,10 @@ import {
 
   .maneuver-bar:has(.maneuver-state:not([value="none"]):not([value=""])) .maneuver-desc-box {
     display: block;
+  }
+
+  .conditions-modifier {
+    flex-shrink: 0;
   }
 
   /* ========================================================================
