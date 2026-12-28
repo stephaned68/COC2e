@@ -172,6 +172,19 @@ export interface COC2EquipementRow {
   'eq-options-open': '0' | '1';
 }
 
+export interface COC2VehiculeRow {
+  'veh-nom': string;
+  'veh-desc': string;
+  'veh-tai': string;
+  'veh-vit': string;
+  'veh-str': string;
+  'veh-strmax': string;
+  'veh-rd': string;
+  'veh-stat': 'agi' | 'for';
+  'veh-mode': string;
+  'veh-voie': string;
+}
+
 export type COC2Attributes = COC2StaticAttributes &
   COC2VoiesAttributes &
   COC2BuffListAttributes &
@@ -182,7 +195,8 @@ export const REPEATING_SECTIONS = [
   'armes',
   'rolls',
   'buffs',
-  'equipement'
+  'equipement',
+  'vehicules'
 ] as const;
 
 export type COC2RepeatingSection = (typeof REPEATING_SECTIONS)[number];

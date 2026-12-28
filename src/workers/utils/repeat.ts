@@ -59,25 +59,10 @@ export function getSectionIDsOrdered(sectionName: COC2RepeatingSection, callback
   });
 }
 
-export async function getRepeatingRowsAsync<T extends string>(
-  sectionName: COC2RepeatingSection,
-  fieldNames: T[]
-): Promise<RepeatingRow<T>[]> {
-  const rowIds = await getSectionIDsAsync(sectionName);
-  if (rowIds.length === 0) return [];
-
-  const allAttrs = rowIds.flatMap((id) =>
-    fieldNames.map((field) => rptAttr(sectionName, field, id))
-  );
-
-  const values = await getAttrsAsync(allAttrs);
-
-  return rowIds.map((rowId) => {
-    const fieldsData = {} as Record<Exclude<T, 'rowId'>, string>;
-    fieldNames.forEach((field) => {
-      const key = field as Exclude<T, 'rowId'>;
-      fieldsData[key] = values[rptAttr(sectionName, field, rowId)] ?? '';
+export function removeRepeatingAll(sectionName: COC2RepeatingSection): void {
+  getSectionIDs(sectionName, function (rowIds) {
+    rowIds.forEach(rowId => {
+      removeRepeatingRow(rptAttr(sectionName, '', rowId));
     });
-    return { rowId, ...fieldsData };
   });
 }

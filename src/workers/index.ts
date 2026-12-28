@@ -28,6 +28,7 @@ import './traits';
 import './abilities';
 import './buffs';
 import './gear';
+import './vehicules';
 import './import'
 import './settings';
 

@@ -2097,6 +2097,171 @@ button[type=action].eq-chat-btn .material-icons {
 .eq-props-textarea {
   font-family: monospace !important;
 }
+
+/* ========================================================================
+ SECTION VÉHICULES
+ ======================================================================== */
+.veh-conditions-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 5px 8px;
+  margin-bottom: 8px;
+}
+.veh-conditions-bar .veh-cond-hint {
+  font-size: 0.8em;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.veh-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 7px 8px;
+  margin-bottom: 8px;
+}
+
+.veh-name-input {
+  width: 100% !important;
+  box-sizing: border-box;
+  font-weight: 800;
+  font-size: 0.95em;
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  padding: 4px 6px;
+  margin: 0;
+}
+
+.veh-desc-textarea {
+  width: 100% !important;
+  box-sizing: border-box;
+  height: 26px !important;
+  min-height: 26px !important;
+  margin: 0;
+  line-height: 1.35;
+  padding: 3px 6px;
+  font-size: 0.84em;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  resize: none;
+  overflow: hidden;
+  transition: height 0.15s ease;
+}
+.veh-desc-textarea:focus {
+  height: auto !important;
+  min-height: 64px !important;
+  field-sizing: content;
+  overflow-y: auto;
+  border-color: var(--color-primary);
+}
+
+.veh-stats-row {
+  display: grid;
+  grid-template-columns: repeat(2, auto) 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.veh-stat-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  padding: 3px 7px;
+}
+.veh-stat-box .veh-stat-label {
+  font-size: 0.76em;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+.veh-stat-box .veh-sep {
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.veh-num-sm {
+  width: 42px !important;
+  height: 24px;
+  margin: 0;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.88em;
+  border: 1px solid var(--color-border);
+  border-radius: 2px;
+  padding: 1px 2px;
+}
+
+.veh-str-malus-badge {
+  display: none;
+  background: var(--color-danger);
+  color: var(--color-bg-card);
+  font-size: 0.72em;
+  font-weight: 800;
+  padding: 2px 5px;
+  border-radius: 3px;
+  margin-left: auto;
+}
+
+.veh-str-damaged[value="1"] + .veh-str-malus-badge {
+  display: inline-block;
+}
+
+.veh-maneuver-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 4px;
+  border-top: 1px dashed var(--color-border);
+}
+
+button[type=action].veh-roll-btn {
+  width: auto;
+  padding: 4px 10px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+button[type=action].veh-roll-btn .d20-icon {
+  font-family: "dicefontd20";
+  font-size: 18px;
+  font-weight: normal;
+  line-height: 1;
+}
+
+.veh-control-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.veh-control-group .veh-ctrl-label {
+  font-size: 0.78em;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.veh-select {
+  width: auto !important;
+  height: 26px;
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.84em;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  padding: 1px 6px;
+}
 /* Pilotage de l'état actif et de l'affichage des sous-onglets Paramètres / Version */
 .param-subtab-state[value=parametres] ~ .subtabs-nav .btn-sub-parametres,
 .param-subtab-state[value=version] ~ .subtabs-nav .btn-sub-version {

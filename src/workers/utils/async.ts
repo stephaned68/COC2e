@@ -2,6 +2,7 @@
 
 import type { COC2Attributes } from '../../types/coc2e';
 import type { COC2RepeatingSection } from '../../data/coc2e';
+import { rptAttr, type RepeatingRow } from './repeat';
 
 function restoreCharId(targetId: string): string {
   const previousId = getActiveCharacterId();
@@ -66,4 +67,27 @@ export async function getSectionIDsOrderedAsync(
   ? values[`_reporder_${fullSectionName}`].toLowerCase().split(',')
   : [];
   return [...new Set(reporderArray.filter(x => idArray.includes(x)).concat(idArray))];
+}
+
+export async function getRepeatingRowsAsync<T extends string>(
+  sectionName: COC2RepeatingSection,
+  fieldNames: T[]
+): Promise<RepeatingRow<T>[]> {
+  const rowIds = await getSectionIDsAsync(sectionName);
+  if (rowIds.length === 0) return [];
+
+  const allAttrs = rowIds.flatMap((id) =>
+    fieldNames.map((field) => rptAttr(sectionName, field, id))
+  );
+
+  const values = await getAttrsAsync(allAttrs);
+
+  return rowIds.map((rowId) => {
+    const fieldsData = {} as Record<Exclude<T, 'rowId'>, string>;
+    fieldNames.forEach((field) => {
+      const key = field as Exclude<T, 'rowId'>;
+      fieldsData[key] = values[rptAttr(sectionName, field, rowId)] ?? '';
+    });
+    return { rowId, ...fieldsData };
+  });
 }

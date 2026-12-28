@@ -1612,14 +1612,144 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       </div>
     </fieldset>
   </div>
-
+  
   
   <div class="panel full-width">
-    <h3>V&#xe9;hicules</h3>
+    <div class="panel-header-with-stats">
+      <h3>V&#xe9;hicules</h3>
+    </div>
+  
+    
+    <div class="veh-conditions-bar">
+      <span class="veh-cond-hint">Modificateur appliqu&#xe9; aux jets de man&#x153;uvre de v&#xe9;hicules :</span>
+      <div class="conditions-modifier" title="Conditions favorables (+) et d&#xe9;favorables (-)">
+  <span class="cond-title">Conditions</span>
+
+  <div class="cond-group cond-defav">
+    <label class="cond-pip" title="Condition d&#xe9;favorable 3">
+      <input type="checkbox" name="attr_mod-conditions-man-def-3" value="1">
+      <span>-</span>
+    </label>
+    <label class="cond-pip" title="Condition d&#xe9;favorable 2">
+      <input type="checkbox" name="attr_mod-conditions-man-def-2" value="1">
+      <span>-</span>
+    </label>
+    <label class="cond-pip" title="Condition d&#xe9;favorable 1">
+      <input type="checkbox" name="attr_mod-conditions-man-def-1" value="1">
+      <span>-</span>
+    </label>
+  </div>
+
+  <div class="cond-result">
+    <input type="hidden" class="signed-val" name="attr_mod_conditions_man" value="0">
+    <span name="attr_mod_conditions_man"></span>
+  </div>
+
+  <div class="cond-group cond-fav">
+    <label class="cond-pip" title="Condition favorable 1">
+      <input type="checkbox" name="attr_mod-conditions-man-fav-1" value="1">
+      <span>+</span>
+    </label>
+    <label class="cond-pip" title="Condition favorable 2">
+      <input type="checkbox" name="attr_mod-conditions-man-fav-2" value="1">
+      <span>+</span>
+    </label>
+    <label class="cond-pip" title="Condition favorable 3">
+      <input type="checkbox" name="attr_mod-conditions-man-fav-3" value="1">
+      <span>+</span>
+    </label>
+  </div>
+</div>
+    </div>
+  
     <fieldset class="repeating_vehicules">
-      
+      <div class="veh-item">
+        
+        <div class="veh-row-top">
+          <input type="text" name="attr_veh-nom" placeholder="Nom / Type de v&#xe9;hicule (ex: Berline, Moto, Chasseur...)" class="veh-name-input">
+        </div>
+  
+        
+        <div class="veh-row-desc">
+          <textarea name="attr_veh-desc" rows="1" placeholder="Description, &#xe9;quipement embarqu&#xe9;, particularit&#xe9;s..." class="veh-desc-textarea"></textarea>
+        </div>
+  
+        
+        <div class="veh-stats-row">
+          <div class="veh-stat-box" title="Taille du v&#xe9;hicule (1 &#xe0; 9)">
+            <span class="veh-stat-label">TAI</span>
+            <input type="number" name="attr_veh-tai" value="1" min="1" max="9" class="veh-num-sm">
+          </div>
+  
+          <div class="veh-stat-box" title="Vitesse du v&#xe9;hicule (1 &#xe0; 9)">
+            <span class="veh-stat-label">VIT</span>
+            <input type="number" name="attr_veh-vit" value="1" min="1" max="9" class="veh-num-sm">
+          </div>
+  
+          <div class="veh-stat-box veh-str-box" title="D&#xe9;g&#xe2;ts de structure / Structure maximale (malus -5 aux man&#x153;uvres &#xe0; partir de la moiti&#xe9;)">
+            <span class="veh-stat-label">Structure</span>
+            <input type="number" name="attr_veh-str" value="0" min="0" max="30" class="veh-num-sm">
+            <span class="veh-sep">/</span>
+            <input type="number" name="attr_veh-strmax" value="10" min="0" max="30" class="veh-num-sm">
+            <input type="hidden" class="veh-str-damaged" name="attr_veh-str-damaged" value="0">
+            <span class="veh-str-malus-badge" title="Structure endommag&#xe9;e (&#x2265; 50 %) : -5 aux man&#x153;uvres">-5 Man.</span>
+          </div>
+  
+          <div class="veh-stat-box" title="Blindage / R&#xe9;duction de Dommages (RD)">
+            <span class="veh-stat-label">RD</span>
+            <input type="number" name="attr_veh-rd" value="0" min="0" class="veh-num-sm">
+          </div>
+        </div>
+  
+        
+        <div class="veh-maneuver-row">
+          <button type="action" name="act_veh-manoeuvre-btn" class="cbt-btn veh-roll-btn" title="Effectuer un jet de man&#x153;uvre avec ce v&#xe9;hicule">
+            <span class="d20-icon">0</span>
+            <span>Man&#x153;uvre</span>
+          </button>
+  
+          <div class="veh-control-group" title="Caract&#xe9;ristique utilis&#xe9;e pour piloter ce v&#xe9;hicule">
+            <span class="veh-ctrl-label">Carac. :</span>
+            <select name="attr_veh-stat" class="veh-select">
+              <option value="agi" selected>AGI</option>
+              <option value="for">FOR</option>
+            </select>
+          </div>
+  
+          <div class="veh-control-group" title="D&#xe9; bonus (+), Normal (aucun) ou D&#xe9; malus (-)">
+            <div class="die-mode-checks">
+              <label class="mode-check-label" title="D&#xe9; bonus (2d20kh1)">
+                <input type="checkbox" name="attr_veh-mode" value="2d20kh1">
+                <span class="mode-check-btn mode-plus">
+                  <span class="material-icons">add</span>
+                </span>
+              </label>
+              <label class="mode-check-label" title="D&#xe9; malus (2d20kl1)">
+                <input type="checkbox" name="attr_veh-mode" value="2d20kl1">
+                <span class="mode-check-btn mode-minus">
+                  <span class="material-icons">remove</span>
+                </span>
+              </label>
+            </div>
+          </div>
+  
+          <div class="veh-control-group" title="Voie dont le rang s'ajoute aux jets de man&#x153;uvre">
+            <span class="veh-ctrl-label">Voie :</span>
+            <select name="attr_veh-voie" class="veh-select veh-voie-select">
+              <option value="none" selected>Aucune</option>
+              <option value="1">Voie 1</option>
+              <option value="2">Voie 2</option>
+              <option value="3">Voie 3</option>
+              <option value="4">Voie 4</option>
+              <option value="5">Voie 5</option>
+              <option value="6">Voie 6</option>
+            </select>
+          </div>
+        </div>
+      </div>
     </fieldset>
   </div>
+
 </div>
   </div>
 
@@ -2030,6 +2160,43 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
   ];
   var CURRENT_SHEET_VERSION = CHANGELOG[0].version;
 
+  // src/workers/utils/cast.ts
+  function toInt(val, fallback = 0) {
+    const parsed = parseInt(String(val ?? ""), 10);
+    return Number.isNaN(parsed) ? fallback : parsed;
+  }
+  function toBool(val) {
+    return toInt(val) === 1;
+  }
+  function toStr(val, fallback = "") {
+    return val || fallback;
+  }
+
+  // src/workers/utils/repeat.ts
+  function rptAttr(section, name, rowId = "") {
+    const repeat = ["repeating", toStr(section), toStr(name)];
+    if (toStr(rowId) !== "") {
+      repeat.splice(2, 0, rowId);
+    }
+    if (!name) {
+      repeat.pop();
+    }
+    return repeat.join("_");
+  }
+  function rptParse(fullRepeating) {
+    let section = "";
+    let rowId = "";
+    let attribute = "";
+    if (toStr(fullRepeating) !== "") {
+      [section, rowId, attribute] = fullRepeating.split("_").slice(1).map((v) => toStr(v));
+    }
+    return {
+      section,
+      rowId,
+      attribute
+    };
+  }
+
   // src/workers/utils/async.ts
   function restoreCharId(targetId) {
     const previousId = getActiveCharacterId();
@@ -2043,7 +2210,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     }
     return previousId;
   }
-  function getAttrsAsync(keys) {
+  function getAttrsAsync2(keys) {
     const charId = getActiveCharacterId();
     let priorId = "";
     return new Promise((resolve, reject) => {
@@ -2055,7 +2222,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       }
     }).finally(() => restoreCharId(priorId));
   }
-  function getSectionIDsAsync(sectionName) {
+  function getSectionIDsAsync2(sectionName) {
     const charId = getActiveCharacterId();
     let priorId = "";
     return new Promise((resolve, reject) => {
@@ -2067,17 +2234,21 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       }
     }).finally(() => restoreCharId(priorId));
   }
-
-  // src/workers/utils/cast.ts
-  function toInt(val, fallback = 0) {
-    const parsed = parseInt(String(val ?? ""), 10);
-    return Number.isNaN(parsed) ? fallback : parsed;
-  }
-  function toBool(val) {
-    return toInt(val) === 1;
-  }
-  function toStr(val, fallback = "") {
-    return val || fallback;
+  async function getRepeatingRowsAsync(sectionName, fieldNames) {
+    const rowIds = await getSectionIDsAsync2(sectionName);
+    if (rowIds.length === 0) return [];
+    const allAttrs = rowIds.flatMap(
+      (id) => fieldNames.map((field) => rptAttr(sectionName, field, id))
+    );
+    const values = await getAttrsAsync2(allAttrs);
+    return rowIds.map((rowId) => {
+      const fieldsData = {};
+      fieldNames.forEach((field) => {
+        const key = field;
+        fieldsData[key] = values[rptAttr(sectionName, field, rowId)] ?? "";
+      });
+      return { rowId, ...fieldsData };
+    });
   }
 
   // src/workers/utils/chat.ts
@@ -2131,47 +2302,6 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     const remove = withRemove ? ` remove:repeating_${section}` : "";
     const reorder = withReorder ? ` change:_reporder:${section}` : "";
     return `${change}${remove}${reorder}`;
-  }
-
-  // src/workers/utils/repeat.ts
-  function rptAttr(section, name, rowId = "") {
-    const repeat = ["repeating", toStr(section), toStr(name)];
-    if (toStr(rowId) !== "") {
-      repeat.splice(2, 0, rowId);
-    }
-    if (!name) {
-      repeat.pop();
-    }
-    return repeat.join("_");
-  }
-  function rptParse(fullRepeating) {
-    let section = "";
-    let rowId = "";
-    let attribute = "";
-    if (toStr(fullRepeating) !== "") {
-      [section, rowId, attribute] = fullRepeating.split("_").slice(1).map((v) => toStr(v));
-    }
-    return {
-      section,
-      rowId,
-      attribute
-    };
-  }
-  async function getRepeatingRowsAsync(sectionName, fieldNames) {
-    const rowIds = await getSectionIDsAsync(sectionName);
-    if (rowIds.length === 0) return [];
-    const allAttrs = rowIds.flatMap(
-      (id) => fieldNames.map((field) => rptAttr(sectionName, field, id))
-    );
-    const values = await getAttrsAsync(allAttrs);
-    return rowIds.map((rowId) => {
-      const fieldsData = {};
-      fieldNames.forEach((field) => {
-        const key = field;
-        fieldsData[key] = values[rptAttr(sectionName, field, rowId)] ?? "";
-      });
-      return { rowId, ...fieldsData };
-    });
   }
 
   // src/workers/utils/text.ts
@@ -2318,9 +2448,9 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
   // src/workers/actbtns.ts
   async function syncAllMacros() {
     const [charValues, weaponIds, rollIds] = await Promise.all([
-      getAttrsAsync(["character_name"]),
-      getSectionIDsAsync("armes"),
-      getSectionIDsAsync("rolls")
+      getAttrsAsync2(["character_name"]),
+      getSectionIDsAsync2("armes"),
+      getSectionIDsAsync2("rolls")
     ]);
     const charName = toStr(charValues.character_name, "Personnage");
     const updates = {};
@@ -2339,7 +2469,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     const { section, rowId } = rptParse(eventInfo.sourceAttribute);
     if (!section || !rowId) return;
     const macroAttr = rptAttr("armes", "arme-action", rowId);
-    const values = await getAttrsAsync(["character_name", macroAttr]);
+    const values = await getAttrsAsync2(["character_name", macroAttr]);
     if (toStr(values[macroAttr]) !== "") return;
     const charName = toStr(values.character_name, "Personnage");
     setAttrs({
@@ -2350,7 +2480,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     const { section, rowId } = rptParse(eventInfo.sourceAttribute);
     if (!section || !rowId) return;
     const macroAttr = rptAttr("rolls", "roll-macro", rowId);
-    const values = await getAttrsAsync(["character_name", macroAttr]);
+    const values = await getAttrsAsync2(["character_name", macroAttr]);
     if (toStr(values[macroAttr]) !== "") return;
     const charName = toStr(values.character_name, "Personnage");
     setAttrs({
@@ -2375,7 +2505,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     const defAttrs = [`${base}-def-1`, `${base}-def-2`, `${base}-def-3`];
     const allPipAttrs = [...favAttrs, ...defAttrs];
     on(changeEvent(allPipAttrs), async () => {
-      const attrs = await getAttrsAsync(allPipAttrs);
+      const attrs = await getAttrsAsync2(allPipAttrs);
       const favCount = favAttrs.reduce((sum, attr) => sum + toInt(attrs[attr]), 0);
       const defCount = defAttrs.reduce((sum, attr) => sum + toInt(attrs[attr]), 0);
       const balance = Math.max(-3, Math.min(3, favCount - defCount));
@@ -2409,7 +2539,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
 
   // src/workers/combat.ts
   async function updateCombatStats() {
-    const values = await getAttrsAsync([
+    const values = await getAttrsAsync2([
       "for",
       "agi",
       "int",
@@ -2465,7 +2595,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     void updateCombatStats();
   });
   on("clicked:roll_init", async () => {
-    const values = await getAttrsAsync(["character_name", "init"]);
+    const values = await getAttrsAsync2(["character_name", "init"]);
     const charName = values.character_name || "Personnage";
     const initVal = toInt(values.init, 10);
     const rollFormula = `&{template:coc2} {{title=${charName}}} {{subtitle=Initiative}} {{roll=[[${initVal}[Initiative] &{tracker}]]}}`;
@@ -2474,7 +2604,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     });
   });
   on("clicked:roll_atc", async () => {
-    const values = await getAttrsAsync(["atc"]);
+    const values = await getAttrsAsync2(["atc"]);
     rollDice({
       subtitle: "Attaque au contact (ATC)",
       baseBonus: toInt(values.atc),
@@ -2483,7 +2613,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     });
   });
   on("clicked:roll_atd", async () => {
-    const values = await getAttrsAsync(["atd"]);
+    const values = await getAttrsAsync2(["atd"]);
     rollDice({
       subtitle: "Attaque \xE0 distance (ATD)",
       baseBonus: toInt(values.atd),
@@ -2495,7 +2625,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     const { section, rowId } = rptParse(eventInfo.sourceAttribute);
     if (!section || !rowId) return;
     const toggleAttr = rptAttr(section, "arme-options-open", rowId);
-    const values = await getAttrsAsync([toggleAttr]);
+    const values = await getAttrsAsync2([toggleAttr]);
     const isOpen = toInt(values[toggleAttr], 0) === 1;
     setAttrs({
       [toggleAttr]: isOpen ? "0" : "1"
@@ -2507,7 +2637,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     if (!section || !rowId) return;
     const dmgAttr = rptAttr(section, "arme-dm", rowId);
     const critBonusAttr = rptAttr(section, "arme-crit-bonus", rowId);
-    const values = await getAttrsAsync([dmgAttr]);
+    const values = await getAttrsAsync2([dmgAttr]);
     const formula = toStr(values[dmgAttr]).trim();
     const match = formula.match(/^(\d+)d(\d+)([ ]*\+[ ]*\d+)?/i);
     if (match) {
@@ -2520,7 +2650,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     }
   });
   async function updateManeuverDescription() {
-    const { manoeuvre_active } = await getAttrsAsync(["manoeuvre_active"]);
+    const { manoeuvre_active } = await getAttrsAsync2(["manoeuvre_active"]);
     const key = toStr(manoeuvre_active, "none") || "none";
     const maneuver = MANOEUVRES_COMBAT.find((m) => m.key === key) ?? MANOEUVRES_COMBAT[0];
     setAttrs({
@@ -2549,7 +2679,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     const critBonusAttr = rptAttr(section, "arme-crit-bonus", rowId);
     const rangeAttr = rptAttr(section, "arme-portee", rowId);
     const specialAttr = rptAttr(section, "arme-special", rowId);
-    const values = await getAttrsAsync([
+    const values = await getAttrsAsync2([
       nameAttr,
       typeAttr,
       modeAttr,
@@ -2647,7 +2777,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
 
   // src/workers/health.ts
   async function syncHealthState(forcedWounds) {
-    const wounds = forcedWounds !== void 0 ? forcedWounds : Math.max(0, Math.min(20, toInt((await getAttrsAsync(["blessures"])).blessures, 0)));
+    const wounds = forcedWounds !== void 0 ? forcedWounds : Math.max(0, Math.min(20, toInt((await getAttrsAsync2(["blessures"])).blessures, 0)));
     let activeTier = PALIERS_SANTE[0];
     for (const tier of PALIERS_SANTE) {
       if (wounds >= tier.threshold) {
@@ -2676,7 +2806,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     });
   });
   async function updateHealingCapacity() {
-    const values = await getAttrsAsync(["con"]);
+    const values = await getAttrsAsync2(["con"]);
     const conVal = toInt(values.con, 0);
     setAttrs({
       cg: 3 + conVal
@@ -2723,7 +2853,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
   });
   on("clicked:repeating_avantages:avantage-btn", async (eventInfo) => {
     const rowPrefix = eventInfo.sourceAttribute.replace(/_avantage-btn$/, "");
-    const values = await getAttrsAsync([
+    const values = await getAttrsAsync2([
       "character_name",
       `${rowPrefix}_av-nom`,
       `${rowPrefix}_av-cout`,
@@ -2748,7 +2878,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       if (toInt(voieIdx, 0) === 0 || vi === voieIdx)
         rankAttrs.push(...RANGS_INDICES.map((ri) => `voie_${vi}_rang_${ri}`));
     });
-    const values = await getAttrsAsync(rankAttrs);
+    const values = await getAttrsAsync2(rankAttrs);
     const ranksAttained = Object.keys(values).reduce((result, ownedAttr) => {
       const [v] = ownedAttr.split("_").slice(1);
       const rankPathAttr = `rang_voie_${v}`;
@@ -2764,7 +2894,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
         const voieNameAttr = `voie_${voieIdx}_nom`;
         const titleAttr = `voie_${voieIdx}_titre_${rangIdx}`;
         const descAttr = `voie_${voieIdx}_desc_${rangIdx}`;
-        const values = await getAttrsAsync([
+        const values = await getAttrsAsync2([
           "character_name",
           voieNameAttr,
           titleAttr,
@@ -2816,7 +2946,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     const { section, rowId } = rptParse(eventInfo.sourceAttribute);
     if (!section || !rowId) return;
     const toggleAttr = rptAttr(section, "roll-options-open", rowId);
-    const values = await getAttrsAsync([toggleAttr]);
+    const values = await getAttrsAsync2([toggleAttr]);
     const isOpen = toBool(values[toggleAttr]);
     setAttrs({
       [toggleAttr]: isOpen ? "0" : "1"
@@ -2833,7 +2963,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     const voieCheckAttrs = VOIES_INDICES.map((v) => rptAttr(section, `roll-voie-${v}`, rowId));
     const voieRankAttrs = VOIES_INDICES.map((v) => `rang_voie_${v}`);
     const caracKeys = CARACTERISTIQUES.map((c) => c.key);
-    const values = await getAttrsAsync([
+    const values = await getAttrsAsync2([
       nameAttr,
       caracAttr,
       modeAttr,
@@ -2904,8 +3034,8 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
         "buff-cible",
         "buff-valeur"
       ]),
-      getAttrsAsync(conditionAttrs),
-      getAttrsAsync(["equipement_malus"])
+      getAttrsAsync2(conditionAttrs),
+      getAttrsAsync2(["equipement_malus"])
     ]);
     const targetsToUpdate = specificTargets && specificTargets.length > 0 ? specificTargets : BUFF_TARGETS.map((t) => t.key);
     const listsByTarget = {};
@@ -2966,7 +3096,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       const condKey = eventInfo.sourceAttribute.replace(/^etat_/, "");
       const condDef = ETATS_PREJUDICIABLES.find((e) => e.key === condKey);
       if (!condDef) return;
-      const { character_name } = await getAttrsAsync(["character_name"]);
+      const { character_name } = await getAttrsAsync2(["character_name"]);
       const charName = toStr(character_name, "Personnage");
       const whisperFormula = `/w "${charName}" &{template:coc2} {{title=${charName}}} {{subtitle=\xC9tat pr\xE9judiciable : ${condDef.label}}} {{desc=${condDef.description}}}`;
       startRoll(whisperFormula, (roll) => finishRoll(roll.rollId));
@@ -2978,7 +3108,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       const { section, rowId } = rptParse(eventInfo.sourceAttribute);
       if (!section || !rowId) return;
       const targetAttr = `repeating_${section}_${rowId}_buff-cible`;
-      const values = await getAttrsAsync([targetAttr]);
+      const values = await getAttrsAsync2([targetAttr]);
       const target = toStr(values[targetAttr]).trim();
       if (VALID_TARGETS.has(target)) {
         await rebuildBuffLists([target]);
@@ -2996,7 +3126,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
   });
   async function evaluateBuffList(target) {
     const listAttr = `${target}_buff_list`;
-    const listValues = await getAttrsAsync([listAttr]);
+    const listValues = await getAttrsAsync2([listAttr]);
     const rawList = toStr(listValues[listAttr]).trim();
     if (rawList === "") {
       const emptyUpdate = {
@@ -3007,7 +3137,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     }
     const refMatches = [...rawList.matchAll(/\[([a-z0-9_-]+)\]/gi)];
     const referencedAttrs = Array.from(new Set(refMatches.map((m) => m[1])));
-    const refValues = referencedAttrs.length > 0 ? await getAttrsAsync(referencedAttrs) : {};
+    const refValues = referencedAttrs.length > 0 ? await getAttrsAsync2(referencedAttrs) : {};
     const entries = rawList.split("\n").map((entry) => entry.trim()).filter((entry) => entry !== "");
     let totalBuff = 0;
     for (const entry of entries) {
@@ -3041,7 +3171,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
   ].join(" ");
   on(DYNAMIC_SOURCE_EVENTS, async () => {
     const listKeys = BUFF_TARGETS.map((t) => `${t.key}_buff_list`);
-    const values = await getAttrsAsync(listKeys);
+    const values = await getAttrsAsync2(listKeys);
     for (const { key } of BUFF_TARGETS) {
       const listStr = toStr(values[`${key}_buff_list`]);
       if (listStr.includes("[")) {
@@ -3108,7 +3238,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     const { section, rowId } = rptParse(eventInfo.sourceAttribute);
     if (!section || !rowId) return;
     const toggleAttr = rptAttr(section, "eq-options-open", rowId);
-    const values = await getAttrsAsync([toggleAttr]);
+    const values = await getAttrsAsync2([toggleAttr]);
     const isOpen = toBool(values[toggleAttr]);
     setAttrs({
       [toggleAttr]: isOpen ? "0" : "1"
@@ -3121,7 +3251,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     const nameAttr = rptAttr(section, "eq-nom", rowId);
     const descAttr = rptAttr(section, "eq-desc", rowId);
     const propsAttr = rptAttr(section, "eq-props", rowId);
-    const values = await getAttrsAsync(["character_name", qtyAttr, nameAttr, descAttr, propsAttr]);
+    const values = await getAttrsAsync2(["character_name", qtyAttr, nameAttr, descAttr, propsAttr]);
     const charName = toStr(values.character_name, "Personnage");
     const qty = toInt(values[qtyAttr], 1);
     const itemName = toStr(values[nameAttr], "\xC9quipement");
@@ -3142,6 +3272,65 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       blocks.push(`{{desc=${inLineRolls(descParts.join("\n"))} }}`);
     }
     startRoll(blocks.join(" "), (roll) => finishRoll(roll.rollId));
+  });
+
+  // src/workers/vehicules.ts
+  var SECTION = "vehicules";
+  on(changeEvent(["veh-str", "veh-strmax"], SECTION), async (eventInfo) => {
+    const { rowId } = rptParse(eventInfo.sourceAttribute);
+    if (!rowId) return;
+    const strAttr = rptAttr(SECTION, "veh-str", rowId);
+    const strMaxAttr = rptAttr(SECTION, "veh-strmax", rowId);
+    const attrs = await getAttrsAsync2([strAttr, strMaxAttr]);
+    const str = toInt(attrs[strAttr]);
+    const strMax = toInt(attrs[strMaxAttr]);
+    const isDamaged = strMax > 0 && str >= Math.ceil(strMax / 2) ? "1" : "0";
+    setAttrs({ [rptAttr(SECTION, "veh-str-damaged", rowId)]: isDamaged });
+  });
+  on(clickedEvent(["veh-manoeuvre-btn"], SECTION), async (eventInfo) => {
+    const { rowId } = rptParse(eventInfo.sourceAttribute);
+    if (!rowId) return;
+    const rowAttrs = [
+      rptAttr(SECTION, "veh-nom", rowId),
+      rptAttr(SECTION, "veh-stat", rowId),
+      rptAttr(SECTION, "veh-mode", rowId),
+      rptAttr(SECTION, "veh-voie", rowId),
+      rptAttr(SECTION, "veh-str", rowId),
+      rptAttr(SECTION, "veh-strmax", rowId)
+    ];
+    const charAttrs = [
+      "agi",
+      "for",
+      "rang_voie_1",
+      "rang_voie_2",
+      "rang_voie_3",
+      "rang_voie_4",
+      "rang_voie_5",
+      "rang_voie_6"
+    ];
+    const values = await getAttrsAsync2([...rowAttrs, ...charAttrs]);
+    const vehName = toStr(values[rptAttr(SECTION, "veh-nom", rowId)], "V\xE9hicule");
+    const statKey = toStr(values[rptAttr(SECTION, "veh-stat", rowId)], "agi");
+    const statVal = toInt(values[statKey]);
+    const statLabel = statKey.toUpperCase();
+    const voieKey = toStr(values[rptAttr(SECTION, "veh-voie", rowId)], "none");
+    const voieRank = voieKey !== "none" ? toInt(values[`rang_voie_${voieKey}`]) : 0;
+    const str = toInt(values[rptAttr(SECTION, "veh-str", rowId)]);
+    const strMax = toInt(values[rptAttr(SECTION, "veh-strmax", rowId)]);
+    const structurePenalty = strMax > 0 && str >= Math.ceil(strMax / 2) ? -5 : 0;
+    const totalBonus = statVal + voieRank + structurePenalty;
+    const bonusParts = [`${statLabel}`];
+    if (voieRank !== 0) bonusParts.push(`Voie ${voieKey}`);
+    if (structurePenalty !== 0) bonusParts.push(`Structure ${structurePenalty}`);
+    const localMode = toStr(values[rptAttr(SECTION, "veh-mode", rowId)]);
+    const diceModeOverride = localMode === "2d20kh1" || localMode === "2d20kl1" ? localMode : void 0;
+    rollDice({
+      subtitle: `Man\u0153uvre \u2014 ${vehName}`,
+      baseBonus: totalBonus,
+      bonusLabel: bonusParts.join(" + "),
+      diceModeOverride,
+      conditionModAttr: "mod_conditions_man"
+    });
   });
 
   // src/workers/import.ts
@@ -3193,7 +3382,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     });
   });
   on("clicked:import_voie_btn", async () => {
-    const values = await getAttrsAsync(["import_voie_cible", "import_voie_texte"]);
+    const values = await getAttrsAsync2(["import_voie_cible", "import_voie_texte"]);
     const targetVoie = toInt(values.import_voie_cible, 1) || 1;
     const rawText = toStr(values.import_voie_texte);
     if (!VOIES_INDICES.includes(targetVoie)) return;
@@ -3227,7 +3416,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     setAttrs({ param_subtab: "version" });
   });
   async function checkAndMigrateSheet() {
-    const values = await getAttrsAsync(["version_fiche"]);
+    const values = await getAttrsAsync2(["version_fiche"]);
     const sheetVersion = toStr(values.version_fiche).trim();
     if (sheetVersion === CURRENT_SHEET_VERSION) {
       return;
@@ -3263,7 +3452,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
   CARACTERISTIQUES.forEach(({ key, abbr, name }) => {
     on(clickedEvent([`roll_${key}`]), async () => {
       const [charValues, rollRows] = await Promise.all([
-        getAttrsAsync(["character_name", key]),
+        getAttrsAsync2(["character_name", key]),
         getRepeatingRowsAsync("rolls", ["roll-nom", "roll-carac"])
       ]);
       const charName = toStr(charValues.character_name, "Personnage");
