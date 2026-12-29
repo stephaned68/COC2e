@@ -14,7 +14,7 @@ import {
   inLineRolls,
   toBool,
 } from './utils';
-import { rollDice } from './rolls';
+import { convertMod3d6, rollDice } from './rolls';
 import type { COC2Attributes } from '../types/coc2e';
 
 /**
@@ -31,26 +31,30 @@ async function updateCombatStats(): Promise<void> {
     'atc_buff',
     'atd_buff',
     'def_buff',
-    "malus_sante"
+    'malus_sante',
+    'prm_3d6'
   ]);
+  const use3d6 = toBool(values.prm_3d6);
 
   const str = toInt(values.for);
   const agi = toInt(values.agi);
   const int = toInt(values.int);
   const per = toInt(values.per);
-  const healthPenalty = toInt(values.malus_sante);
+  const healthMalus = use3d6 ? convertMod3d6(toInt(values.malus_sante)) : toInt(values.malus_sante);
+  
+  const baseVal = use3d6 ? 8 : 10;
 
-  const initBase = 10 + int + per;
-  const initTotal = initBase + toInt(values.init_buff) + healthPenalty;
+  const initBase = baseVal + int + per;
+  const initTotal = initBase + toInt(values.init_buff) + healthMalus;
 
   const atcBase = str;
-  const atcTotal = atcBase + toInt(values.atc_buff) + healthPenalty;
+  const atcTotal = atcBase + toInt(values.atc_buff) + healthMalus;
 
   const atdBase = agi;
-  const atdTotal = atdBase + toInt(values.atd_buff) + healthPenalty;
+  const atdTotal = atdBase + toInt(values.atd_buff) + healthMalus;
 
-  const defBase = 10 + agi + per;
-  const defTotal = defBase + toInt(values.def_buff) + healthPenalty;
+  const defBase = baseVal + agi + per;
+  const defTotal = defBase + toInt(values.def_buff) + healthMalus;
 
   setAttrs({
     init_base: initBase,
@@ -74,7 +78,8 @@ on(changeEvent([
   'atc_buff',
   'atd_buff',
   'def_buff',
-  'malus_sante'
+  'malus_sante',
+  'prm_3d6',
 ]), () => {
     void updateCombatStats();
   }
@@ -214,6 +219,7 @@ on('clicked:repeating_armes:arme-btn', async (eventInfo) => {
     'atd',
     'bdm',
     'manoeuvre_active',
+    'prm_3d6',
     'prm_reset_manoeuvre',
   ]);
 
@@ -234,12 +240,14 @@ on('clicked:repeating_armes:arme-btn', async (eventInfo) => {
   // Attack bonus calculation (none / ATC / ATD)
   let baseBonus: number | null = null;
   let bonusLabel = 'Attaque';
+  const rawPenalty = hasManeuver ? maneuver.attackPenalty : 0;
+  const attackPenalty = toBool(values.prm_3d6) ? convertMod3d6(rawPenalty) : rawPenalty;
 
   if (attackType === 'atc') {
-    baseBonus = toInt(values.atc) + atkMisc + maneuver.attackPenalty;
+    baseBonus = toInt(values.atc) + atkMisc + attackPenalty;
     bonusLabel = hasManeuver ? 'ATC+Manœuvre' : 'ATC';
   } else if (attackType === 'atd') {
-    baseBonus = toInt(values.atd) + atkMisc + maneuver.attackPenalty;
+    baseBonus = toInt(values.atd) + atkMisc + attackPenalty;
     bonusLabel = hasManeuver ? 'ATD+Manœuvre' : 'ATD';
   }
 

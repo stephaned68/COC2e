@@ -1,5 +1,5 @@
 import { CONDITIONS_SCORE_TO_MOD, type ModeDeValue } from '../data/coc2e';
-import { rollDice } from './rolls';
+import { convertMod3d6, rollDice } from './rolls';
 import {
   changeEvent,
   clickedEvent,
@@ -76,21 +76,27 @@ on(clickedEvent([
     'rang_voie_6',
     'mod_conditions_man',
     'mod_conditions_man_defav',
+    'prm_3d6',
   ];
 
   const values = await getAttrsAsync([...rowAttrs, ...charAttrs]);
 
+  const use3d6 = toBool(values.prm_3d6);
   const vehName = toStr(values[rptAttr('vehicules', 'veh-nom', rowId)], 'Véhicule');
   const statKey = toStr(values[rptAttr('vehicules', 'veh-stat', rowId)], 'agi');
   const statVal = toInt(values[statKey]);
   const statLabel = statKey.toUpperCase();
 
   const voieKey = toStr(values[rptAttr('vehicules', 'veh-voie', rowId)], 'none');
-  const voieRank = voieKey !== 'none' ? toInt(values[`rang_voie_${voieKey}`]) : 0;
+  let voieRank = voieKey !== 'none' ? toInt(values[`rang_voie_${voieKey}`]) : 0;
+  if (use3d6 && voieRank > 0) {
+    voieRank = Math.ceil(voieRank / 2);
+  }
 
   const str = toInt(values[rptAttr('vehicules', 'veh-str', rowId)]);
   const strMax = toInt(values[rptAttr('vehicules', 'veh-strmax', rowId)]);
-  const structurePenalty = strMax > 0 && str >= Math.ceil(strMax / 2) ? -5 : 0;
+  const rawPenalty = strMax > 0 && str >= Math.ceil(strMax / 2) ? -5 : 0;
+  const structurePenalty = toBool(values.prm_3d6) ? convertMod3d6(rawPenalty) : rawPenalty;
 
   const defav = toInt(values.mod_conditions_man_defav);
   const wantedBraved =
@@ -102,7 +108,9 @@ on(clickedEvent([
   const rawCondMod = toInt(values.mod_conditions_man);
   const remainingDefav = Math.max(0, defav - bravedCount);
   const effectiveCondMod = defav > 0 ? (CONDITIONS_SCORE_TO_MOD[-remainingDefav] ?? 0) : rawCondMod;
-  const braveCompensation = effectiveCondMod - rawCondMod;
+  const braveCompensation = toBool(values.prm_3d6)
+  ? convertMod3d6(effectiveCondMod) - convertMod3d6(rawCondMod)
+  : effectiveCondMod - rawCondMod;
 
   const perilShift =
       clickedBtn === 'veh-peril1-btn' ? 2 : clickedBtn === 'veh-peril2-btn' ? 5 : 0;

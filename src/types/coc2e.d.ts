@@ -114,6 +114,7 @@ export interface COC2StaticAttributes extends COC2CaracAttributes {
   equipement_malus: Roll20Number;
   
   param_subtab: 'parametres' | 'version';
+  prm_3d6: Roll20Number;
   prm_whisper_mode: '' | '/w gm ';
   prm_reset_mode_de: '0' | '1';
   prm_echelle_nom: string; // Ex: "du Héros", "du Blues"...

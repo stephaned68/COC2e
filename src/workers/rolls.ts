@@ -36,6 +36,38 @@ export interface RollOptions {
   askModifier?: boolean;
 }
 
+export function convertMod3d6(mod: number): number {
+  if (mod === 0) 
+    return 0;
+  const sign = Math.sign(mod);
+  const abs = Math.abs(mod);
+
+  if (abs === 1)
+    return sign * 1;
+  if (abs === 2)
+    return sign * 1;
+  if (abs === 3)
+    return sign * 2;
+  if (abs === 5)
+    return sign * 3;
+  if (abs >= 10)
+    return sign * 5;
+
+  return mod;
+  // Fallback linéaire pour les bonus personnalisés intermédiaires (ex: +4 -> +2, +6 -> +3)
+  return sign * Math.max(1, Math.round(abs / 2));
+}
+
+function convertCritShift3d6(shift: number): number {
+  if (shift <= 0)
+    return 0;
+  if (shift <= 2)
+    return 1;
+  if (shift <= 5)
+    return 3;
+  return Math.round(shift / 2);
+}
+
 /**
  * Executes a COC 2e d20 roll taking into account the global dice mode
  * (2d20kl1 / 1d20 / 2d20kh1) and the character's health state.
@@ -67,6 +99,7 @@ export function rollDice(options: RollOptions): void {
     'demander_mod',
     'prm_whisper_mode',
     'prm_reset_mode_de',
+    'prm_3d6',
   ];
 
   if (conditionModAttr) {
@@ -75,20 +108,54 @@ export function rollDice(options: RollOptions): void {
 
   getAttrs(attrs, (values) => {
     const charName = values.character_name || 'Personnage';
-    const baseDice = diceModeOverride ?? (values.mode_de || '1d20');
+    const use3d6 = toBool(values.prm_3d6);
+    const rawMode = diceModeOverride ?? (values.mode_de || '1d20');
     const shouldAskMod = askModifier && toBool(values.demander_mod);
     const whisperPrefix = toStr(values.prm_whisper_mode);
     const shouldResetMode = toBool(values.prm_reset_mode_de);
 
+    const rollMode: 'bonus' | 'malus' | 'normal' =
+      rawMode === '2d20kh1' || rawMode === '4d6dl1'
+        ? 'bonus'
+        : rawMode === '2d20kl1' || rawMode === '4d6dh1'
+          ? 'malus'
+          : 'normal';
+
     const modeSuffix =
-      baseDice === '2d20kh1'
+      rollMode === 'bonus'
         ? ' (Dé bonus)'
-        : baseDice === '2d20kl1'
+        : rollMode === 'malus'
           ? ' (Dé malus)'
           : '';
 
+    let rollDiceExpr: string;
+    let effectiveCritSuccess = critThreshold;
+    let effectiveCritFail = critFailThreshold;
+
+    if (use3d6) {
+      rollDiceExpr =
+        rollMode === 'bonus'
+          ? '4d6dl1'
+          : rollMode === 'malus'
+            ? '4d6dh1'
+            : '3d6';
+
+      const successShift = convertCritShift3d6(20 - critThreshold);
+      const failShift = convertCritShift3d6(critFailThreshold - 1);
+
+      effectiveCritSuccess = 18 - successShift;
+      effectiveCritFail = 3 + failShift;
+    } else {
+      rollDiceExpr =
+        rollMode === 'bonus'
+          ? '2d20kh1'
+          : rollMode === 'malus'
+            ? '2d20kl1'
+            : '1d20';
+    }
+
     // Apply Roll20 critical fail (1) and critical success threshold (cs>X)
-    const diceWithCrit = `${baseDice}cf<${critFailThreshold}cs>${critThreshold}`;
+    const diceWithCrit = `${rollDiceExpr}cf<${effectiveCritFail}cs>${effectiveCritSuccess}`;
 
     const blocks: string[] = [
       `&{template:coc2}`,
@@ -104,21 +171,24 @@ export function rollDice(options: RollOptions): void {
       const terms: string[] = [diceWithCrit, `${baseBonus}[${bonusLabel}]`];
 
       if (applyHealthPenalty) {
-        const healthPenalty = toInt(values.malus_sante);
+        const rawHealth = toInt(values.malus_sante);
+        const healthPenalty = use3d6 ? convertMod3d6(rawHealth) : rawHealth;
         if (healthPenalty !== 0) {
           terms.push(`${healthPenalty}[Santé]`);
         }
       }
 
       if (applyConditionPenalty) {
-        const condPenalty = toInt(values.malus_etats_tests);
+        const rawCondState = toInt(values.malus_etats_tests);
+        const condPenalty = use3d6 ? convertMod3d6(rawCondState) : rawCondState;
         if (condPenalty !== 0) {
           terms.push(`${condPenalty}[État]`);
         }
       }
       
       if (conditionModAttr) {
-        const condMod = toInt(values[conditionModAttr]);
+        const rawCondMod = toInt(values[conditionModAttr]);
+        const condMod = use3d6 ? convertMod3d6(rawCondMod) : rawCondMod;
         if (condMod !== 0) {
           terms.push(`(${condMod})[Conditions]`);
         }
@@ -150,13 +220,25 @@ export function rollDice(options: RollOptions): void {
       let isCrit = false;
 
       if (rollData && Array.isArray(rollData.dice) && rollData.dice.length > 0) {
-        const keptDie =
-          baseDice === '2d20kh1'
-            ? Math.max(...rollData.dice)
-            : baseDice === '2d20kl1'
-              ? Math.min(...rollData.dice)
-              : rollData.dice[0];
-        isCrit = keptDie >= critThreshold;
+        if (use3d6) {
+          const sorted = [...rollData.dice].sort((a, b) => a - b);
+          const keptDice =
+            rollMode === 'bonus'
+              ? sorted.slice(1) // 4d6dl1 : on retire le plus petit
+              : rollMode === 'malus'
+                ? sorted.slice(0, 3) // 4d6dh1 : on retire le plus grand
+                : sorted; // 3d6
+          const diceSum = keptDice.reduce((acc, val) => acc + val, 0);
+          isCrit = diceSum >= effectiveCritSuccess;
+        } else {
+          const keptDie =
+            rollMode === 'bonus'
+              ? Math.max(...rollData.dice)
+              : rollMode === 'malus'
+                ? Math.min(...rollData.dice)
+                : rollData.dice[0];
+          isCrit = keptDie >= critThreshold;
+        }
       }
 
       const computed: Record<string, number> = {

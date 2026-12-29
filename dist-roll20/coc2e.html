@@ -1817,6 +1817,17 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       <div class="settings-list">
         <div class="setting-row">
           <div class="setting-info">
+            <span class="setting-title">Utiliser <strong>3d6</strong> au lieu de 1d20 (r&#xe8;gle optionnelle)</span>
+            <span class="setting-desc">Remplace le d20 par 3d6 (4d6dl1 / 4d6dh1), abaisse la base de DEF et d'Initiative &#xe0; 8, ajuste la progression des rangs de voie (+1/+2/+3 aux rangs 1/3/5) et r&#xe9;duit l'&#xe9;chelle des modificateurs et seuils critiques.</span>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" name="attr_prm_3d6" value="1">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
             <span class="setting-title">Visibilit&#xe9; des jets</span>
             <span class="setting-desc">Envoyer les jets publiquement dans le chat ou les chuchoter au MJ (/w gm)</span>
           </div>
@@ -1836,6 +1847,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
             <span class="toggle-slider"></span>
           </label>
         </div>
+
         <div class="setting-row">
           <div class="setting-info">
             <span class="setting-title">R&#xe9;initialiser la man&#x153;uvre apr&#xe8;s chaque attaque</span>
@@ -2395,6 +2407,33 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
   }
 
   // src/workers/rolls.ts
+  function convertMod3d6(mod) {
+    if (mod === 0)
+      return 0;
+    const sign = Math.sign(mod);
+    const abs = Math.abs(mod);
+    if (abs === 1)
+      return sign * 1;
+    if (abs === 2)
+      return sign * 1;
+    if (abs === 3)
+      return sign * 2;
+    if (abs === 5)
+      return sign * 3;
+    if (abs >= 10)
+      return sign * 5;
+    return mod;
+    return sign * Math.max(1, Math.round(abs / 2));
+  }
+  function convertCritShift3d6(shift) {
+    if (shift <= 0)
+      return 0;
+    if (shift <= 2)
+      return 1;
+    if (shift <= 5)
+      return 3;
+    return Math.round(shift / 2);
+  }
   function rollDice(options) {
     const {
       subtitle,
@@ -2420,19 +2459,31 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       "malus_etats_tests",
       "demander_mod",
       "prm_whisper_mode",
-      "prm_reset_mode_de"
+      "prm_reset_mode_de",
+      "prm_3d6"
     ];
     if (conditionModAttr) {
       attrs.push(conditionModAttr);
     }
     getAttrs(attrs, (values) => {
       const charName = values.character_name || "Personnage";
+      const use3d6 = toBool(values.prm_3d6);
       const baseDice = diceModeOverride ?? (values.mode_de || "1d20");
       const shouldAskMod = askModifier && toBool(values.demander_mod);
       const whisperPrefix = toStr(values.prm_whisper_mode);
       const shouldResetMode = toBool(values.prm_reset_mode_de);
       const modeSuffix = baseDice === "2d20kh1" ? " (D\xE9 bonus)" : baseDice === "2d20kl1" ? " (D\xE9 malus)" : "";
-      const diceWithCrit = `${baseDice}cf<${critFailThreshold}cs>${critThreshold}`;
+      let rollDiceExpr = baseDice;
+      let effectiveCritSuccess = critThreshold;
+      let effectiveCritFail = critFailThreshold;
+      if (use3d6) {
+        rollDiceExpr = baseDice === "2d20kh1" ? "4d6dl1" : baseDice === "2d20kl1" ? "4d6dh1" : "3d6";
+        const successShift = convertCritShift3d6(20 - critThreshold);
+        const failShift = convertCritShift3d6(critFailThreshold - 1);
+        effectiveCritSuccess = 18 - successShift;
+        effectiveCritFail = 3 + failShift;
+      }
+      const diceWithCrit = `${baseDice}cf<${effectiveCritFail}cs>${effectiveCritSuccess}`;
       const blocks = [
         `&{template:coc2}`,
         `{{title=${charName}}}`,
@@ -2444,19 +2495,22 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       if (baseBonus !== null) {
         const terms = [diceWithCrit, `${baseBonus}[${bonusLabel}]`];
         if (applyHealthPenalty) {
-          const healthPenalty = toInt(values.malus_sante);
+          const rawHealth = toInt(values.malus_sante);
+          const healthPenalty = use3d6 ? convertMod3d6(rawHealth) : rawHealth;
           if (healthPenalty !== 0) {
             terms.push(`${healthPenalty}[Sant\xE9]`);
           }
         }
         if (applyConditionPenalty) {
-          const condPenalty = toInt(values.malus_etats_tests);
+          const rawCondState = toInt(values.malus_etats_tests);
+          const condPenalty = use3d6 ? convertMod3d6(rawCondState) : rawCondState;
           if (condPenalty !== 0) {
             terms.push(`${condPenalty}[\xC9tat]`);
           }
         }
         if (conditionModAttr) {
-          const condMod = toInt(values[conditionModAttr]);
+          const rawCondMod = toInt(values[conditionModAttr]);
+          const condMod = use3d6 ? convertMod3d6(rawCondMod) : rawCondMod;
           if (condMod !== 0) {
             terms.push(`(${condMod})[Conditions]`);
           }
@@ -2481,8 +2535,15 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
         const rollData = results.results.roll;
         let isCrit = false;
         if (rollData && Array.isArray(rollData.dice) && rollData.dice.length > 0) {
-          const keptDie = baseDice === "2d20kh1" ? Math.max(...rollData.dice) : baseDice === "2d20kl1" ? Math.min(...rollData.dice) : rollData.dice[0];
-          isCrit = keptDie >= critThreshold;
+          if (use3d6) {
+            const sorted = [...rollData.dice].sort((a, b) => a - b);
+            const keptDice = baseDice === "2d20kh1" ? sorted.slice(1) : baseDice === "2d20kl1" ? sorted.slice(0, 3) : sorted;
+            const diceSum = keptDice.reduce((acc, val) => acc + val, 0);
+            isCrit = diceSum >= effectiveCritSuccess;
+          } else {
+            const keptDie = baseDice === "2d20kh1" ? Math.max(...rollData.dice) : baseDice === "2d20kl1" ? Math.min(...rollData.dice) : rollData.dice[0];
+            isCrit = keptDie >= critThreshold;
+          }
         }
         const computed = {
           roll: isCrit ? 1 : 0
@@ -2596,21 +2657,23 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       "atc_buff",
       "atd_buff",
       "def_buff",
-      "malus_sante"
+      "malus_sante",
+      "prm_3d6"
     ]);
     const str = toInt(values.for);
     const agi = toInt(values.agi);
     const int = toInt(values.int);
     const per = toInt(values.per);
-    const healthPenalty = toInt(values.malus_sante);
-    const initBase = 10 + int + per;
-    const initTotal = initBase + toInt(values.init_buff) + healthPenalty;
+    const healthMalus = toBool(values.prm_3d6) ? convertMod3d6(toInt(values.malus_sante)) : toInt(values.malus_sante);
+    const baseVal = toBool(values.prm_3d6) ? 8 : 10;
+    const initBase = baseVal + int + per;
+    const initTotal = initBase + toInt(values.init_buff) + healthMalus;
     const atcBase = str;
-    const atcTotal = atcBase + toInt(values.atc_buff) + healthPenalty;
+    const atcTotal = atcBase + toInt(values.atc_buff) + healthMalus;
     const atdBase = agi;
-    const atdTotal = atdBase + toInt(values.atd_buff) + healthPenalty;
-    const defBase = 10 + agi + per;
-    const defTotal = defBase + toInt(values.def_buff) + healthPenalty;
+    const atdTotal = atdBase + toInt(values.atd_buff) + healthMalus;
+    const defBase = baseVal + agi + per;
+    const defTotal = defBase + toInt(values.def_buff) + healthMalus;
     setAttrs({
       init_base: initBase,
       init: initTotal,
@@ -2633,7 +2696,8 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       "atc_buff",
       "atd_buff",
       "def_buff",
-      "malus_sante"
+      "malus_sante",
+      "prm_3d6"
     ]),
     () => {
       void updateCombatStats();
@@ -2742,6 +2806,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       "atd",
       "bdm",
       "manoeuvre_active",
+      "prm_3d6",
       "prm_reset_manoeuvre"
     ]);
     const weaponName = toStr(values[nameAttr], "Attaque");
@@ -2758,11 +2823,13 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     const hasManeuver = maneuver.key !== "none";
     let baseBonus = null;
     let bonusLabel = "Attaque";
+    const rawPenalty = hasManeuver ? maneuver.attackPenalty : 0;
+    const attackPenalty = toBool(values.prm_3d6) ? convertMod3d6(rawPenalty) : rawPenalty;
     if (attackType === "atc") {
-      baseBonus = toInt(values.atc) + atkMisc + maneuver.attackPenalty;
+      baseBonus = toInt(values.atc) + atkMisc + attackPenalty;
       bonusLabel = hasManeuver ? "ATC+Man\u0153uvre" : "ATC";
     } else if (attackType === "atd") {
-      baseBonus = toInt(values.atd) + atkMisc + maneuver.attackPenalty;
+      baseBonus = toInt(values.atd) + atkMisc + attackPenalty;
       bonusLabel = hasManeuver ? "ATD+Man\u0153uvre" : "ATD";
     }
     const rawMode = toStr(values[modeAttr]);
@@ -3012,6 +3079,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     const voieRankAttrs = VOIES_INDICES.map((v) => `rang_voie_${v}`);
     const caracKeys = CARACTERISTIQUES.map((c) => c.key);
     const values = await getAttrsAsync2([
+      "prm_3d6",
       nameAttr,
       caracAttr,
       modeAttr,
@@ -3021,6 +3089,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       ...voieRankAttrs,
       ...caracKeys
     ]);
+    const use3d6 = toBool(values.prm_3d6);
     const rollName = toStr(values[nameAttr], "Capacit\xE9");
     const selectedCarac = toStr(values[caracAttr], "none");
     const rawMode = toStr(values[modeAttr]);
@@ -3037,6 +3106,9 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     VOIES_INDICES.forEach((v) => {
       const isChecked = toBool(values[rptAttr(section, `roll-voie-${v}`, rowId)]);
       if (isChecked) {
+        let ranksMod = toInt(values[`rang_voie_${v}`], 0);
+        if (use3d6)
+          ranksMod = ranksMod === 0 ? 0 : Math.ceil(ranksMod / 2);
         totalBonus += toInt(values[`rang_voie_${v}`], 0);
         labelParts.push(`V${v}`);
       }
@@ -3375,7 +3447,8 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       "rang_voie_5",
       "rang_voie_6",
       "mod_conditions_man",
-      "mod_conditions_man_defav"
+      "mod_conditions_man_defav",
+      "prm_3d6"
     ];
     const values = await getAttrsAsync2([...rowAttrs, ...charAttrs]);
     const vehName = toStr(values[rptAttr("vehicules", "veh-nom", rowId)], "V\xE9hicule");
@@ -3386,7 +3459,8 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     const voieRank = voieKey !== "none" ? toInt(values[`rang_voie_${voieKey}`]) : 0;
     const str = toInt(values[rptAttr("vehicules", "veh-str", rowId)]);
     const strMax = toInt(values[rptAttr("vehicules", "veh-strmax", rowId)]);
-    const structurePenalty = strMax > 0 && str >= Math.ceil(strMax / 2) ? -5 : 0;
+    const rawPenalty = strMax > 0 && str >= Math.ceil(strMax / 2) ? -5 : 0;
+    const structurePenalty = toBool(values.prm_3d6) ? convertMod3d6(rawPenalty) : rawPenalty;
     const defav = toInt(values.mod_conditions_man_defav);
     const wantedBraved = (toBool(values[rptAttr("vehicules", "veh-brave-1", rowId)]) ? 1 : 0) + (toBool(values[rptAttr("vehicules", "veh-brave-2", rowId)]) ? 1 : 0);
     const bravedCount = Math.min(defav, wantedBraved);
@@ -3394,7 +3468,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     const rawCondMod = toInt(values.mod_conditions_man);
     const remainingDefav = Math.max(0, defav - bravedCount);
     const effectiveCondMod = defav > 0 ? CONDITIONS_SCORE_TO_MOD[-remainingDefav] ?? 0 : rawCondMod;
-    const braveCompensation = effectiveCondMod - rawCondMod;
+    const braveCompensation = toBool(values.prm_3d6) ? convertMod3d6(effectiveCondMod) - convertMod3d6(rawCondMod) : effectiveCondMod - rawCondMod;
     const perilShift = clickedBtn === "veh-peril1-btn" ? 2 : clickedBtn === "veh-peril2-btn" ? 5 : 0;
     const critFailThreshold = 1 + braveShift + perilShift;
     const critThreshold = Math.max(2, 20 - perilShift);

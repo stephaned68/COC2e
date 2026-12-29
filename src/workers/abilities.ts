@@ -134,6 +134,7 @@ on(clickedEvent(['roll-btn'], 'rolls') as string, async (eventInfo) => {
   const caracKeys = CARACTERISTIQUES.map((c) => c.key);
 
   const values = await getAttrsAsync([
+    'prm_3d6',
     nameAttr,
     caracAttr,
     modeAttr,
@@ -144,6 +145,7 @@ on(clickedEvent(['roll-btn'], 'rolls') as string, async (eventInfo) => {
     ...caracKeys,
   ]);
 
+  const use3d6 = toBool(values.prm_3d6);
   const rollName = toStr(values[nameAttr], 'Capacité');
   const selectedCarac = toStr(values[caracAttr], 'none') as CaracteristiqueKey | 'none';
   const rawMode = toStr(values[modeAttr]);
@@ -167,8 +169,11 @@ on(clickedEvent(['roll-btn'], 'rolls') as string, async (eventInfo) => {
   VOIES_INDICES.forEach((v) => {
     const isChecked = toBool(values[rptAttr(section, `roll-voie-${v}`, rowId)]);
     if (isChecked) {
-      totalBonus += toInt(values[`rang_voie_${v}`], 0);
-      labelParts.push(`V${v}`);
+      let ranksMod = toInt(values[`rang_voie_${v}`], 0);
+      if (use3d6)
+        ranksMod = ranksMod === 0 ? 0 : Math.ceil(ranksMod / 2);
+      totalBonus += ranksMod;
+      labelParts.push(`V${v} (+${ranksMod})`);
     }
   });
 
