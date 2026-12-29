@@ -101,6 +101,7 @@ export interface COC2StaticAttributes extends COC2CaracAttributes {
 
   mod_conditions_att: Roll20Number;
   mod_conditions_man: Roll20Number;
+  mod_conditions_man_defav: Roll20Number;
 
   bdm: Roll20Number;
   

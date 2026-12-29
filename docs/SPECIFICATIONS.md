@@ -14,7 +14,9 @@
 
 ## 2. Conventions Roll20 & TypeScript
 - **Spans dynamiques :** `<span name="attr_xxx"></span>` toujours **vides** à l'intérieur. Signe `+` visuel géré en CSS via `.signed-val:not([value="0"]):not([value^="0"]):not([value^="-"]) + span::before { content: "+"; }`.
-- **Sections répétables & Typage (`coc2e.d.ts`) :** Attributs et boutons nommés avec des tirets (`-`) et jamais d'underscores (`_`), ex. `arme-nom`, `arme-btn`, `arme-action`, `av-nom`, `av-cout`, `av-effet` (sauf `repeating_<section>`).
+- **Sections répétables & Typage (`coc2e.d.ts`) :** Attributs et boutons nommés avec des tirets (`-`) et jamais d'underscores (`_`), ex. `arme-nom`, `arme-btn`, `arme-action`, `av-nom`, `av-cout`, `av-effet`, `veh-nom`, `veh-stat`, `veh-manoeuvre-btn` (sauf `repeating_<section>`). Attributs numériques globaux typés en `Roll20Number` (ex. `mod_conditions_att`, `mod_conditions_man`, `mod_conditions_man_defav`).
+- **Cases à cocher exclusives :** Deux `<input type="checkbox">` portant le même `name="attr_..."` avec des `value` distinctes (`2d20kh1` / `2d20kl1`) s'excluent mutuellement nativement dans Roll20 sans worker dédié.
+- **Inputs cachés pilotant le CSS hors section répétable :** Les `<input type="hidden" value="...">` liés à des attributs globaux doivent être placés **en dehors** des `<fieldset class="repeating_...">` (ciblés via `~ .repcontainer`) afin que Roll20 mette à jour leur attribut DOM `value`.
 - **Syntaxe Dice Roller Roll20 :**
   - Seuils critiques et d'échec : **`cs>`** et **`cf<`** (qui signifient *supérieur ou égal* et *inférieur ou égal* dans la syntaxe Roll20).
   - Modificateurs potentiellement négatifs ajoutés après `+` : toujours encapsulés entre parenthèses, ex. `(${condMod})[Conditions]`, pour éviter les erreurs de parsing du dice roller.
@@ -23,21 +25,21 @@
 - **Workers & Helpers (`src/workers/utils/`) :**
   - Code et commentaires en anglais ; enregistrement direct des listeners `on(...)` au niveau racine des modules importés par `src/workers/index.ts`.
   - Utilisation systématique des helpers centralisés :
-    - `async.ts` : `getAttrsAsync`, `getSectionIDsAsync`, `getSectionIDsOrderedAsync` (préservation de `activeCharacterId`).
+    - `async.ts` : `getAttrsAsync`, `getSectionIDsAsync`, `getSectionIDsOrderedAsync`, `getRepeatingRowsAsync` (préservation de `activeCharacterId`).
     - `cast.ts` : `toInt`, `toNum`, `toBool`, `toStr`.
     - `chat.ts` : `sendChatCmd`, `sendChatCmdAsync`, `ask`, `askAsync`.
-    - `events.ts` : `eventList`, `changeEvent`, `clickedEvent`, `repeatEvents`.
-    - `repeat.ts` : `rptAttr`, `rptParse`, `getRepeatingRowsAsync`, `getSectionIDsOrdered`.
+    - `events.ts` : `eventList`, `changeEvent`, `clickedEvent` (retourne `string | string[]`), `repeatEvents`.
+    - `repeat.ts` : `rptAttr`, `rptParse`, `getSectionIDsOrdered`, `removeRepeatingAll`.
     - `text.ts` : `inLineRolls` (sur toutes les descriptions envoyées au chat), `normalize`, `contains`, `toKebabCase`, `capitalize`.
-- **Moteur de jets (`src/workers/rolls.ts`) :** Fonction centralisée `rollDice(options: RollOptions)` gérant `mode_de`, `malus_sante`, `malus_etats_tests`, `conditionModAttr` (`mod_conditions_att` / `mod_conditions_man`), `demander_mod`, `prm_whisper_mode`, `prm_reset_mode_de`, critiques et dégâts.
+- **Moteur de jets (`src/workers/rolls.ts`) :** Fonction centralisée `rollDice(options: RollOptions)` gérant `mode_de`, `malus_sante`, `malus_etats_tests`, `conditionModAttr` (`mod_conditions_att` / `mod_conditions_man`), `demander_mod`, `prm_whisper_mode`, `prm_reset_mode_de`, seuils critiques (`critThreshold` / `critFailThreshold`) et dégâts.
 
 ## 3. Composants transverses & Règles Métiers COC 2e
 - **Header (`Header.astro`) :** 3 colonnes — Logo (`logo_coc.webp`), Token (`character_token`), État-civil (Nom, Profil, Âge, Genre libre, Taille, Poids). Pas de niveau ni de Points de Chance.
 - **Barre de jet globale (`DiceModeSelector.astro`) :** `mode_de` (`2d20kl1`, `1d20`, `2d20kh1`) + interrupteur `demander_mod` (`?{Modificateur|0}`).
-- **Modificateur de Conditions (`ConditionsModifier.astro`, `conditions.ts`) :**
+- **Modificateur de Conditions (`ConditionsModifier.astro`, `conditions.ts`, `CONDITIONS_SCORE_TO_MOD` dans `coc2e.ts`) :**
   - Composant réutilisable prenant `attrName` en prop (`mod_conditions_att`, `mod_conditions_man`, etc.).
   - 3 coches favorables (`+`) et 3 défavorables (`-`) s'annulant mutuellement 1 pour 1.
-  - Table de conversion du solde : `±1 → ±2`, `±2 → ±5`, `±3 → ±10` (`0 → 0`).
+  - Table de conversion du solde : `±1 → ±2`, `±2 → ±5`, `±3 → ±10` (`0 → 0`). Met également à jour `<attrName>_defav` (nombre net de conditions défavorables de `0` à `3`).
 - **Onglet 1 — Caractéristiques (`TabCaracteristiques.astro`, `stats.ts`, `combat.ts`, `health.ts`, `traits.ts`) :**
   - **7 Caractéristiques (`StatsGrid.astro`) :** `for`, `agi`, `con`, `per`, `int`, `vol`, `cha` (`Base` + `Buff` = `Total`, tooltip dynamique `xxx_buff_list` sur les buffs). Clic sur une carac : propose une *Roll Query* listant le test sec + les `repeating_rolls` liés à cette carac via `%{Nom|...}`.
   - **Combat & Défense :**
@@ -56,9 +58,15 @@
     1. *Jets de capacités (`repeating_rolls`)* : d20 (supprimé si carac = `-`), carac + `+`/`-` empilés, cases `V1..V6` (`rang_voie_N`), bonus libre, description dépliable.
     2. *Buffs (`repeating_buffs`)* : Actif, Nom, Cible, Valeur (`+X` ou `[attr]`), pipeline `repeating_buffs` -> `xxx_buff_list` -> `xxx_buff`.
     3. *Import PDF* : Parseur nettoyant les césures, glyphes `\uFFFD`, préfixes « Voie de/du/des » et l'équipement de départ.
-- **Onglet 3 — Équipement (`TabEquipement.astro`, `gear.ts`) :**
+- **Onglet 3 — Équipement (`TabEquipement.astro`, `gear.ts`, `vehicles.ts`) :**
   - `repeating_equipement` : Qté, Nom, Porté (`eq-porte`, exclusion mutuelle automatique pour les protections avec `rd:`), ligne dépliable Notes + Propriétés (`clé: valeur` par ligne : `rd:`, `malus:`, `dm:`, `portee:`). Calcul de `rd_totale` et `equipement_malus`.
-  - `repeating_vehicules` : Section véhicules (utilise `mod_conditions_man` via `ConditionsModifier`).
+  - `repeating_vehicules` :
+    - Barre globale `<ConditionsModifier attrName="mod_conditions_man" />` au-dessus de la section.
+    - Chaque entrée affiche sur 4 lignes (sans engrenage) :
+      1. `veh-nom` (Nom / Type).
+      2. `veh-desc` (textarea 1 ligne s'agrandissant au focus).
+      3. Grille `1fr 1fr 2fr 1fr` (labels au-dessus des champs) : `veh-tai` (1–9), `veh-vit` (1–9), `veh-str` / `veh-strmax` (0–30 ; malus `-5` aux manœuvres dès que `veh-str >= Math.ceil(veh-strmax / 2)`), `veh-rd`.
+      4. Ligne de manœuvre : contrôles à gauche (`veh-stat` `agi`/`for`, `veh-mode` `+`/`-`, `veh-voie` `1..6` ou `none`), puis à droite : 2 cases à cocher **Braver** (`veh-brave-1`, `veh-brave-2`, activées uniquement selon `mod_conditions_man_defav` — annulent le malus de condition sur le jet via `CONDITIONS_SCORE_TO_MOD` et augmentent le seuil d'échec critique de `+2` pour 1 condition bravée ou `+5` pour 2 conditions bravées) et 3 boutons gérés par un worker unifié : `veh-manoeuvre-btn` (standard), `veh-peril1-btn` (manœuvre périlleuse : `+2` aux seuils d'échec critique et de réussite critique), `veh-peril2-btn` (manœuvre très périlleuse : `+5` aux deux seuils critiques).
 - **Onglet 4 — Paramètres (`TabParametres.astro`, `settings.ts`) :**
   - Sous-onglet *Paramètres* : `prm_whisper_mode`, `prm_reset_mode_de`, `prm_reset_manoeuvre`, `prm_echelle_nom`.
   - Sous-onglet *Version* : `CHANGELOG` + routine de migration automatique au `sheet:opened` comparant `version` et `version_fiche`.

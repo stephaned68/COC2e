@@ -65,6 +65,16 @@ export const MODES_DE = [
 
 export type ModeDeValue = (typeof MODES_DE)[number]['value'];
 
+export const CONDITIONS_SCORE_TO_MOD: Record<number, number> = {
+  [-3]: -10,
+  [-2]: -5,
+  [-1]: -2,
+  0: 0,
+  1: 2,
+  2: 5,
+  3: 10,
+};
+
 /** Cibles autorisées pour les buffs temporaires */
 export const BUFF_TARGETS = [
   { key: 'for', label: 'Force (FOR)' },

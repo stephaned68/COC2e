@@ -1,16 +1,7 @@
+import { CONDITIONS_SCORE_TO_MOD } from '../data/coc2e';
 import { changeEvent, getAttrsAsync, toInt } from './utils';
 
 const CONDITION_TARGETS = ['mod_conditions_att', 'mod_conditions_man'] as const;
-
-const SCORE_TO_MOD: Record<number, number> = {
-  [-3]: -10,
-  [-2]: -5,
-  [-1]: -2,
-  0: 0,
-  1: 2,
-  2: 5,
-  3: 10,
-};
 
 for (const targetAttr of CONDITION_TARGETS) {
   const base = targetAttr.replace(/_/g, '-');
@@ -25,8 +16,12 @@ for (const targetAttr of CONDITION_TARGETS) {
     const defCount = defAttrs.reduce((sum, attr) => sum + toInt(attrs[attr]), 0);
 
     const balance = Math.max(-3, Math.min(3, favCount - defCount));
-    const modifier = SCORE_TO_MOD[balance] ?? 0;
+    const modifier = CONDITIONS_SCORE_TO_MOD[balance] ?? 0;
+    const defav = balance < 0 ? Math.abs(balance) : 0;
 
-    setAttrs({ [targetAttr]: modifier });
+    setAttrs({ 
+      [targetAttr]: modifier,
+      [`${targetAttr}_defav`]: defav
+    });
   });
 }

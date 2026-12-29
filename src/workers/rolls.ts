@@ -22,6 +22,8 @@ export interface RollOptions {
   conditionModAttr?: 'mod_conditions_att' | 'mod_conditions_man';
   /** Critical success threshold on d20 (default: 20 -> cs>20) */
   critThreshold?: number;
+  /** Critical failure threshold on d20 (default: 1 -> cf<1) */
+  critFailThreshold?: number;
   /** Base damage formula (e.g., "1d8+2") */
   damage?: string;
   /** Bonus damage added automatically on a critical hit (e.g., 8 for 1d8) */
@@ -49,6 +51,7 @@ export function rollDice(options: RollOptions): void {
     applyConditionPenalty = true,
     conditionModAttr, 
     critThreshold = 20,
+    critFailThreshold = 1,
     damage,
     critDamageBonus = 0,
     specialText,
@@ -85,7 +88,7 @@ export function rollDice(options: RollOptions): void {
           : '';
 
     // Apply Roll20 critical fail (1) and critical success threshold (cs>X)
-    const diceWithCrit = `${baseDice}cf1cs>${critThreshold}`;
+    const diceWithCrit = `${baseDice}cf<${critFailThreshold}cs>${critThreshold}`;
 
     const blocks: string[] = [
       `&{template:coc2}`,

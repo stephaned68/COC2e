@@ -1,4 +1,4 @@
-import type { ModeDeValue } from '../data/coc2e';
+import { CONDITIONS_SCORE_TO_MOD, type ModeDeValue } from '../data/coc2e';
 import { rollDice } from './rolls';
 import {
   changeEvent,
@@ -6,6 +6,7 @@ import {
   getAttrsAsync,
   rptAttr,
   rptParse,
+  toBool,
   toInt,
   toStr,
 } from './utils';
@@ -26,9 +27,31 @@ on(changeEvent(['veh-str', 'veh-strmax'], 'vehicules'), async (eventInfo) => {
   setAttrs({ [rptAttr('vehicules', 'veh-str-damaged', rowId)]: isDamaged });
 });
 
+// Automatically uncheck brave checkboxes if net unfavorable conditions drop below required count
+on(changeEvent(['mod_conditions_man_defav']), async (eventInfo) => {
+  const netDefav = toInt(eventInfo.newValue);
+  if (netDefav >= 2) return;
+
+  // Clear invalid brave boxes across rows if needed
+  getSectionIDs('vehicules', (ids) => {
+    const updates: Record<string, number> = {};
+    for (const id of ids) {
+      if (netDefav < 1) updates[rptAttr('vehicules', 'veh-brave-1', id)] = 0;
+      if (netDefav < 2) updates[rptAttr('vehicules', 'veh-brave-2', id)] = 0;
+    }
+    if (Object.keys(updates).length > 0) {
+      setAttrs(updates);
+    }
+  });
+});
+
 // Vehicle maneuver roll
-on(clickedEvent(['veh-manoeuvre-btn'], 'vehicules') as string, async (eventInfo) => {
-  const { rowId } = rptParse(eventInfo.sourceAttribute);
+on(clickedEvent([
+  'veh-manoeuvre-btn',
+  'veh-peril1-btn',
+  'veh-peril2-btn'
+], 'vehicules') as string, async (eventInfo) => {
+  const { rowId, attribute: clickedBtn } = rptParse(eventInfo.sourceAttribute);
   if (!rowId) return;
 
   const rowAttrs = [
@@ -38,6 +61,8 @@ on(clickedEvent(['veh-manoeuvre-btn'], 'vehicules') as string, async (eventInfo)
     rptAttr('vehicules', 'veh-voie', rowId),
     rptAttr('vehicules', 'veh-str', rowId),
     rptAttr('vehicules', 'veh-strmax', rowId),
+    rptAttr('vehicules', 'veh-brave-1', rowId),
+    rptAttr('vehicules', 'veh-brave-2', rowId),
   ];
 
   const charAttrs = [
@@ -49,6 +74,8 @@ on(clickedEvent(['veh-manoeuvre-btn'], 'vehicules') as string, async (eventInfo)
     'rang_voie_4',
     'rang_voie_5',
     'rang_voie_6',
+    'mod_conditions_man',
+    'mod_conditions_man_defav',
   ];
 
   const values = await getAttrsAsync([...rowAttrs, ...charAttrs]);
@@ -65,20 +92,51 @@ on(clickedEvent(['veh-manoeuvre-btn'], 'vehicules') as string, async (eventInfo)
   const strMax = toInt(values[rptAttr('vehicules', 'veh-strmax', rowId)]);
   const structurePenalty = strMax > 0 && str >= Math.ceil(strMax / 2) ? -5 : 0;
 
-  const totalBonus = statVal + voieRank + structurePenalty;
-  const bonusParts = [`${statLabel}`];
-  if (voieRank !== 0) bonusParts.push(`Voie ${voieKey}`);
-  if (structurePenalty !== 0) bonusParts.push(`Structure ${structurePenalty}`);
+  const defav = toInt(values.mod_conditions_man_defav);
+  const wantedBraved =
+    (toBool(values[rptAttr('vehicules', 'veh-brave-1', rowId)]) ? 1 : 0) +
+    (toBool(values[rptAttr('vehicules', 'veh-brave-2', rowId)]) ? 1 : 0);
+  const bravedCount = Math.min(defav, wantedBraved);
+  const braveShift = bravedCount === 1 ? 2 : bravedCount >= 2 ? 5 : 0;
+
+  const rawCondMod = toInt(values.mod_conditions_man);
+  const remainingDefav = Math.max(0, defav - bravedCount);
+  const effectiveCondMod = defav > 0 ? (CONDITIONS_SCORE_TO_MOD[-remainingDefav] ?? 0) : rawCondMod;
+  const braveCompensation = effectiveCondMod - rawCondMod;
+
+  const perilShift =
+      clickedBtn === 'veh-peril1-btn' ? 2 : clickedBtn === 'veh-peril2-btn' ? 5 : 0;
+
+  const critFailThreshold = 1 + braveShift + perilShift;
+  const critThreshold = Math.max(2, 20 - perilShift);
+
+  const totalBonus = statVal + voieRank + structurePenalty + braveCompensation;
+  const bonusParts = [statLabel];
+  if (voieRank !== 0)
+    bonusParts.push(`Voie ${voieKey}`);
+  if (structurePenalty !== 0)
+    bonusParts.push(`Structure ${structurePenalty}`);
+  if (bravedCount > 0)
+    bonusParts.push(`Bravé ×${bravedCount}`);
+
+  const subtitleSuffix =
+    clickedBtn === 'veh-peril1-btn'
+      ? ' (Périlleuse)'
+      : clickedBtn === 'veh-peril2-btn'
+        ? ' (Très périlleuse)'
+        : '';  
 
   const localMode = toStr(values[rptAttr('vehicules', 'veh-mode', rowId)]) as ModeDeValue | '';
   const diceModeOverride =
     localMode === '2d20kh1' || localMode === '2d20kl1' ? localMode : undefined;
 
   rollDice({
-    subtitle: `Manœuvre — ${vehName}`,
+    subtitle: `Manœuvre${subtitleSuffix} — ${vehName}`,
     baseBonus: totalBonus,
     bonusLabel: bonusParts.join(' + '),
     diceModeOverride,
     conditionModAttr: 'mod_conditions_man',
+    critThreshold,
+    critFailThreshold,
   });
 });

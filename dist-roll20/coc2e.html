@@ -1661,7 +1661,9 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
   </div>
 </div>
     </div>
-  
+    
+    <input type="hidden" class="veh-defav-tracker" name="attr_mod_conditions_man_defav" value="0">
+            
     <fieldset class="repeating_vehicules">
       <div class="veh-item">
         
@@ -1673,79 +1675,120 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
         <div class="veh-row-desc">
           <textarea name="attr_veh-desc" rows="1" placeholder="Description, &#xe9;quipement embarqu&#xe9;, particularit&#xe9;s..." class="veh-desc-textarea"></textarea>
         </div>
-  
+
         
-        <div class="veh-stats-row">
-          <div class="veh-stat-box" title="Taille du v&#xe9;hicule (1 &#xe0; 9)">
-            <span class="veh-stat-label">TAI</span>
-            <input type="number" name="attr_veh-tai" value="1" min="1" max="9" class="veh-num-sm">
+        <div class="veh-stats-grid">
+          
+          <div class="veh-stat-col" title="Taille du v&#xe9;hicule (1 &#xe0; 9)">
+            <span class="veh-stat-header">TAI</span>
+            <div class="veh-stat-cell">
+              <input type="number" name="attr_veh-tai" value="1" min="1" max="9" class="veh-num-input">
+            </div>
           </div>
-  
-          <div class="veh-stat-box" title="Vitesse du v&#xe9;hicule (1 &#xe0; 9)">
-            <span class="veh-stat-label">VIT</span>
-            <input type="number" name="attr_veh-vit" value="1" min="1" max="9" class="veh-num-sm">
+
+          
+          <div class="veh-stat-col" title="Vitesse du v&#xe9;hicule (1 &#xe0; 9)">
+            <span class="veh-stat-header">VIT</span>
+            <div class="veh-stat-cell">
+              <input type="number" name="attr_veh-vit" value="1" min="1" max="9" class="veh-num-input">
+            </div>
           </div>
-  
-          <div class="veh-stat-box veh-str-box" title="D&#xe9;g&#xe2;ts de structure / Structure maximale (malus -5 aux man&#x153;uvres &#xe0; partir de la moiti&#xe9;)">
-            <span class="veh-stat-label">Structure</span>
-            <input type="number" name="attr_veh-str" value="0" min="0" max="30" class="veh-num-sm">
-            <span class="veh-sep">/</span>
-            <input type="number" name="attr_veh-strmax" value="10" min="0" max="30" class="veh-num-sm">
-            <input type="hidden" class="veh-str-damaged" name="attr_veh-str-damaged" value="0">
-            <span class="veh-str-malus-badge" title="Structure endommag&#xe9;e (&#x2265; 50 %) : -5 aux man&#x153;uvres">-5 Man.</span>
+
+          
+          <div class="veh-stat-col" title="D&#xe9;g&#xe2;ts de structure / Structure maximale (malus -5 aux man&#x153;uvres &#xe0; partir de la moiti&#xe9;)">
+            <span class="veh-stat-header">Structure</span>
+            <div class="veh-stat-cell veh-str-cell">
+              <input type="number" name="attr_veh-str" value="0" min="0" max="30" class="veh-num-input">
+              <span class="veh-sep">/</span>
+              <input type="number" name="attr_veh-strmax" value="10" min="0" max="30" class="veh-num-input">
+              <input type="hidden" class="veh-str-damaged" name="attr_veh-str-damaged" value="0">
+              <span class="veh-str-malus-badge" title="Structure endommag&#xe9;e (&#x2265; 50 %) : -5 aux man&#x153;uvres">-5</span>
+            </div>
           </div>
-  
-          <div class="veh-stat-box" title="Blindage / R&#xe9;duction de Dommages (RD)">
-            <span class="veh-stat-label">RD</span>
-            <input type="number" name="attr_veh-rd" value="0" min="0" class="veh-num-sm">
+
+          
+          <div class="veh-stat-col" title="Blindage / R&#xe9;duction de Dommages (RD)">
+            <span class="veh-stat-header">RD</span>
+            <div class="veh-stat-cell">
+              <input type="number" name="attr_veh-rd" value="0" min="0" class="veh-num-input">
+            </div>
           </div>
         </div>
   
         
         <div class="veh-maneuver-row">
-          <button type="action" name="act_veh-manoeuvre-btn" class="cbt-btn veh-roll-btn" title="Effectuer un jet de man&#x153;uvre avec ce v&#xe9;hicule">
-            <span class="d20-icon">0</span>
-            <span>Man&#x153;uvre</span>
-          </button>
-  
-          <div class="veh-control-group" title="Caract&#xe9;ristique utilis&#xe9;e pour piloter ce v&#xe9;hicule">
-            <span class="veh-ctrl-label">Carac. :</span>
-            <select name="attr_veh-stat" class="veh-select">
-              <option value="agi" selected>AGI</option>
-              <option value="for">FOR</option>
-            </select>
-          </div>
-  
-          <div class="veh-control-group" title="D&#xe9; bonus (+), Normal (aucun) ou D&#xe9; malus (-)">
-            <div class="die-mode-checks">
-              <label class="mode-check-label" title="D&#xe9; bonus (2d20kh1)">
-                <input type="checkbox" name="attr_veh-mode" value="2d20kh1">
-                <span class="mode-check-btn mode-plus">
-                  <span class="material-icons">add</span>
-                </span>
-              </label>
-              <label class="mode-check-label" title="D&#xe9; malus (2d20kl1)">
-                <input type="checkbox" name="attr_veh-mode" value="2d20kl1">
-                <span class="mode-check-btn mode-minus">
-                  <span class="material-icons">remove</span>
-                </span>
-              </label>
+          
+          <div class="veh-controls-left">
+            <div class="veh-control-group" title="Caract&#xe9;ristique utilis&#xe9;e pour piloter ce v&#xe9;hicule">
+              <span class="veh-ctrl-label">Carac. :</span>
+              <select name="attr_veh-stat" class="veh-select">
+                <option value="agi" selected>AGI</option>
+                <option value="for">FOR</option>
+              </select>
+            </div>
+
+            <div class="veh-control-group" title="D&#xe9; bonus (+), Normal (aucun) ou D&#xe9; malus (-)">
+              <div class="die-mode-checks">
+                <label class="mode-check-label" title="D&#xe9; bonus (2d20kh1)">
+                  <input type="checkbox" name="attr_veh-mode" value="2d20kh1">
+                  <span class="mode-check-btn mode-plus">
+                    <span class="material-icons">add</span>
+                  </span>
+                </label>
+                <label class="mode-check-label" title="D&#xe9; malus (2d20kl1)">
+                  <input type="checkbox" name="attr_veh-mode" value="2d20kl1">
+                  <span class="mode-check-btn mode-minus">
+                    <span class="material-icons">remove</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="veh-control-group" title="Voie dont le rang s'ajoute aux jets de man&#x153;uvre">
+              <span class="veh-ctrl-label">Voie :</span>
+              <select name="attr_veh-voie" class="veh-select veh-voie-select">
+                <option value="none" selected>Aucune</option>
+                <option value="1">Voie 1</option>
+                <option value="2">Voie 2</option>
+                <option value="3">Voie 3</option>
+                <option value="4">Voie 4</option>
+                <option value="5">Voie 5</option>
+                <option value="6">Voie 6</option>
+              </select>
             </div>
           </div>
-  
-          <div class="veh-control-group" title="Voie dont le rang s'ajoute aux jets de man&#x153;uvre">
-            <span class="veh-ctrl-label">Voie :</span>
-            <select name="attr_veh-voie" class="veh-select veh-voie-select">
-              <option value="none" selected>Aucune</option>
-              <option value="1">Voie 1</option>
-              <option value="2">Voie 2</option>
-              <option value="3">Voie 3</option>
-              <option value="4">Voie 4</option>
-              <option value="5">Voie 5</option>
-              <option value="6">Voie 6</option>
-            </select>
+
+          
+          <div class="veh-actions-right">
+            <div class="veh-brave-group" title="Braver une condition d&#xe9;favorable (annule son malus mais augmente l'&#xe9;chec critique de +2 par condition brav&#xe9;e)">
+              <span class="veh-ctrl-label">Braver :</span>
+              <label class="veh-brave-pip brave-1" title="Braver 1 condition d&#xe9;favorable (&#xe9;chec critique 1-3)">
+                <input type="checkbox" name="attr_veh-brave-1" value="1">
+                <span>1</span>
+              </label>
+              <label class="veh-brave-pip brave-2" title="Braver 2 conditions d&#xe9;favorables (&#xe9;chec critique 1-5)">
+                <input type="checkbox" name="attr_veh-brave-2" value="1">
+                <span>2</span>
+              </label>
+            </div>
+
+            <button type="action" name="act_veh-manoeuvre-btn" class="cbt-btn veh-roll-btn" title="Jet de man&#x153;uvre standard">
+              <span class="d20-icon">0</span>
+              <span>Man&#x153;uvre</span>
+            </button>
+
+            <button type="action" name="act_veh-peril1-btn" class="cbt-btn veh-peril-btn" title="Man&#x153;uvre p&#xe9;rilleuse (1 cran) : &#xe9;chec critique et r&#xe9;ussite critique augment&#xe9;s de +2">
+              <span class="d20-icon">0</span>
+              <span class="peril-badge">+2</span>
+            </button>
+
+            <button type="action" name="act_veh-peril2-btn" class="cbt-btn veh-peril-btn" title="Man&#x153;uvre tr&#xe8;s p&#xe9;rilleuse (2 crans) : &#xe9;chec critique et r&#xe9;ussite critique augment&#xe9;s de +5">
+              <span class="d20-icon">0</span>
+              <span class="peril-badge">+5</span>
+            </button>
           </div>
         </div>
+
       </div>
     </fieldset>
   </div>
@@ -1919,6 +1962,15 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
   var CARACS_PHYSIQUES = ["for", "agi", "con", "per"];
   var VOIES_INDICES = [1, 2, 3, 4, 5, 6];
   var RANGS_INDICES = [1, 2, 3, 4, 5];
+  var CONDITIONS_SCORE_TO_MOD = {
+    [-3]: -10,
+    [-2]: -5,
+    [-1]: -2,
+    0: 0,
+    1: 2,
+    2: 5,
+    3: 10
+  };
   var BUFF_TARGETS = [
     { key: "for", label: "Force (FOR)" },
     { key: "agi", label: "Agilit\xE9 (AGI)" },
@@ -2354,6 +2406,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       applyConditionPenalty = true,
       conditionModAttr,
       critThreshold = 20,
+      critFailThreshold = 1,
       damage,
       critDamageBonus = 0,
       specialText,
@@ -2379,7 +2432,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       const whisperPrefix = toStr(values.prm_whisper_mode);
       const shouldResetMode = toBool(values.prm_reset_mode_de);
       const modeSuffix = baseDice === "2d20kh1" ? " (D\xE9 bonus)" : baseDice === "2d20kl1" ? " (D\xE9 malus)" : "";
-      const diceWithCrit = `${baseDice}cf1cs>${critThreshold}`;
+      const diceWithCrit = `${baseDice}cf<${critFailThreshold}cs>${critThreshold}`;
       const blocks = [
         `&{template:coc2}`,
         `{{title=${charName}}}`,
@@ -2490,15 +2543,6 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
 
   // src/workers/conditions.ts
   var CONDITION_TARGETS = ["mod_conditions_att", "mod_conditions_man"];
-  var SCORE_TO_MOD = {
-    [-3]: -10,
-    [-2]: -5,
-    [-1]: -2,
-    0: 0,
-    1: 2,
-    2: 5,
-    3: 10
-  };
   for (const targetAttr of CONDITION_TARGETS) {
     const base = targetAttr.replace(/_/g, "-");
     const favAttrs = [`${base}-fav-1`, `${base}-fav-2`, `${base}-fav-3`];
@@ -2509,8 +2553,12 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       const favCount = favAttrs.reduce((sum, attr) => sum + toInt(attrs[attr]), 0);
       const defCount = defAttrs.reduce((sum, attr) => sum + toInt(attrs[attr]), 0);
       const balance = Math.max(-3, Math.min(3, favCount - defCount));
-      const modifier = SCORE_TO_MOD[balance] ?? 0;
-      setAttrs({ [targetAttr]: modifier });
+      const modifier = CONDITIONS_SCORE_TO_MOD[balance] ?? 0;
+      const defav = balance < 0 ? Math.abs(balance) : 0;
+      setAttrs({
+        [targetAttr]: modifier,
+        [`${targetAttr}_defav`]: defav
+      });
     });
   }
 
@@ -3286,8 +3334,26 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     const isDamaged = strMax > 0 && str >= Math.ceil(strMax / 2) ? "1" : "0";
     setAttrs({ [rptAttr("vehicules", "veh-str-damaged", rowId)]: isDamaged });
   });
-  on(clickedEvent(["veh-manoeuvre-btn"], "vehicules"), async (eventInfo) => {
-    const { rowId } = rptParse(eventInfo.sourceAttribute);
+  on(changeEvent(["mod_conditions_man_defav"]), async (eventInfo) => {
+    const netDefav = toInt(eventInfo.newValue);
+    if (netDefav >= 2) return;
+    getSectionIDs("vehicules", (ids) => {
+      const updates = {};
+      for (const id of ids) {
+        if (netDefav < 1) updates[rptAttr("vehicules", "veh-brave-1", id)] = 0;
+        if (netDefav < 2) updates[rptAttr("vehicules", "veh-brave-2", id)] = 0;
+      }
+      if (Object.keys(updates).length > 0) {
+        setAttrs(updates);
+      }
+    });
+  });
+  on(clickedEvent([
+    "veh-manoeuvre-btn",
+    "veh-peril1-btn",
+    "veh-peril2-btn"
+  ], "vehicules"), async (eventInfo) => {
+    const { rowId, attribute: clickedBtn } = rptParse(eventInfo.sourceAttribute);
     if (!rowId) return;
     const rowAttrs = [
       rptAttr("vehicules", "veh-nom", rowId),
@@ -3295,7 +3361,9 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       rptAttr("vehicules", "veh-mode", rowId),
       rptAttr("vehicules", "veh-voie", rowId),
       rptAttr("vehicules", "veh-str", rowId),
-      rptAttr("vehicules", "veh-strmax", rowId)
+      rptAttr("vehicules", "veh-strmax", rowId),
+      rptAttr("vehicules", "veh-brave-1", rowId),
+      rptAttr("vehicules", "veh-brave-2", rowId)
     ];
     const charAttrs = [
       "agi",
@@ -3305,7 +3373,9 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       "rang_voie_3",
       "rang_voie_4",
       "rang_voie_5",
-      "rang_voie_6"
+      "rang_voie_6",
+      "mod_conditions_man",
+      "mod_conditions_man_defav"
     ];
     const values = await getAttrsAsync2([...rowAttrs, ...charAttrs]);
     const vehName = toStr(values[rptAttr("vehicules", "veh-nom", rowId)], "V\xE9hicule");
@@ -3317,18 +3387,36 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     const str = toInt(values[rptAttr("vehicules", "veh-str", rowId)]);
     const strMax = toInt(values[rptAttr("vehicules", "veh-strmax", rowId)]);
     const structurePenalty = strMax > 0 && str >= Math.ceil(strMax / 2) ? -5 : 0;
-    const totalBonus = statVal + voieRank + structurePenalty;
-    const bonusParts = [`${statLabel}`];
-    if (voieRank !== 0) bonusParts.push(`Voie ${voieKey}`);
-    if (structurePenalty !== 0) bonusParts.push(`Structure ${structurePenalty}`);
+    const defav = toInt(values.mod_conditions_man_defav);
+    const wantedBraved = (toBool(values[rptAttr("vehicules", "veh-brave-1", rowId)]) ? 1 : 0) + (toBool(values[rptAttr("vehicules", "veh-brave-2", rowId)]) ? 1 : 0);
+    const bravedCount = Math.min(defav, wantedBraved);
+    const braveShift = bravedCount === 1 ? 2 : bravedCount >= 2 ? 5 : 0;
+    const rawCondMod = toInt(values.mod_conditions_man);
+    const remainingDefav = Math.max(0, defav - bravedCount);
+    const effectiveCondMod = defav > 0 ? CONDITIONS_SCORE_TO_MOD[-remainingDefav] ?? 0 : rawCondMod;
+    const braveCompensation = effectiveCondMod - rawCondMod;
+    const perilShift = clickedBtn === "veh-peril1-btn" ? 2 : clickedBtn === "veh-peril2-btn" ? 5 : 0;
+    const critFailThreshold = 1 + braveShift + perilShift;
+    const critThreshold = Math.max(2, 20 - perilShift);
+    const totalBonus = statVal + voieRank + structurePenalty + braveCompensation;
+    const bonusParts = [statLabel];
+    if (voieRank !== 0)
+      bonusParts.push(`Voie ${voieKey}`);
+    if (structurePenalty !== 0)
+      bonusParts.push(`Structure ${structurePenalty}`);
+    if (bravedCount > 0)
+      bonusParts.push(`Brav\xE9 \xD7${bravedCount}`);
+    const subtitleSuffix = clickedBtn === "veh-peril1-btn" ? " (P\xE9rilleuse)" : clickedBtn === "veh-peril2-btn" ? " (Tr\xE8s p\xE9rilleuse)" : "";
     const localMode = toStr(values[rptAttr("vehicules", "veh-mode", rowId)]);
     const diceModeOverride = localMode === "2d20kh1" || localMode === "2d20kl1" ? localMode : void 0;
     rollDice({
-      subtitle: `Man\u0153uvre \u2014 ${vehName}`,
+      subtitle: `Man\u0153uvre${subtitleSuffix} \u2014 ${vehName}`,
       baseBonus: totalBonus,
       bonusLabel: bonusParts.join(" + "),
       diceModeOverride,
-      conditionModAttr: "mod_conditions_man"
+      conditionModAttr: "mod_conditions_man",
+      critThreshold,
+      critFailThreshold
     });
   });
 

@@ -109,7 +109,9 @@ import ConditionsModifier from "./ConditionsModifier.astro";
       <span class="veh-cond-hint">Modificateur appliqué aux jets de manœuvre de véhicules :</span>
       <ConditionsModifier attrName="mod_conditions_man" label="Conditions" />
     </div>
-  
+    
+    <input type="hidden" class="veh-defav-tracker" name="attr_mod_conditions_man_defav" value="0" />
+            
     <fieldset class="repeating_vehicules">
       <div class="veh-item">
         <!-- Ligne 1 : Nom / Type de véhicule -->
@@ -131,84 +133,135 @@ import ConditionsModifier from "./ConditionsModifier.astro";
             class="veh-desc-textarea"
           ></textarea>
         </div>
-  
-        <!-- Ligne 3 : Les 4 attributs de jeu (TAI, VIT, Structure, RD) -->
-        <div class="veh-stats-row">
-          <div class="veh-stat-box" title="Taille du véhicule (1 à 9)">
-            <span class="veh-stat-label">TAI</span>
-            <input type="number" name="attr_veh-tai" value="1" min="1" max="9" class="veh-num-sm" />
+
+        <!-- Ligne 3 : Les 4 attributs de jeu (Labels au-dessus, Structure = double largeur) -->
+        <div class="veh-stats-grid">
+          <!-- TAI -->
+          <div class="veh-stat-col" title="Taille du véhicule (1 à 9)">
+            <span class="veh-stat-header">TAI</span>
+            <div class="veh-stat-cell">
+              <input type="number" name="attr_veh-tai" value="1" min="1" max="9" class="veh-num-input" />
+            </div>
           </div>
-  
-          <div class="veh-stat-box" title="Vitesse du véhicule (1 à 9)">
-            <span class="veh-stat-label">VIT</span>
-            <input type="number" name="attr_veh-vit" value="1" min="1" max="9" class="veh-num-sm" />
+
+          <!-- VIT -->
+          <div class="veh-stat-col" title="Vitesse du véhicule (1 à 9)">
+            <span class="veh-stat-header">VIT</span>
+            <div class="veh-stat-cell">
+              <input type="number" name="attr_veh-vit" value="1" min="1" max="9" class="veh-num-input" />
+            </div>
           </div>
-  
-          <div class="veh-stat-box veh-str-box" title="Dégâts de structure / Structure maximale (malus -5 aux manœuvres à partir de la moitié)">
-            <span class="veh-stat-label">Structure</span>
-            <input type="number" name="attr_veh-str" value="0" min="0" max="30" class="veh-num-sm" />
-            <span class="veh-sep">/</span>
-            <input type="number" name="attr_veh-strmax" value="10" min="0" max="30" class="veh-num-sm" />
-            <input type="hidden" class="veh-str-damaged" name="attr_veh-str-damaged" value="0" />
-            <span class="veh-str-malus-badge" title="Structure endommagée (≥ 50 %) : -5 aux manœuvres">-5 Man.</span>
+
+          <!-- Structure (2x largeur) -->
+          <div class="veh-stat-col" title="Dégâts de structure / Structure maximale (malus -5 aux manœuvres à partir de la moitié)">
+            <span class="veh-stat-header">Structure</span>
+            <div class="veh-stat-cell veh-str-cell">
+              <input type="number" name="attr_veh-str" value="0" min="0" max="30" class="veh-num-input" />
+              <span class="veh-sep">/</span>
+              <input type="number" name="attr_veh-strmax" value="10" min="0" max="30" class="veh-num-input" />
+              <input type="hidden" class="veh-str-damaged" name="attr_veh-str-damaged" value="0" />
+              <span class="veh-str-malus-badge" title="Structure endommagée (≥ 50 %) : -5 aux manœuvres">-5</span>
+            </div>
           </div>
-  
-          <div class="veh-stat-box" title="Blindage / Réduction de Dommages (RD)">
-            <span class="veh-stat-label">RD</span>
-            <input type="number" name="attr_veh-rd" value="0" min="0" class="veh-num-sm" />
+
+          <!-- RD -->
+          <div class="veh-stat-col" title="Blindage / Réduction de Dommages (RD)">
+            <span class="veh-stat-header">RD</span>
+            <div class="veh-stat-cell">
+              <input type="number" name="attr_veh-rd" value="0" min="0" class="veh-num-input" />
+            </div>
           </div>
         </div>
   
         <!-- Ligne 4 : Contrôles de jet de manœuvre -->
         <div class="veh-maneuver-row">
-          <button
-            type="action"
-            name="act_veh-manoeuvre-btn"
-            class="cbt-btn veh-roll-btn"
-            title="Effectuer un jet de manœuvre avec ce véhicule"
-          >
-            <span class="d20-icon">0</span>
-            <span>Manœuvre</span>
-          </button>
-  
-          <div class="veh-control-group" title="Caractéristique utilisée pour piloter ce véhicule">
-            <span class="veh-ctrl-label">Carac. :</span>
-            <select name="attr_veh-stat" class="veh-select">
-              <option value="agi" selected>AGI</option>
-              <option value="for">FOR</option>
-            </select>
-          </div>
-  
-          <div class="veh-control-group" title="Dé bonus (+), Normal (aucun) ou Dé malus (-)">
-            <div class="die-mode-checks">
-              <label class="mode-check-label" title="Dé bonus (2d20kh1)">
-                <input type="checkbox" name="attr_veh-mode" value="2d20kh1" />
-                <span class="mode-check-btn mode-plus">
-                  <span class="material-icons">add</span>
-                </span>
-              </label>
-              <label class="mode-check-label" title="Dé malus (2d20kl1)">
-                <input type="checkbox" name="attr_veh-mode" value="2d20kl1" />
-                <span class="mode-check-btn mode-minus">
-                  <span class="material-icons">remove</span>
-                </span>
-              </label>
+          <!-- Contrôles à gauche -->
+          <div class="veh-controls-left">
+            <div class="veh-control-group" title="Caractéristique utilisée pour piloter ce véhicule">
+              <span class="veh-ctrl-label">Carac. :</span>
+              <select name="attr_veh-stat" class="veh-select">
+                <option value="agi" selected>AGI</option>
+                <option value="for">FOR</option>
+              </select>
+            </div>
+
+            <div class="veh-control-group" title="Dé bonus (+), Normal (aucun) ou Dé malus (-)">
+              <div class="die-mode-checks">
+                <label class="mode-check-label" title="Dé bonus (2d20kh1)">
+                  <input type="checkbox" name="attr_veh-mode" value="2d20kh1" />
+                  <span class="mode-check-btn mode-plus">
+                    <span class="material-icons">add</span>
+                  </span>
+                </label>
+                <label class="mode-check-label" title="Dé malus (2d20kl1)">
+                  <input type="checkbox" name="attr_veh-mode" value="2d20kl1" />
+                  <span class="mode-check-btn mode-minus">
+                    <span class="material-icons">remove</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="veh-control-group" title="Voie dont le rang s'ajoute aux jets de manœuvre">
+              <span class="veh-ctrl-label">Voie :</span>
+              <select name="attr_veh-voie" class="veh-select veh-voie-select">
+                <option value="none" selected>Aucune</option>
+                <option value="1">Voie 1</option>
+                <option value="2">Voie 2</option>
+                <option value="3">Voie 3</option>
+                <option value="4">Voie 4</option>
+                <option value="5">Voie 5</option>
+                <option value="6">Voie 6</option>
+              </select>
             </div>
           </div>
-  
-          <div class="veh-control-group" title="Voie dont le rang s'ajoute aux jets de manœuvre">
-            <span class="veh-ctrl-label">Voie :</span>
-            <select name="attr_veh-voie" class="veh-select veh-voie-select">
-              <option value="none" selected>Aucune</option>
-              <option value="1">Voie 1</option>
-              <option value="2">Voie 2</option>
-              <option value="3">Voie 3</option>
-              <option value="4">Voie 4</option>
-              <option value="5">Voie 5</option>
-              <option value="6">Voie 6</option>
-            </select>
+
+          <!-- Braver les conditions + Boutons de jet à droite -->
+          <div class="veh-actions-right">
+            <div class="veh-brave-group" title="Braver une condition défavorable (annule son malus mais augmente l'échec critique de +2 par condition bravée)">
+              <span class="veh-ctrl-label">Braver :</span>
+              <label class="veh-brave-pip brave-1" title="Braver 1 condition défavorable (échec critique 1-3)">
+                <input type="checkbox" name="attr_veh-brave-1" value="1" />
+                <span>1</span>
+              </label>
+              <label class="veh-brave-pip brave-2" title="Braver 2 conditions défavorables (échec critique 1-5)">
+                <input type="checkbox" name="attr_veh-brave-2" value="1" />
+                <span>2</span>
+              </label>
+            </div>
+
+            <button
+              type="action"
+              name="act_veh-manoeuvre-btn"
+              class="cbt-btn veh-roll-btn"
+              title="Jet de manœuvre standard"
+            >
+              <span class="d20-icon">0</span>
+              <span>Manœuvre</span>
+            </button>
+
+            <button
+              type="action"
+              name="act_veh-peril1-btn"
+              class="cbt-btn veh-peril-btn"
+              title="Manœuvre périlleuse (1 cran) : échec critique et réussite critique augmentés de +2"
+            >
+              <span class="d20-icon">0</span>
+              <span class="peril-badge">+2</span>
+            </button>
+
+            <button
+              type="action"
+              name="act_veh-peril2-btn"
+              class="cbt-btn veh-peril-btn"
+              title="Manœuvre très périlleuse (2 crans) : échec critique et réussite critique augmentés de +5"
+            >
+              <span class="d20-icon">0</span>
+              <span class="peril-badge">+5</span>
+            </button>
           </div>
         </div>
+
       </div>
     </fieldset>
   </div>
@@ -433,28 +486,40 @@ import ConditionsModifier from "./ConditionsModifier.astro";
     }
   }
 
-  .veh-stats-row {
+  .veh-stats-grid {
     display: grid;
-    grid-template-columns: repeat(2, auto) 1fr auto;
+    grid-template-columns: 1fr 1fr 2fr 1fr;
     gap: 8px;
-    align-items: center;
+    align-items: stretch;
   }
 
-  .veh-stat-box {
-    display: inline-flex;
+  .veh-stat-col {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .veh-stat-header {
+    font-size: 0.72em;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    text-align: center;
+    letter-spacing: 0.04em;
+  }
+
+  .veh-stat-cell {
+    display: flex;
     align-items: center;
-    gap: 5px;
+    justify-content: center;
+    gap: 4px;
     background: var(--color-bg-card);
     border: 1px solid var(--color-border);
     border-radius: 3px;
-    padding: 3px 7px;
-
-    .veh-stat-label {
-      font-size: 0.76em;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--color-primary);
-    }
+    padding: 3px 6px;
+    height: 30px;
+    box-sizing: border-box;
 
     .veh-sep {
       font-weight: 700;
@@ -462,16 +527,36 @@ import ConditionsModifier from "./ConditionsModifier.astro";
     }
   }
 
-  .veh-num-sm {
-    width: 42px !important;
+  .veh-num-input {
+    width: 100% !important;
+    max-width: 54px;
     height: 24px;
     margin: 0;
     text-align: center;
     font-weight: 700;
-    font-size: 0.88em;
+    font-size: 0.9em;
     border: 1px solid var(--color-border);
     border-radius: 2px;
     padding: 1px 2px;
+  }
+
+  .veh-str-cell {
+    position: relative;
+
+    .veh-str-malus-badge {
+      display: none;
+      background: var(--color-danger);
+      color: var(--color-bg-card);
+      font-size: 0.72em;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .veh-str-damaged[value="1"] + .veh-str-malus-badge {
+      display: inline-block;
+    }
   }
 
   .veh-str-malus-badge {
@@ -492,18 +577,82 @@ import ConditionsModifier from "./ConditionsModifier.astro";
   .veh-maneuver-row {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding-top: 4px;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 5px;
     border-top: 1px dashed var(--color-border);
+    flex-wrap: wrap;
   }
 
-  button[type="action"].veh-roll-btn {
+  .veh-controls-left,
+  .veh-actions-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .veh-brave-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    padding: 2px 6px;
+    height: 26px;
+    box-sizing: border-box;
+  }
+
+  label.veh-brave-pip {
+    display: inline-block !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    cursor: pointer;
+
+    input[type="checkbox"] {
+      display: none;
+    }
+
+    span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      font-size: 0.78em;
+      font-weight: 800;
+      border-radius: 3px;
+      border: 1px solid var(--color-border);
+      background: var(--color-bg-subtle);
+      color: var(--color-text-muted);
+      transition: all 0.12s ease;
+      user-select: none;
+    }
+
+    input[type="checkbox"]:checked + span {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: var(--color-bg-card);
+    }
+  }
+
+  /* Désactive le clic si le nombre de conditions défavorables nettes est insuffisant */
+  .veh-defav-tracker[value="0"] ~ .repcontainer .brave-1,
+  .veh-defav-tracker[value="0"] ~ .repcontainer .brave-2,
+  .veh-defav-tracker[value="1"] ~ .repcontainer .brave-2 {
+    pointer-events: none;
+    opacity: 0.35;
+  }
+
+  button[type="action"].veh-roll-btn,
+  button[type="action"].veh-peril-btn {
     width: auto;
-    padding: 4px 10px;
     height: 28px;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    justify-content: center;
+    gap: 4px;
 
     .d20-icon {
       font-family: 'dicefontd20';
@@ -513,27 +662,18 @@ import ConditionsModifier from "./ConditionsModifier.astro";
     }
   }
 
-  .veh-control-group {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
+  button[type="action"].veh-roll-btn {
+    padding: 4px 10px;
+  }
 
-    .veh-ctrl-label {
-      font-size: 0.78em;
-      font-weight: 700;
-      color: var(--color-text-muted);
+  button[type="action"].veh-peril-btn {
+    padding: 4px 6px;
+    background: var(--color-primary-dark);
+
+    .peril-badge {
+      font-size: 0.72em;
+      font-weight: 800;
     }
   }
-
-  .veh-select {
-    width: auto !important;
-    height: 26px;
-    margin: 0;
-    font-weight: 700;
-    font-size: 0.84em;
-    border: 1px solid var(--color-border);
-    border-radius: 3px;
-    padding: 1px 6px;
-  }
-
+  
 </style>
