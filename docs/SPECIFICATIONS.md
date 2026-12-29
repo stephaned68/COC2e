@@ -14,12 +14,13 @@
 
 ## 2. Conventions Roll20 & TypeScript
 - **Spans dynamiques :** `<span name="attr_xxx"></span>` toujours **vides** à l'intérieur. Signe `+` visuel géré en CSS via `.signed-val:not([value="0"]):not([value^="0"]):not([value^="-"]) + span::before { content: "+"; }`.
-- **Sections répétables & Typage (`coc2e.d.ts`) :** Attributs et boutons només avec des tirets (`-`) et jamais d'underscores (`_`), ex. `arme-nom`, `arme-btn`, `arme-action`, `av-nom`, `av-cout`, `av-effet`, `veh-nom`, `veh-stat`, `veh-manoeuvre-btn` (sauf `repeating_<section>`). Attributs numériques globaux typés en `Roll20Number` (ex. `mod_conditions_att`, `mod_conditions_man`, `mod_conditions_man_defav`).
+- **Sections répétables & Typage (`coc2e.d.ts`) :** Attributs et boutons nommés avec des tirets (`-`) et jamais d'underscores (`_`), ex. `arme-nom`, `arme-btn`, `arme-action`, `av-nom`, `av-cout`, `av-effet`, `veh-nom`, `veh-stat`, `veh-manoeuvre-btn` (sauf `repeating_<section>`). Attributs numériques globaux typés en `Roll20Number` (ex. `mod_conditions_att`, `mod_conditions_man`, `mod_conditions_man_defav`).
 - **Cases à cocher exclusives :** Deux `<input type="checkbox">` portant le même `name="attr_..."` avec des `value` distinctes (`2d20kh1` / `2d20kl1`) s'excluent mutuellement nativement dans Roll20 sans worker dédié.
 - **Inputs cachés pilotant le CSS hors section répétable :** Les `<input type="hidden" value="...">` liés à des attributs globaux doivent être placés **en dehors** des `<fieldset class="repeating_...">` (ciblés via `~ .repcontainer`) afin que Roll20 mette à jour leur attribut DOM `value`.
 - **Syntaxe Dice Roller Roll20 :**
   - Seuils critiques et d'échec : **`cs>`** et **`cf<`** (qui signifient *supérieur ou égal* et *inférieur ou égal* dans la syntaxe Roll20).
   - Modificateurs potentiellement négatifs ajoutés après `+` : toujours encapsulés entre parenthèses, ex. `(${condMod})[Conditions]`, pour éviter les erreurs de parsing du dice roller.
+  - Groupes de jets (`{..., ...}kh1` / `kl1`) : tous les éléments d'un groupe doivent être homogènes (contenir un jet de dé). Pour comparer un jet avec `0`, utiliser `0d0+0` (ex. `{${diceCount}d6 - ${vehRd}[RD], 0d0+0}kh1`) afin d'éviter l'erreur `Cannot mix sum and M rolls in a roll group`.
 - **Boutons glissables dans la Macro Bar (`actbtns.ts`) :** Sur `repeating_armes` et `repeating_rolls`, bouton visible `type="roll"` (`value="@{...-action}"`) + `<input type="hidden" name="attr_...-action">` (`%{Nom|...}`) + bouton masqué `type="action" class="hidden"`.
 - **Contrôles répétables :** Bouton `+` à gauche (`&` en Pictos), cadenas fermé `(` / ouvert `)` à droite, bouton `+` masqué en mode édition (`.editmode`).
 - **Workers & Helpers (`src/workers/utils/`) :**
@@ -63,7 +64,7 @@
   - **3 Sous-onglets :**
     1. *Jets de capacités (`repeating_rolls`)* : d20/3d6 (supprimé si carac = `-`), carac + `+`/`-` empilés, cases `V1..V6` (`rang_voie_N`), bonus libre, description dépliable.
     2. *Buffs (`repeating_buffs`)* : Actif, Nom, Cible, Valeur (`+X` ou `[attr]`), pipeline `repeating_buffs` -> `xxx_buff_list` -> `xxx_buff`.
-    3. *Import PDF* : Parseur nettoyant les césures, glyphes `\uFFFD`, préfixes « Voie de/du/des » et l'équipement de départ.
+    3. *Import PDF* : Parseur nettoyant les césures, glyphes `�`, préfixes « Voie de/du/des » et l'équipement de départ.
 - **Onglet 3 — Équipement (`TabEquipement.astro`, `gear.ts`, `vehicles.ts`) :**
   - `repeating_equipement` : Qté, Nom, Porté (`eq-porte`, exclusion mutuelle automatique pour les protections avec `rd:`), ligne dépliable Notes + Propriétés (`clé: valeur` par ligne : `rd:`, `malus:`, `dm:`, `portee:`). Calcul de `rd_totale` et `equipement_malus`.
   - `repeating_vehicules` :
@@ -72,7 +73,12 @@
       1. `veh-nom` (Nom / Type).
       2. `veh-desc` (textarea 1 ligne s'agrandissant au focus).
       3. Grille `1fr 1fr 2fr 1fr` (labels au-dessus des champs) : `veh-tai` (1–9), `veh-vit` (1–9), `veh-str` / `veh-strmax` (0–30 ; malus `-5` ou `-3` en 3d6 aux manœuvres dès que `veh-str >= Math.ceil(veh-strmax / 2)`), `veh-rd`.
-      4. Ligne de manœuvre : contrôles à gauche (`veh-stat` `agi`/`for`, `veh-mode` `+`/`-`, `veh-voie` `1..6` ou `none`), puis à droite : 2 cases à cocher **Braver** (`veh-brave-1`, `veh-brave-2`, activées uniquement selon `mod_conditions_man_defav` — annulent le malus de condition sur le jet via `CONDITIONS_SCORE_TO_MOD` et augmentent le seuil d'échec critique de `+2` pour 1 condition bravée ou `+5` pour 2 conditions bravées en mode d20, `+1` et ``+3` en mode 3d6) et 3 boutons gérés par un worker unifié : `veh-manoeuvre-btn` (standard), `veh-peril1-btn` (manœuvre périlleuse : `+2` aux seuils d'échec critique et de réussite critique en mode d20, `+1` en mode d36), `veh-peril2-btn` (manœuvre très périlleuse : `+5` aux deux seuils critiques en mode d20, `+3` en mode 3d6).
+      4. Ligne de manœuvre :
+         - Contrôles à gauche : `veh-stat` (`agi`/`for`), `veh-mode` (`+`/`-`), `veh-voie` (`1..6` ou `none`).
+         - Au centre/droite : 2 cases à cocher **Braver** (`veh-brave-1`, `veh-brave-2`, activées uniquement selon `mod_conditions_man_defav` — annulent le malus de condition sur le jet via `CONDITIONS_SCORE_TO_MOD` et augmentent le seuil d'échec critique de `+2` / `+5` en d20 ou `+1` / `+3` en 3d6) et 3 boutons gérés par un worker unifié : `veh-manoeuvre-btn` (standard), `veh-peril1-btn` (manœuvre périlleuse : `+2` d20 / `+1` 3d6 aux deux seuils critiques), `veh-peril2-btn` (manœuvre très périlleuse : `+5` d20 / `+3` 3d6 aux deux seuils critiques).
+         - À l'extrémité droite (`margin-left: auto`, passage en rouge au survol) :
+           - `veh-collision-btn` : saisie directe de la TAI et de la VIT de l'obstacle/adversaire, calcul automatique des écarts relatifs (`-4d6`, `-2d6`, `-1d6`, `0`, `+1d6`, `+2d6`, `+4d6` pour la TAI ; `0`, `+1d6`, `+2d6`, `+4d6` pour la VIT) ajoutés à `1d6`.
+           - `veh-passagers-btn` : demande via `askAsync` si l'occupant dispose d'un élément de sécurité (`-1d6`), lance `(VIT - sécurité)d6` et soustrait `veh-rd` via `{Xd6 - RD[RD], 0d0+0}kh1`.
 - **Onglet 4 — Paramètres (`TabParametres.astro`, `settings.ts`) :**
   - Sous-onglet *Paramètres* : `prm_3d6` (en premier), `prm_whisper_mode`, `prm_reset_mode_de`, `prm_reset_manoeuvre`, `prm_echelle_nom`.
   - Sous-onglet *Version* : `CHANGELOG` + routine de migration automatique au `sheet:opened` comparant `version` et `version_fiche`.

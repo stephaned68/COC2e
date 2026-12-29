@@ -1,6 +1,7 @@
 import { CONDITIONS_SCORE_TO_MOD, type ModeDeValue } from '../data/coc2e';
 import { convertMod3d6, rollDice } from './rolls';
 import {
+  askAsync,
   changeEvent,
   clickedEvent,
   getAttrsAsync,
@@ -146,5 +147,116 @@ on(clickedEvent([
     conditionModAttr: 'mod_conditions_man',
     critThreshold,
     critFailThreshold,
+  });
+});
+
+function getTaiDiceMod(diffTai: number): number {
+  if (diffTai <= -3) return -4;
+  if (diffTai === -2) return -2;
+  if (diffTai === -1) return -1;
+  if (diffTai === 0) return 0;
+  if (diffTai === 1) return 1;
+  if (diffTai === 2) return 2;
+  return 4; // >= 3
+}
+
+function getVitDiceMod(diffVit: number): number {
+  if (diffVit <= 0) return 0;
+  if (diffVit === 1) return 1;
+  if (diffVit === 2) return 2;
+  return 4; // >= 3
+}
+
+on(clickedEvent(['veh-collision-btn'], 'vehicules') as string, async (eventInfo) => {
+  const { rowId } = rptParse(eventInfo.sourceAttribute);
+  if (!rowId)
+    return;
+
+  const nomAttr = rptAttr('vehicules', 'veh-nom', rowId);
+  const taiAttr = rptAttr('vehicules', 'veh-tai', rowId);
+  const vitAttr = rptAttr('vehicules', 'veh-vit', rowId);
+  const rdAttr = rptAttr('vehicules', 'veh-rd', rowId);
+
+  const values = await getAttrsAsync([nomAttr, taiAttr, vitAttr, rdAttr]);
+  const vehName = toStr(values[nomAttr], 'Véhicule');
+  const vehTai = toInt(values[taiAttr], 1);
+  const vehVit = toInt(values[vitAttr], 1);
+  const vehRd = toInt(values[rdAttr], 0);
+
+  // Prompt directly for opponent/obstacle TAI and VIT via a single startRoll query
+  const promptCmd =
+    `! {{tai=[[?{TAI de l'adversaire/obstacle|${vehTai}}]]}} ` +
+    `{{vit=[[?{VIT relative de l'adversaire|${vehVit}}]]}}`;
+
+  const queryRoll = await startRoll(promptCmd);
+  const otherTai = toInt(queryRoll.results.tai?.result, vehTai);
+  const otherVit = toInt(queryRoll.results.vit?.result, vehVit);
+  finishRoll(queryRoll.rollId);
+
+  const diffTai = otherTai - vehTai;
+  const diffVit = otherVit - vehVit;
+
+  const taiMod = getTaiDiceMod(diffTai);
+  const vitMod = getVitDiceMod(diffVit);
+  const totalDice = 1 + taiMod + vitMod;
+
+  const detailParts = [
+    `Base 1`,
+    `TAI ${otherTai} vs ${vehTai} (${taiMod >= 0 ? `+${taiMod}` : taiMod})`,
+    `VIT ${otherVit} vs ${vehVit} (+${vitMod})`,
+  ];
+  if (vehRd > 0) {
+    //detailParts.push(`Blindage RD ${vehRd}`);
+  }
+
+  rollDice({
+    subtitle: `Collision — ${vehName}`,
+    //subtitleRight: vehRd > 0 ? `RD ${vehRd}` : undefined,
+    baseBonus: null,
+    damage: totalDice > 0 ? `${totalDice}d6` : '0',
+    specialText: detailParts.join(' | '),
+    askModifier: false,
+  });
+});
+
+on(clickedEvent(['veh-passagers-btn'], 'vehicules') as string, async (eventInfo) => {
+  const { rowId } = rptParse(eventInfo.sourceAttribute);
+  if (!rowId)
+    return;
+
+  const nomAttr = rptAttr('vehicules', 'veh-nom', rowId);
+  const vitAttr = rptAttr('vehicules', 'veh-vit', rowId);
+  const rdAttr = rptAttr('vehicules', 'veh-rd', rowId);
+
+  const values = await getAttrsAsync([nomAttr, vitAttr, rdAttr]);
+  const vehName = toStr(values[nomAttr], 'Véhicule');
+  const vehVit = toInt(values[vitAttr], 1);
+  const vehRd = toInt(values[rdAttr], 0);
+
+  const safetyQuery = await askAsync("Ceinture, harnais, airbag... ?");
+  if (!safetyQuery.selected) 
+    return;
+
+  const hasSafety = safetyQuery.selected === 2;
+  const diceCount = Math.max(0, vehVit - (hasSafety ? 1 : 0));
+
+  let damageFormula = '0';
+  if (diceCount > 0) {
+    damageFormula = vehRd > 0 ? `{${diceCount}d6 - ${vehRd}[RD], 0d0+0}kh1` : `${diceCount}d6`;
+  }
+
+  const detailParts = [`Base ${vehVit} (VIT)`];
+  if (hasSafety) 
+    detailParts.push('Sécurité (-1)');
+  if (vehRd > 0) 
+    detailParts.push(`Blindage (-${vehRd} RD)`);
+
+  rollDice({
+    subtitle: `Dégâts passagers — ${vehName}`,
+    subtitleRight: vehRd > 0 ? `RD ${vehRd}` : undefined,
+    baseBonus: null,
+    damage: damageFormula,
+    specialText: detailParts.join(' | '),
+    askModifier: false,
   });
 });

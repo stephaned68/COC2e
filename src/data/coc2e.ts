@@ -364,8 +364,11 @@ export const CHANGELOG = [
     changes: [
       'Création de la fiche Chroniques Oubliées Contemporain 2e édition.',
       'Gestion des caractéristiques (Base + Buff), valeurs de combat (Initiative, ATC, ATD, Défense) et échelle de santé (0–20) avec malus automatiques.',
-      'Support des jets normaux, avec dé bonus (2d20kh1) ou dé malus (2d20kl1) et modificateur circonstanciel optionnel.',
+      'Support des jets normaux, avec dé bonus ou dé malus et modificateur circonstanciel optionnel.',
       'Grille de 6 Voies, jets de capacités personnalisables et système de buffs dynamiques.',
+      'Liste des équipements avec gestion des protections et des propriétés des objets.',
+      'Liste des véhicules avec jets de manoeuvre et de collision.',
+      'Moteur de résolution des jets avec d20 ou 3d6.',
     ],
   },
 ] as const;

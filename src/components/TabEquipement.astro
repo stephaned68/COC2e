@@ -244,7 +244,7 @@ import ConditionsModifier from "./ConditionsModifier.astro";
               type="action"
               name="act_veh-peril1-btn"
               class="cbt-btn veh-peril-btn"
-              title="Manœuvre périlleuse (1 cran) : échec critique et réussite critique augmentés de +2"
+              title="Manœuvre périlleuse (1 cran) : échec et réussite critique augmentés de +2"
             >
               <span class="d20-icon">0</span>
               <span class="peril-badge">+2</span>
@@ -254,11 +254,31 @@ import ConditionsModifier from "./ConditionsModifier.astro";
               type="action"
               name="act_veh-peril2-btn"
               class="cbt-btn veh-peril-btn"
-              title="Manœuvre très périlleuse (2 crans) : échec critique et réussite critique augmentés de +5"
+              title="Manœuvre très périlleuse (2 crans) : échec et réussite critique augmentés de +5"
             >
               <span class="d20-icon">0</span>
               <span class="peril-badge">+5</span>
             </button>
+
+            <div class="veh-impact-group">
+              <button
+                type="action"
+                name="act_veh-collision-btn"
+                class="cbt-btn veh-impact-btn"
+                title="Dégâts subis par le véhicule lors d'une collision (1d6 + mod. TAI et VIT relatives)"
+              >
+                <span class="material-icons">car_crash</span>
+              </button>
+
+              <button
+                type="action"
+                name="act_veh-passagers-btn"
+                class="cbt-btn veh-impact-btn"
+                title="Dégâts subis par les passagers (VIT d6, -1d6 avec sécurité, - RD du véhicule)"
+              >
+                <span class="material-icons">airline_seat_recline_normal</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -590,6 +610,10 @@ import ConditionsModifier from "./ConditionsModifier.astro";
     align-items: center;
     gap: 8px;
   }
+  
+  .veh-actions-right {
+    flex: 1;
+  }
 
   .veh-brave-group {
     display: inline-flex;
@@ -673,6 +697,38 @@ import ConditionsModifier from "./ConditionsModifier.astro";
     .peril-badge {
       font-size: 0.72em;
       font-weight: 800;
+    }
+  }
+  
+  .veh-impact-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: auto;
+  }
+
+  button[type="action"].veh-impact-btn {
+    width: auto;
+    height: 28px;
+    padding: 4px 7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-primary);
+    box-shadow: 0 2px 0 var(--color-primary-dark), 0 2px 4px rgba(42, 17, 38, 0.25);
+
+    &:hover {
+      background: var(--color-danger);
+      box-shadow: 0 3px 0 #7f1d1d, 0 4px 8px rgba(42, 17, 38, 0.3);
+    }
+
+    &:active {
+      background: #991b1b;
+      box-shadow: 0 0 0 #7f1d1d, 0 1px 2px rgba(42, 17, 38, 0.2);
+    }
+
+    .material-icons {
+      font-size: 16px;
     }
   }
   
