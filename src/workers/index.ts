@@ -13,6 +13,7 @@ import {
   getRepeatingRowsAsync,
   rptAttr,
   sendChatCmd,
+  toBool,
   toInt,
   toStr,
 } from './utils';
@@ -31,6 +32,7 @@ import './gear';
 import './vehicles';
 import './import'
 import './settings';
+import './npc';
 
 /* ==========================================================================
    OUVERTURE DE LA FICHE
@@ -53,6 +55,13 @@ TABS.forEach(({ key }) => {
   on(`clicked:tab_${key}`, () => {
     setAttrs({ tab: key });
   });
+});
+
+on('change:pnj', async () => {
+  const attrs = await getAttrsAsync(['pnj', 'tab']);
+  if (toBool(attrs.pnj) && (attrs.tab === 'capacites' || attrs.tab === 'equipement')) {
+    setAttrs({ tab: 'caracteristiques' });
+  }
 });
 
 /* ==========================================================================
@@ -107,5 +116,18 @@ CARACTERISTIQUES.forEach(({ key, abbr, name }) => {
         sendChatCmd(abilityCmd);
       }
     }
+  });
+
+  on(clickedEvent([`pnj_roll_${key}`]) as string, async () => {
+    const attrs = await getAttrsAsync([key, 'malus_sante']);
+    const caracScore = toInt(attrs[key], 0);
+    const isPhysical = CARACS_PHYSIQUES.includes(key);
+
+    rollDice({
+      subtitle: `Test de ${name}`,
+      baseBonus: caracScore,
+      bonusLabel: name,
+      applyHealthPenalty: isPhysical,
+    });
   });
 });

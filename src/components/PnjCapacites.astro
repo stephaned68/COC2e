@@ -1,0 +1,125 @@
+---
+// src/components/PnjCapacites.astro
+---
+
+<div class="pnj-capacites-section">
+  <fieldset class="repeating_pnjrolls">
+    <div class="pnjroll-item">
+      <div class="pnjroll-header-row">
+        <button
+          type="action"
+          name="act_pnjroll-btn"
+          class="pnjroll-chat-btn"
+          title="Envoyer la capacité spéciale dans le chat"
+        >
+          <span class="material-icons">chat_bubble_outline</span>
+        </button>
+
+        <input
+          type="text"
+          name="attr_pnjroll-nom"
+          placeholder="Nom de la capacité spéciale"
+          class="pnjroll-nom-input"
+        />
+      </div>
+
+      <div class="pnjroll-desc-row">
+        <textarea
+          name="attr_pnjroll-special"
+          rows="1"
+          placeholder="Description de la capacité, effets, jets..."
+          class="pnjroll-special-textarea"
+        ></textarea>
+      </div>
+    </div>
+  </fieldset>
+</div>
+
+<style is:global lang="scss">
+  .pnjroll-item {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: 6px 8px;
+    margin-bottom: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .pnjroll-header-row {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 6px;
+    align-items: center;
+  }
+
+  button[type="action"].pnjroll-chat-btn {
+    width: 30px !important;
+    height: 28px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-primary) !important;
+    color: var(--color-bg-card) !important;
+    border: none !important;
+    border-radius: 3px !important;
+    box-shadow: 0 2px 0 var(--color-primary-dark);
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+
+    &:hover {
+      background: var(--color-primary-hover) !important;
+    }
+
+    &:active {
+      background: var(--color-primary-dark) !important;
+      transform: translateY(1px);
+    }
+
+    .material-icons {
+      font-size: 16px;
+    }
+  }
+
+  input[type="text"].pnjroll-nom-input {
+    width: 100% !important;
+    height: 28px !important;
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    background: var(--color-bg-subtle);
+    color: var(--color-text);
+    font-weight: 700;
+    font-size: 0.9em;
+    padding: 0 8px;
+  }
+
+  .pnjroll-desc-row {
+    padding-left: 38px;
+  }
+
+  textarea.pnjroll-special-textarea {
+    width: 100% !important;
+    min-height: 26px !important;
+    height: 26px;
+    resize: vertical;
+    border: 1px dashed var(--color-border);
+    border-radius: 3px;
+    background: transparent;
+    color: var(--color-text);
+    font-size: 0.85em;
+    line-height: 1.35;
+    padding: 4px 6px;
+    box-sizing: border-box;
+    transition: height 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+
+    &:focus {
+      height: 64px;
+      background: var(--color-bg-subtle);
+      border-style: solid;
+      border-color: var(--color-primary);
+    }
+  }
+</style>

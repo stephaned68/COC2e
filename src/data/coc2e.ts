@@ -354,6 +354,13 @@ export const MANOEUVRES_COMBAT: readonly ManoeuvreCombatDef[] = [
 
 export type ManoeuvreKey = (typeof MANOEUVRES_COMBAT)[number]['key'];
 
+export const PNJ_HEALTH_TIERS = [
+  { label: 'Indemne', malus: 0 },
+  { label: 'Contusionné', malus: -1 },
+  { label: 'Affaibli', malus: -3 },
+  { label: 'Blessé', malus: -5 },
+  { label: 'Mourant', malus: -10 },
+] as const;
 
 /** Notes de version synthétiques de la fiche COC 2e */
 

@@ -1,0 +1,443 @@
+---
+// src/components/TabCaracsPnj.astro
+
+import PnjAttaques from "./PnjAttaques.astro";
+import PnjCapacites from "./PnjCapacites.astro";
+
+const ROW1_STATS = [
+  { key: "agi", label: "AGI" },
+  { key: "con", label: "CON" },
+  { key: "for", label: "FOR" },
+  { key: "per", label: "PER" },
+];
+
+const ROW2_STATS = [
+  { key: "cha", label: "CHA" },
+  { key: "int", label: "INT" },
+  { key: "vol", label: "VOL" },
+];
+---
+
+<div class="pnj-caracs-container">
+  {/* ======================================================================
+      BLOC 1 : GRILLE DES CARACTÉRISTIQUES (4x2) + TAILLE (TAI)
+      ====================================================================== */}
+  <div class="pnj-card pnj-stats-grid">
+    {ROW1_STATS.map((stat) => (
+      <div class="pnj-stat-box">
+        <button
+          type="action"
+          name={`act_pnj_roll_${stat.key}`}
+          class="pnj-stat-btn"
+          title={`Test de ${stat.label}`}
+        >
+          <span class="d20-icon">t</span>
+          <span>{stat.label}</span>
+        </button>
+        <input
+          type="number"
+          name={`attr_${stat.key}`}
+          value="0"
+          class="pnj-stat-input"
+        />
+      </div>
+    ))}
+
+    {ROW2_STATS.map((stat) => (
+      <div class="pnj-stat-box">
+        <button
+          type="action"
+          name={`act_pnj_roll_${stat.key}`}
+          class="pnj-stat-btn"
+          title={`Test de ${stat.label}`}
+        >
+          <span class="d20-icon">t</span>
+          <span>{stat.label}</span>
+        </button>
+        <input
+          type="number"
+          name={`attr_${stat.key}`}
+          value="0"
+          class="pnj-stat-input"
+        />
+      </div>
+    ))}
+
+    {/* 8e case : Taille (1 à 9, non jetable) */}
+    <div class="pnj-stat-box pnj-tai-box">
+      <div class="pnj-stat-header-static" title="Taille du PNJ (1 à 9)">
+        <span>TAI</span>
+      </div>
+      <input
+        type="number"
+        name="attr_tai"
+        value="4"
+        min="1"
+        max="9"
+        class="pnj-stat-input"
+      />
+    </div>
+  </div>
+
+  {/* ======================================================================
+      BLOC 2 : COMBAT & SANTÉ (INIT | DEF | SANTÉ / SANTÉ MAX)
+      ====================================================================== */}
+  <div class="pnj-card pnj-combat-bar">
+    {/* Initiative fixe */}
+    <div class="pnj-combat-block">
+      <button
+        type="action"
+        name="act_pnj_roll_init"
+        class="pnj-combat-btn"
+        title="Envoyer l'Initiative au Turn Tracker"
+      >
+        <span class="material-icons">bolt</span>
+        <span>INIT</span>
+      </button>
+      <input
+        type="number"
+        name="attr_init"
+        value="10"
+        class="pnj-combat-input"
+      />
+    </div>
+
+    {/* Défense fixe */}
+    <div class="pnj-combat-block">
+      <div class="pnj-combat-label">
+        <span class="material-icons">shield</span>
+        <span>DEF</span>
+      </div>
+      <input
+        type="number"
+        name="attr_def"
+        value="10"
+        class="pnj-combat-input"
+      />
+    </div>
+
+    {/* Santé actuelle / Santé max + État dynamique */}
+    <div class="pnj-combat-block pnj-health-block">
+      <div class="pnj-combat-label">
+        <span class="material-icons">favorite</span>
+        <span>SANTÉ</span>
+      </div>
+      <div class="pnj-health-inputs">
+        <input
+          type="number"
+          name="attr_sante"
+          value="0"
+          min="0"
+          class="pnj-combat-input"
+          title="Points de dégâts subis (0 = Indemne)"
+        />
+        <span class="pnj-health-sep">/</span>
+        <input
+          type="number"
+          name="attr_sante_max"
+          value="20"
+          min="1"
+          class="pnj-combat-input"
+          title="Santé maximale du PNJ"
+        />
+      </div>
+
+      {/* Indicateur visuel du palier et du malus */}
+      <input
+        type="hidden"
+        class="pnj-malus-state"
+        name="attr_malus_sante"
+        value="0"
+      />
+      <div class="pnj-health-status">
+        <span class="pnj-health-label" name="attr_sante_etat_label"></span>
+        <span class="pnj-health-malus-badge">
+          <span name="attr_malus_sante"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  {/* ======================================================================
+      BLOC 3 : SOUS-ONGLETS PNJ (ATTAQUES | CAPACITÉS SPÉCIALES)
+      ====================================================================== */}
+  <div class="pnj-subtabs-wrapper">
+    <input
+      type="hidden"
+      class="pnj-subtab-state"
+      name="attr_pnj_subtab"
+      value="attaques"
+    />
+
+    <div class="pnj-subtabs-nav">
+      <button
+        type="action"
+        name="act_pnj_subtab_attaques"
+        class="pnj-subtab-btn btn-pnj-attaques"
+      >
+        <span class="material-icons">sports_martial_arts</span>
+        <span>Attaques</span>
+      </button>
+
+      <button
+        type="action"
+        name="act_pnj_subtab_capacites"
+        class="pnj-subtab-btn btn-pnj-capacites"
+      >
+        <span class="material-icons">auto_awesome</span>
+        <span>Capacités spéciales</span>
+      </button>
+    </div>
+
+    <div class="pnj-subtab-panel panel-pnj-attaques">
+      <PnjAttaques />
+    </div>
+
+    <div class="pnj-subtab-panel panel-pnj-capacites">
+      <PnjCapacites />
+    </div>
+  </div>
+</div>
+
+<style is:global lang="scss">
+  .pnj-caracs-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .pnj-card {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 5px;
+    padding: 8px 10px;
+  }
+
+  /* ------------------------------------------------------------------------
+       1. GRILLE 4x2 DES CARACTÉRISTIQUES + TAI
+       ------------------------------------------------------------------------ */
+  .pnj-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .pnj-stat-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--color-bg-subtle);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: 4px 8px;
+  }
+
+  button[type="action"].pnj-stat-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 6px;
+    margin: 0;
+    background: var(--color-primary);
+    color: var(--color-bg-card);
+    border: none;
+    border-radius: 3px;
+    font-weight: 700;
+    font-size: 0.85em;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background: var(--color-primary-hover);
+    }
+
+    &:active {
+      background: var(--color-primary-dark);
+    }
+
+    .d20-icon {
+      font-size: 16px;
+    }
+  }
+
+  .pnj-stat-header-static {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    background: var(--color-text-muted);
+    color: var(--color-bg-card);
+    border-radius: 3px;
+    font-weight: 700;
+    font-size: 0.85em;
+    letter-spacing: 0.04em;
+  }
+
+  input[type="number"].pnj-stat-input {
+    width: 48px !important;
+    height: 28px !important;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.05em;
+    color: var(--color-text);
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    padding: 0 2px;
+  }
+
+  /* ------------------------------------------------------------------------
+       2. BARRE COMBAT & SANTÉ (INIT | DEF | SANTÉ / SANTÉ MAX)
+       ------------------------------------------------------------------------ */
+  .pnj-combat-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr 2.2fr;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .pnj-combat-block {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--color-bg-subtle);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: 5px 10px;
+    gap: 8px;
+  }
+
+  button[type="action"].pnj-combat-btn,
+  .pnj-combat-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 700;
+    font-size: 0.85em;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  button[type="action"].pnj-combat-btn {
+    padding: 3px 8px;
+    margin: 0;
+    background: var(--color-primary);
+    color: var(--color-bg-card);
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--color-primary-hover);
+    }
+
+    .material-icons {
+      font-size: 15px;
+    }
+  }
+
+  .pnj-combat-label {
+    color: var(--color-primary);
+
+    .material-icons {
+      font-size: 16px;
+    }
+  }
+
+  input[type="number"].pnj-combat-input {
+    width: 52px !important;
+    height: 28px !important;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.05em;
+    color: var(--color-text);
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    padding: 0 2px;
+  }
+
+  .pnj-health-inputs {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .pnj-health-sep {
+    font-weight: 800;
+    color: var(--color-text-muted);
+  }
+
+  .pnj-health-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+    font-size: 0.8em;
+    font-weight: 700;
+  }
+
+  .pnj-health-label {
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+  }
+
+  .pnj-health-malus-badge {
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: var(--color-danger-bg);
+    color: var(--color-danger);
+    font-weight: 800;
+  }
+
+  /* Masque le badge rouge tant que malus_sante === 0 */
+  .pnj-malus-state[value="0"] + .pnj-health-status .pnj-health-malus-badge {
+    display: none;
+  }
+
+  /* ------------------------------------------------------------------------
+       3. NAVIGATION DES SOUS-ONGLETS PNJ
+       ------------------------------------------------------------------------ */
+  .pnj-subtabs-nav {
+    display: flex;
+    gap: 4px;
+    border-bottom: 2px solid var(--color-primary);
+    margin-bottom: 8px;
+  }
+  button[type="action"].pnj-subtab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 14px;
+    margin: 0;
+    background: var(--color-bg-subtle);
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    border-bottom: none;
+    border-radius: 4px 4px 0 0;
+    font-weight: 700;
+    font-size: 0.8em;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    .material-icons {
+      font-size: 15px;
+    }
+    &:hover {
+      background: var(--color-primary-hover);
+      color: var(--color-bg-card);
+    }
+  }
+  .pnj-subtab-state[value="attaques"] ~ .pnj-subtabs-nav .btn-pnj-attaques,
+  .pnj-subtab-state[value="capacites"] ~ .pnj-subtabs-nav .btn-pnj-capacites {
+    background: var(--color-primary);
+    color: var(--color-bg-card);
+  }
+  .pnj-subtab-panel {
+    display: none;
+  }
+  .pnj-subtab-state[value="attaques"] ~ .panel-pnj-attaques,
+  .pnj-subtab-state[value="capacites"] ~ .panel-pnj-capacites {
+    display: block;
+  }
+</style>

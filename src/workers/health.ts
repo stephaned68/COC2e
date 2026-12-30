@@ -1,5 +1,5 @@
 // src/workers/health.ts
-import { PALIERS_SANTE } from '../data/coc2e';
+import { PALIERS_SANTE, PNJ_HEALTH_TIERS } from '../data/coc2e';
 import { getAttrsAsync, toInt } from './utils';
 
 async function syncHealthState(forcedWounds?: number): Promise<void> {
@@ -53,6 +53,29 @@ async function updateHealingCapacity(): Promise<void> {
     cg: 3 + conVal,
   });
 }
+
+on('change:sante change:sante_max change:pnj', async () => {
+  const attrs = await getAttrsAsync(['pnj', 'sante', 'sante_max']);
+  if (toInt(attrs.pnj) !== 1) return; // Laisser le comportement standard PJ s'exécuter ailleurs
+
+  const santeMax = Math.max(1, toInt(attrs.sante_max) || 20);
+  const sante = Math.max(0, toInt(attrs.sante));
+  const step = santeMax / 4;
+
+  // Détermine l'index de palier (0 à 4)
+  // Ex. pour sante_max = 20 (step = 5) :
+  // 0..4 -> 0 (Indemne, 0) | 5..9 -> 1 (-1) | 10..14 -> 2 (-3) | 15..19 -> 3 (-5) | >=20 -> 4 (-10)
+  const tierIndex = sante >= santeMax
+    ? 4
+    : Math.min(3, Math.floor(sante / step));
+
+  const tier = PNJ_HEALTH_TIERS[tierIndex];
+
+  setAttrs({
+    malus_sante: tier.malus,
+    sante_etat_label: tier.label,
+  });
+});
 
 on('change:con', () => {
   void updateHealingCapacity();

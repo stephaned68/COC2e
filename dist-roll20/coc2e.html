@@ -18,7 +18,20 @@
   <input type="hidden" name="attr_version" value="1.0.0">
   <input type="hidden" name="attr_version_fiche" value="">
 </div>
-  
+
+  <input type="hidden" class="pnj-state" name="attr_pnj" value="0">
+
+  <div class="top-sheet-bar">
+    <label class="pnj-switch-label" title="Basculer entre fiche PJ et fiche simplifi&#xe9;e PNJ">
+      <input type="checkbox" name="attr_pnj" value="1">
+      <span class="pnj-switch-track">
+        <span class="pnj-switch-thumb"></span>
+      </span>
+      <span class="material-icons">groups</span>
+      
+    </label>
+  </div>
+
   <header class="header">
   
   <div class="header-logo-box">
@@ -108,7 +121,7 @@
       </button>
   </nav>
 
-  <div class="tab-panel panel-caracteristiques">
+  <div class="tab-panel panel-caracteristiques pj-only">
     <div class="tab-caracteristiques">
   
   <div class="top-two-cols">
@@ -721,8 +734,184 @@
 
 </div>
   </div>
+  
+  <div class="tab-panel panel-caracteristiques pnj-only">
+    <div class="pnj-caracs-container">
+  
+  <div class="pnj-card pnj-stats-grid">
+    <div class="pnj-stat-box">
+        <button type="action" name="act_pnj_roll_agi" class="pnj-stat-btn" title="Test de AGI">
+          <span class="d20-icon">t</span>
+          <span>AGI</span>
+        </button>
+        <input type="number" name="attr_agi" value="0" class="pnj-stat-input">
+      </div><div class="pnj-stat-box">
+        <button type="action" name="act_pnj_roll_con" class="pnj-stat-btn" title="Test de CON">
+          <span class="d20-icon">t</span>
+          <span>CON</span>
+        </button>
+        <input type="number" name="attr_con" value="0" class="pnj-stat-input">
+      </div><div class="pnj-stat-box">
+        <button type="action" name="act_pnj_roll_for" class="pnj-stat-btn" title="Test de FOR">
+          <span class="d20-icon">t</span>
+          <span>FOR</span>
+        </button>
+        <input type="number" name="attr_for" value="0" class="pnj-stat-input">
+      </div><div class="pnj-stat-box">
+        <button type="action" name="act_pnj_roll_per" class="pnj-stat-btn" title="Test de PER">
+          <span class="d20-icon">t</span>
+          <span>PER</span>
+        </button>
+        <input type="number" name="attr_per" value="0" class="pnj-stat-input">
+      </div>
 
-  <div class="tab-panel panel-capacites">
+    <div class="pnj-stat-box">
+        <button type="action" name="act_pnj_roll_cha" class="pnj-stat-btn" title="Test de CHA">
+          <span class="d20-icon">t</span>
+          <span>CHA</span>
+        </button>
+        <input type="number" name="attr_cha" value="0" class="pnj-stat-input">
+      </div><div class="pnj-stat-box">
+        <button type="action" name="act_pnj_roll_int" class="pnj-stat-btn" title="Test de INT">
+          <span class="d20-icon">t</span>
+          <span>INT</span>
+        </button>
+        <input type="number" name="attr_int" value="0" class="pnj-stat-input">
+      </div><div class="pnj-stat-box">
+        <button type="action" name="act_pnj_roll_vol" class="pnj-stat-btn" title="Test de VOL">
+          <span class="d20-icon">t</span>
+          <span>VOL</span>
+        </button>
+        <input type="number" name="attr_vol" value="0" class="pnj-stat-input">
+      </div>
+
+    
+    <div class="pnj-stat-box pnj-tai-box">
+      <div class="pnj-stat-header-static" title="Taille du PNJ (1 &#xe0; 9)">
+        <span>TAI</span>
+      </div>
+      <input type="number" name="attr_tai" value="4" min="1" max="9" class="pnj-stat-input">
+    </div>
+  </div>
+
+  
+  <div class="pnj-card pnj-combat-bar">
+    
+    <div class="pnj-combat-block">
+      <button type="action" name="act_pnj_roll_init" class="pnj-combat-btn" title="Envoyer l'Initiative au Turn Tracker">
+        <span class="material-icons">bolt</span>
+        <span>INIT</span>
+      </button>
+      <input type="number" name="attr_init" value="10" class="pnj-combat-input">
+    </div>
+
+    
+    <div class="pnj-combat-block">
+      <div class="pnj-combat-label">
+        <span class="material-icons">shield</span>
+        <span>DEF</span>
+      </div>
+      <input type="number" name="attr_def" value="10" class="pnj-combat-input">
+    </div>
+
+    
+    <div class="pnj-combat-block pnj-health-block">
+      <div class="pnj-combat-label">
+        <span class="material-icons">favorite</span>
+        <span>SANT&#xc9;</span>
+      </div>
+      <div class="pnj-health-inputs">
+        <input type="number" name="attr_sante" value="0" min="0" class="pnj-combat-input" title="Points de d&#xe9;g&#xe2;ts subis (0 = Indemne)">
+        <span class="pnj-health-sep">/</span>
+        <input type="number" name="attr_sante_max" value="20" min="1" class="pnj-combat-input" title="Sant&#xe9; maximale du PNJ">
+      </div>
+
+      
+      <input type="hidden" class="pnj-malus-state" name="attr_malus_sante" value="0">
+      <div class="pnj-health-status">
+        <span class="pnj-health-label" name="attr_sante_etat_label"></span>
+        <span class="pnj-health-malus-badge">
+          <span name="attr_malus_sante"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="pnj-subtabs-wrapper">
+    <input type="hidden" class="pnj-subtab-state" name="attr_pnj_subtab" value="attaques">
+
+    <div class="pnj-subtabs-nav">
+      <button type="action" name="act_pnj_subtab_attaques" class="pnj-subtab-btn btn-pnj-attaques">
+        <span class="material-icons">sports_martial_arts</span>
+        <span>Attaques</span>
+      </button>
+
+      <button type="action" name="act_pnj_subtab_capacites" class="pnj-subtab-btn btn-pnj-capacites">
+        <span class="material-icons">auto_awesome</span>
+        <span>Capacit&#xe9;s sp&#xe9;ciales</span>
+      </button>
+    </div>
+
+    <div class="pnj-subtab-panel panel-pnj-attaques">
+      <div class="pnj-attaques-section">
+  <div class="pnj-armes-header">
+    <span class="col-roll"></span>
+    <span class="col-nom">Attaque / Arme</span>
+    <span class="col-att" title="Bonus d'attaque fixe">Attaque</span>
+    <span class="col-dm" title="Expression de d&#xe9;s de d&#xe9;g&#xe2;ts (ex: 1d6, 1d8+2)">D&#xe9;g&#xe2;ts</span>
+    <span class="col-critdm" title="Bonus de d&#xe9;g&#xe2;ts en cas de r&#xe9;ussite critique">+Crit.</span>
+  </div>
+
+  <fieldset class="repeating_pnjarmes">
+    <div class="pnjarme-item">
+      <div class="pnjarme-main-row">
+        <button type="action" name="act_pnjarme-btn" class="pnjarme-roll-btn" title="Lancer l'attaque">
+          <span class="d20-icon">t</span>
+        </button>
+
+        <input type="text" name="attr_pnjarme-nom" placeholder="Nom de l'attaque (ex: Morsure, Pistolet...)" class="pnjarme-nom-input">
+
+        <input type="number" name="attr_pnjarme-att" value="0" class="pnjarme-att-input" title="Bonus d'attaque fixe">
+
+        <input type="text" name="attr_pnjarme-dm" placeholder="1d6" class="pnjarme-dm-input" title="Expression de d&#xe9;g&#xe2;ts (ex: 1d6, 1d8+2)">
+
+        <input type="number" name="attr_pnjarme-critdm" value="0" min="0" class="pnjarme-critdm-input" title="Bonus de d&#xe9;g&#xe2;ts critique">
+      </div>
+
+      <div class="pnjarme-special-row">
+        <span class="pnjarme-special-label">Sp&#xe9;cial :</span>
+        <input type="text" name="attr_pnjarme-special" placeholder="Effet sp&#xe9;cial, port&#xe9;e, poison, renversement..." class="pnjarme-special-input">
+      </div>
+    </div>
+  </fieldset>
+</div>
+    </div>
+
+    <div class="pnj-subtab-panel panel-pnj-capacites">
+      <div class="pnj-capacites-section">
+  <fieldset class="repeating_pnjrolls">
+    <div class="pnjroll-item">
+      <div class="pnjroll-header-row">
+        <button type="action" name="act_pnjroll-btn" class="pnjroll-chat-btn" title="Envoyer la capacit&#xe9; sp&#xe9;ciale dans le chat">
+          <span class="material-icons">chat_bubble_outline</span>
+        </button>
+
+        <input type="text" name="attr_pnjroll-nom" placeholder="Nom de la capacit&#xe9; sp&#xe9;ciale (ex: R&#xe9;g&#xe9;n&#xe9;ration, Souffle de feu...)" class="pnjroll-nom-input">
+      </div>
+
+      <div class="pnjroll-desc-row">
+        <textarea name="attr_pnjroll-special" rows="1" placeholder="Description de la capacit&#xe9;, effets, jets en ligne [[1d6]]..." class="pnjroll-special-textarea"></textarea>
+      </div>
+    </div>
+  </fieldset>
+</div>
+    </div>
+  </div>
+</div>
+  </div>
+
+  <div class="tab-panel panel-capacites pj-only">
     <div class="tab-capacites">
   
   <div class="voies-grid">
@@ -1547,7 +1736,7 @@
 </div>
   </div>
 
-  <div class="tab-panel panel-equipement">
+  <div class="tab-panel panel-equipement pj-only">
     <div class="tab-equipement">
   
   <div class="panel full-width">
@@ -1927,7 +2116,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       {{#rollGreater() computed::roll 0}}
         <div class="sheet-tpl-crit-banner">
           {{#degats}}COUP{{/degats}}
-          {{^degats}}SUCC&#xc8;S{{/degats}}    
+          {{^degats}}SUCC&#xc8;S{{/degats}}
           <span> CRITIQUE !</span>
         </div>
       {{/rollGreater() computed::roll 0}}
@@ -2219,6 +2408,13 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       critRangeBonus: 2,
       description: "Concentre le feu sur une cible : plage critique augment\xE9e de +2 (cumulable). Vide le chargeur."
     }
+  ];
+  var PNJ_HEALTH_TIERS = [
+    { label: "Indemne", malus: 0 },
+    { label: "Contusionn\xE9", malus: -1 },
+    { label: "Affaibli", malus: -3 },
+    { label: "Bless\xE9", malus: -5 },
+    { label: "Mourant", malus: -10 }
   ];
   var CHANGELOG = [
     {
@@ -2643,7 +2839,9 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
   function updateStatTotal(statKey) {
     const baseAttr = `${statKey}_base`;
     const buffAttr = `${statKey}_buff`;
-    getAttrs([baseAttr, buffAttr], (values) => {
+    getAttrs(["pnj", baseAttr, buffAttr], (values) => {
+      if (toBool(values.pnj))
+        return;
       const baseVal = toInt(values[baseAttr], 0);
       const buffVal = toInt(values[buffAttr], 0);
       setAttrs({
@@ -2665,6 +2863,7 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
   // src/workers/combat.ts
   async function updateCombatStats() {
     const values = await getAttrsAsync2([
+      "pnj",
       "for",
       "agi",
       "int",
@@ -2676,6 +2875,8 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       "malus_sante",
       "prm_3d6"
     ]);
+    if (toBool(values.pnj))
+      return;
     const use3d6 = toBool(values.prm_3d6);
     const str = toInt(values.for);
     const agi = toInt(values.agi);
@@ -2723,13 +2924,13 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
   on("sheet:opened", () => {
     void updateCombatStats();
   });
-  on("clicked:roll_init", async () => {
-    const values = await getAttrsAsync2(["character_name", "init"]);
-    const charName = values.character_name || "Personnage";
-    const initVal = toInt(values.init, 10);
+  on(clickedEvent(["roll_init", "pnj_roll_init"]), async () => {
+    const values = await getAttrsAsync2(["character_name", "init", "pnj", "prm_3d6"]);
+    const charName = values.character_name || (toBool(values.pnj) ? "PNJ" : "Personnage");
+    const initVal = toInt(values.init, toBool(values.prm_3d6) ? 8 : 10);
     const rollFormula = `&{template:coc2} {{title=${charName}}} {{subtitle=Initiative}} {{roll=[[${initVal}[Initiative] &{tracker}]]}}`;
     startRoll(rollFormula, (results) => {
-      finishRoll(results.rollId);
+      finishRoll(results.rollId, { roll: 0 });
     });
   });
   on("clicked:roll_atc", async () => {
@@ -2944,6 +3145,19 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
       cg: 3 + conVal
     });
   }
+  on("change:sante change:sante_max change:pnj", async () => {
+    const attrs = await getAttrsAsync2(["pnj", "sante", "sante_max"]);
+    if (toInt(attrs.pnj) !== 1) return;
+    const santeMax = Math.max(1, toInt(attrs.sante_max) || 20);
+    const sante = Math.max(0, toInt(attrs.sante));
+    const step = santeMax / 4;
+    const tierIndex = sante >= santeMax ? 4 : Math.min(3, Math.floor(sante / step));
+    const tier = PNJ_HEALTH_TIERS[tierIndex];
+    setAttrs({
+      malus_sante: tier.malus,
+      sante_etat_label: tier.label
+    });
+  });
   on("change:con", () => {
     void updateHealingCapacity();
   });
@@ -3703,6 +3917,60 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     void checkAndMigrateSheet();
   });
 
+  // src/workers/npc.ts
+  on(clickedEvent(["pnj_subtab_attaques", "pnj_subtab_capacites"]), (eventInfo) => {
+    const target = eventInfo.triggerName.replace("clicked:pnj_subtab_", "");
+    setAttrs({ pnj_subtab: target });
+  });
+  on(clickedEvent(["pnjarme-btn"], "pnjarmes"), async (eventInfo) => {
+    const { section, rowId } = rptParse(eventInfo.triggerName);
+    if (!section || !rowId)
+      return;
+    const attrNom = rptAttr(section, "pnjarme-nom", rowId);
+    const attrAtt = rptAttr(section, "pnjarme-att", rowId);
+    const attrDm = rptAttr(section, "pnjarme-dm", rowId);
+    const attrCritDm = rptAttr(section, "pnjarme-critdm", rowId);
+    const attrSpecial = rptAttr(section, "pnjarme-special", rowId);
+    const attrs = await getAttrsAsync2([
+      attrNom,
+      attrAtt,
+      attrDm,
+      attrCritDm,
+      attrSpecial
+    ]);
+    const weaponName = toStr(attrs[attrNom]).trim() || "Attaque";
+    const attackBonus = toInt(attrs[attrAtt]);
+    const damageExpr = toStr(attrs[attrDm]).trim();
+    const critDamageBonus = toInt(attrs[attrCritDm]);
+    const specialText = toStr(attrs[attrSpecial]).trim();
+    rollDice({
+      subtitle: weaponName,
+      baseBonus: attackBonus,
+      bonusLabel: "Attaque",
+      applyHealthPenalty: true,
+      damage: damageExpr || void 0,
+      critDamageBonus: critDamageBonus > 0 ? critDamageBonus : void 0,
+      specialText: specialText !== "" ? inLineRolls(specialText) : void 0
+    });
+  });
+  on(clickedEvent(["pnjroll-btn"], "pnjrolls"), async (eventInfo) => {
+    const { section, rowId } = rptParse(eventInfo.triggerName);
+    if (!section || !rowId)
+      return;
+    const attrNom = rptAttr(section, "pnjroll-nom", rowId);
+    const attrSpecial = rptAttr(section, "pnjroll-special", rowId);
+    const attrs = await getAttrsAsync2([attrNom, attrSpecial]);
+    const abilityName = toStr(attrs[attrNom]).trim() || "Capacit\xE9 sp\xE9ciale";
+    const specialText = toStr(attrs[attrSpecial]).trim();
+    rollDice({
+      subtitle: abilityName,
+      baseBonus: null,
+      applyHealthPenalty: false,
+      applyConditionPenalty: false,
+      specialText: specialText ? inLineRolls(specialText) : void 0
+    });
+  });
+
   // src/workers/index.ts
   on("sheet:opened", function() {
     getAttrs(["character_token"], function(values) {
@@ -3718,6 +3986,12 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     on(`clicked:tab_${key}`, () => {
       setAttrs({ tab: key });
     });
+  });
+  on("change:pnj", async () => {
+    const attrs = await getAttrsAsync2(["pnj", "tab"]);
+    if (toBool(attrs.pnj) && (attrs.tab === "capacites" || attrs.tab === "equipement")) {
+      setAttrs({ tab: "caracteristiques" });
+    }
   });
   CARACTERISTIQUES.forEach(({ key, abbr, name }) => {
     on(clickedEvent([`roll_${key}`]), async () => {
@@ -3758,6 +4032,17 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
           sendChatCmd(abilityCmd);
         }
       }
+    });
+    on(clickedEvent([`pnj_roll_${key}`]), async () => {
+      const attrs = await getAttrsAsync2([key, "malus_sante"]);
+      const caracScore = toInt(attrs[key], 0);
+      const isPhysical = CARACS_PHYSIQUES.includes(key);
+      rollDice({
+        subtitle: `Test de ${name}`,
+        baseBonus: caracScore,
+        bonusLabel: name,
+        applyHealthPenalty: isPhysical
+      });
     });
   });
 })();

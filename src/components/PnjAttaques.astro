@@ -1,0 +1,188 @@
+---
+// src/components/PnjAttaques.astro
+---
+
+<div class="pnj-attaques-section">
+  <div class="pnj-armes-header">
+    <span class="col-roll"></span>
+    <span class="col-nom">Attaque / Arme</span>
+    <span class="col-att" title="Bonus d'attaque fixe">Attaque</span>
+    <span class="col-dm" title="Expression de dés de dégâts (ex: 1d6, 1d8+2)">Dégâts</span>
+    <span class="col-critdm" title="Bonus de dégâts en cas de réussite critique">+Crit.</span>
+  </div>
+
+  <fieldset class="repeating_pnjarmes">
+    <div class="pnjarme-item">
+      <div class="pnjarme-main-row">
+        <button
+          type="action"
+          name="act_pnjarme-btn"
+          class="pnjarme-roll-btn"
+          title="Lancer l'attaque"
+        >
+          <span class="d20-icon">t</span>
+        </button>
+
+        <input
+          type="text"
+          name="attr_pnjarme-nom"
+          placeholder="Nom de l'attaque (ex: Morsure, Pistolet...)"
+          class="pnjarme-nom-input"
+        />
+
+        <input
+          type="number"
+          name="attr_pnjarme-att"
+          value="0"
+          class="pnjarme-att-input"
+          title="Bonus d'attaque fixe"
+        />
+
+        <input
+          type="text"
+          name="attr_pnjarme-dm"
+          placeholder="1d6"
+          class="pnjarme-dm-input"
+          title="Expression de dégâts (ex: 1d6, 1d8+2)"
+        />
+
+        <input
+          type="number"
+          name="attr_pnjarme-critdm"
+          value="0"
+          min="0"
+          class="pnjarme-critdm-input"
+          title="Bonus de dégâts critique"
+        />
+      </div>
+
+      <div class="pnjarme-special-row">
+        <span class="pnjarme-special-label">Spécial :</span>
+        <input
+          type="text"
+          name="attr_pnjarme-special"
+          placeholder="Effet spécial, portée, poison, renversement..."
+          class="pnjarme-special-input"
+        />
+      </div>
+    </div>
+  </fieldset>
+</div>
+
+<style is:global lang="scss">
+  .pnj-armes-header {
+    display: grid;
+    grid-template-columns: 32px 1fr 64px 96px 64px;
+    gap: 6px;
+    padding: 0 8px 4px 8px;
+    font-size: 0.72em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-text-muted);
+
+    .col-att,
+    .col-dm,
+    .col-critdm {
+      text-align: center;
+    }
+  }
+
+  .pnjarme-item {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: 6px 8px;
+    margin-bottom: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .pnjarme-main-row {
+    display: grid;
+    grid-template-columns: 32px 1fr 64px 96px 64px;
+    gap: 6px;
+    align-items: center;
+  }
+
+  button[type="action"].pnjarme-roll-btn {
+    width: 30px !important;
+    height: 28px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-primary) !important;
+    color: var(--color-bg-card) !important;
+    border: none !important;
+    border-radius: 3px !important;
+    box-shadow: 0 2px 0 var(--color-primary-dark);
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+
+    &:hover {
+      background: var(--color-primary-hover) !important;
+    }
+
+    &:active {
+      background: var(--color-primary-dark) !important;
+      transform: translateY(1px);
+    }
+
+    .d20-icon {
+      font-size: 18px;
+    }
+  }
+
+  .pnjarme-main-row input[type="text"],
+  .pnjarme-main-row input[type="number"] {
+    width: 100% !important;
+    height: 28px !important;
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    background: var(--color-bg-subtle);
+    color: var(--color-text);
+    font-size: 0.9em;
+    padding: 0 6px;
+  }
+
+  .pnjarme-main-row input[type="number"],
+  .pnjarme-dm-input {
+    text-align: center;
+    font-weight: 700;
+  }
+
+  .pnjarme-special-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-left: 38px;
+  }
+
+  .pnjarme-special-label {
+    font-size: 0.75em;
+    font-weight: 700;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  input[type="text"].pnjarme-special-input {
+    width: 100% !important;
+    height: 24px !important;
+    border: 1px dashed var(--color-border);
+    border-radius: 3px;
+    background: transparent;
+    color: var(--color-text);
+    font-size: 0.85em;
+    padding: 0 6px;
+
+    &:focus {
+      background: var(--color-bg-subtle);
+      border-style: solid;
+      border-color: var(--color-primary);
+    }
+  }
+</style>

@@ -13,6 +13,8 @@ import {
   toStr,
   inLineRolls,
   toBool,
+  eventList,
+  clickedEvent,
 } from './utils';
 import { convertMod3d6, rollDice } from './rolls';
 import type { COC2Attributes } from '../types/coc2e';
@@ -23,6 +25,7 @@ import type { COC2Attributes } from '../types/coc2e';
  */
 async function updateCombatStats(): Promise<void> {
   const values = await getAttrsAsync([
+    'pnj',
     'for',
     'agi',
     'int',
@@ -34,6 +37,9 @@ async function updateCombatStats(): Promise<void> {
     'malus_sante',
     'prm_3d6'
   ]);
+  if (toBool(values.pnj))
+    return;
+
   const use3d6 = toBool(values.prm_3d6);
 
   const str = toInt(values.for);
@@ -92,15 +98,15 @@ on('sheet:opened', () => {
 /* ==========================================================================
    STATIC INITIATIVE & COMBAT ROLLS (ATC, ATD)
    ========================================================================== */
-on('clicked:roll_init', async () => {
-  const values = await getAttrsAsync(['character_name', 'init']);
-  const charName = values.character_name || 'Personnage';
-  const initVal = toInt(values.init, 10);
+on(clickedEvent(['roll_init', 'pnj_roll_init']) as string, async () => {
+  const values = await getAttrsAsync(['character_name', 'init', 'pnj', 'prm_3d6']);
+  const charName = values.character_name || (toBool(values.pnj) ? 'PNJ' : 'Personnage');
+  const initVal = toInt(values.init, (toBool(values.prm_3d6) ? 8 : 10));
 
   const rollFormula = `&{template:coc2} {{title=${charName}}} {{subtitle=Initiative}} {{roll=[[${initVal}[Initiative] &{tracker}]]}}`;
 
   startRoll(rollFormula, (results) => {
-    finishRoll(results.rollId);
+    finishRoll(results.rollId, { roll: 0 });
   });
 });
 

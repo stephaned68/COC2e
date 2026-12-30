@@ -187,10 +187,31 @@ export interface COC2VehiculeRow {
   'veh-voie': string;
 }
 
+export interface COC2NpcAttributes {
+  pnj: '0' | '1';
+  pnj_subtab: 'attaques' | 'capacites';
+  tai: Roll20Number;
+  sante_etat_label: string;
+}
+
+export interface COC2NpcAttackRow {
+  'pnjarme-nom': string;
+  'pnjarme-att': Roll20Number;
+  'pnjarme-dm': string;
+  'pnjarme-critdm': Roll20Number;
+  'pnjarme-special': string;
+}
+
+export interface COC2NpcRollRow {
+  'pnjroll-nom': string;
+  'pnjroll-special': string;
+}
+
 export type COC2Attributes = COC2StaticAttributes &
   COC2VoiesAttributes &
   COC2BuffListAttributes &
-  COC2ConditionsAttributes;
+  COC2ConditionsAttributes &
+  COC2NpcAttributes;
 
 export const REPEATING_SECTIONS = [
   'avantages',

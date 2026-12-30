@@ -1317,6 +1317,434 @@ button[type=action].weapon-roll-btn .d20-icon {
   border-width: 5px;
   border-style: solid;
   border-color: var(--color-primary-dark) transparent transparent transparent;
+}.pnj-armes-header {
+  display: grid;
+  grid-template-columns: 32px 1fr 64px 96px 64px;
+  gap: 6px;
+  padding: 0 8px 4px 8px;
+  font-size: 0.72em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+.pnj-armes-header .col-att,
+.pnj-armes-header .col-dm,
+.pnj-armes-header .col-critdm {
+  text-align: center;
+}
+
+.pnjarme-item {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 6px 8px;
+  margin-bottom: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pnjarme-main-row {
+  display: grid;
+  grid-template-columns: 32px 1fr 64px 96px 64px;
+  gap: 6px;
+  align-items: center;
+}
+
+button[type=action].pnjarme-roll-btn {
+  width: 30px !important;
+  height: 28px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-primary) !important;
+  color: var(--color-bg-card) !important;
+  border: none !important;
+  border-radius: 3px !important;
+  box-shadow: 0 2px 0 var(--color-primary-dark);
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+button[type=action].pnjarme-roll-btn:hover {
+  background: var(--color-primary-hover) !important;
+}
+button[type=action].pnjarme-roll-btn:active {
+  background: var(--color-primary-dark) !important;
+  transform: translateY(1px);
+}
+button[type=action].pnjarme-roll-btn .d20-icon {
+  font-size: 18px;
+}
+
+.pnjarme-main-row input[type=text],
+.pnjarme-main-row input[type=number] {
+  width: 100% !important;
+  height: 28px !important;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  background: var(--color-bg-subtle);
+  color: var(--color-text);
+  font-size: 0.9em;
+  padding: 0 6px;
+}
+
+.pnjarme-main-row input[type=number],
+.pnjarme-dm-input {
+  text-align: center;
+  font-weight: 700;
+}
+
+.pnjarme-special-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 38px;
+}
+
+.pnjarme-special-label {
+  font-size: 0.75em;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+input[type=text].pnjarme-special-input {
+  width: 100% !important;
+  height: 24px !important;
+  border: 1px dashed var(--color-border);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 0.85em;
+  padding: 0 6px;
+}
+input[type=text].pnjarme-special-input:focus {
+  background: var(--color-bg-subtle);
+  border-style: solid;
+  border-color: var(--color-primary);
+}.pnjroll-item {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 6px 8px;
+  margin-bottom: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pnjroll-header-row {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 6px;
+  align-items: center;
+}
+
+button[type=action].pnjroll-chat-btn {
+  width: 30px !important;
+  height: 28px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-primary) !important;
+  color: var(--color-bg-card) !important;
+  border: none !important;
+  border-radius: 3px !important;
+  box-shadow: 0 2px 0 var(--color-primary-dark);
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+button[type=action].pnjroll-chat-btn:hover {
+  background: var(--color-primary-hover) !important;
+}
+button[type=action].pnjroll-chat-btn:active {
+  background: var(--color-primary-dark) !important;
+  transform: translateY(1px);
+}
+button[type=action].pnjroll-chat-btn .material-icons {
+  font-size: 16px;
+}
+
+input[type=text].pnjroll-nom-input {
+  width: 100% !important;
+  height: 28px !important;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  background: var(--color-bg-subtle);
+  color: var(--color-text);
+  font-weight: 700;
+  font-size: 0.9em;
+  padding: 0 8px;
+}
+
+.pnjroll-desc-row {
+  padding-left: 38px;
+}
+
+textarea.pnjroll-special-textarea {
+  width: 100% !important;
+  min-height: 26px !important;
+  height: 26px;
+  resize: vertical;
+  border: 1px dashed var(--color-border);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 0.85em;
+  line-height: 1.35;
+  padding: 4px 6px;
+  box-sizing: border-box;
+  transition: height 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+textarea.pnjroll-special-textarea:focus {
+  height: 64px;
+  background: var(--color-bg-subtle);
+  border-style: solid;
+  border-color: var(--color-primary);
+}
+.pnj-caracs-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pnj-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 5px;
+  padding: 8px 10px;
+}
+
+/* ------------------------------------------------------------------------
+     1. GRILLE 4x2 DES CARACTÉRISTIQUES + TAI
+     ------------------------------------------------------------------------ */
+.pnj-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.pnj-stat-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 4px 8px;
+}
+
+button[type=action].pnj-stat-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 6px;
+  margin: 0;
+  background: var(--color-primary);
+  color: var(--color-bg-card);
+  border: none;
+  border-radius: 3px;
+  font-weight: 700;
+  font-size: 0.85em;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+button[type=action].pnj-stat-btn:hover {
+  background: var(--color-primary-hover);
+}
+button[type=action].pnj-stat-btn:active {
+  background: var(--color-primary-dark);
+}
+button[type=action].pnj-stat-btn .d20-icon {
+  font-size: 16px;
+}
+
+.pnj-stat-header-static {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  background: var(--color-text-muted);
+  color: var(--color-bg-card);
+  border-radius: 3px;
+  font-weight: 700;
+  font-size: 0.85em;
+  letter-spacing: 0.04em;
+}
+
+input[type=number].pnj-stat-input {
+  width: 48px !important;
+  height: 28px !important;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.05em;
+  color: var(--color-text);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+/* ------------------------------------------------------------------------
+     2. BARRE COMBAT & SANTÉ (INIT | DEF | SANTÉ / SANTÉ MAX)
+     ------------------------------------------------------------------------ */
+.pnj-combat-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr 2.2fr;
+  gap: 10px;
+  align-items: center;
+}
+
+.pnj-combat-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 5px 10px;
+  gap: 8px;
+}
+
+button[type=action].pnj-combat-btn,
+.pnj-combat-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  font-size: 0.85em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+button[type=action].pnj-combat-btn {
+  padding: 3px 8px;
+  margin: 0;
+  background: var(--color-primary);
+  color: var(--color-bg-card);
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+button[type=action].pnj-combat-btn:hover {
+  background: var(--color-primary-hover);
+}
+button[type=action].pnj-combat-btn .material-icons {
+  font-size: 15px;
+}
+
+.pnj-combat-label {
+  color: var(--color-primary);
+}
+.pnj-combat-label .material-icons {
+  font-size: 16px;
+}
+
+input[type=number].pnj-combat-input {
+  width: 52px !important;
+  height: 28px !important;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.05em;
+  color: var(--color-text);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+.pnj-health-inputs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pnj-health-sep {
+  font-weight: 800;
+  color: var(--color-text-muted);
+}
+
+.pnj-health-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font-size: 0.8em;
+  font-weight: 700;
+}
+
+.pnj-health-label {
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+}
+
+.pnj-health-malus-badge {
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+  font-weight: 800;
+}
+
+/* Masque le badge rouge tant que malus_sante === 0 */
+.pnj-malus-state[value="0"] + .pnj-health-status .pnj-health-malus-badge {
+  display: none;
+}
+
+/* ------------------------------------------------------------------------
+     3. NAVIGATION DES SOUS-ONGLETS PNJ
+     ------------------------------------------------------------------------ */
+.pnj-subtabs-nav {
+  display: flex;
+  gap: 4px;
+  border-bottom: 2px solid var(--color-primary);
+  margin-bottom: 8px;
+}
+
+button[type=action].pnj-subtab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 14px;
+  margin: 0;
+  background: var(--color-bg-subtle);
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+  font-weight: 700;
+  font-size: 0.8em;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+button[type=action].pnj-subtab-btn .material-icons {
+  font-size: 15px;
+}
+button[type=action].pnj-subtab-btn:hover {
+  background: var(--color-primary-hover);
+  color: var(--color-bg-card);
+}
+
+.pnj-subtab-state[value=attaques] ~ .pnj-subtabs-nav .btn-pnj-attaques,
+.pnj-subtab-state[value=capacites] ~ .pnj-subtabs-nav .btn-pnj-capacites {
+  background: var(--color-primary);
+  color: var(--color-bg-card);
+}
+
+.pnj-subtab-panel {
+  display: none;
+}
+
+.pnj-subtab-state[value=attaques] ~ .panel-pnj-attaques,
+.pnj-subtab-state[value=capacites] ~ .panel-pnj-capacites {
+  display: block;
 }
 .voie-card {
   border: 1px solid var(--color-primary);
@@ -2881,4 +3309,94 @@ button[type=action].gear-btn:active {
   color: var(--color-primary-dark);
   background-color: rgba(66, 29, 60, 0.2);
   transform: rotate(90deg) scale(0.92);
+}
+
+.top-sheet-bar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+label.pnj-switch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  margin: 0;
+  padding: 3px 8px;
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+label.pnj-switch-label:hover {
+  border-color: var(--color-primary);
+}
+label.pnj-switch-label input[type=checkbox] {
+  display: none;
+}
+label.pnj-switch-label .pnj-switch-track {
+  position: relative;
+  display: inline-block;
+  width: 28px;
+  height: 15px;
+  background: var(--color-border);
+  border-radius: 10px;
+  transition: background-color 0.2s ease;
+}
+label.pnj-switch-label .pnj-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 11px;
+  height: 11px;
+  background: var(--color-bg-card);
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+}
+label.pnj-switch-label .material-icons {
+  font-size: 16px;
+  color: var(--color-text-muted);
+}
+label.pnj-switch-label .pnj-switch-text {
+  font-size: 0.75em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+label.pnj-switch-label input[type=checkbox]:checked ~ .pnj-switch-track {
+  background: var(--color-primary);
+}
+label.pnj-switch-label input[type=checkbox]:checked ~ .pnj-switch-track .pnj-switch-thumb {
+  transform: translateX(13px);
+}
+label.pnj-switch-label input[type=checkbox]:checked ~ .material-icons,
+label.pnj-switch-label input[type=checkbox]:checked ~ .pnj-switch-text {
+  color: var(--color-primary);
+}
+
+/* Par défaut (PJ : pnj="0"), on masque les éléments réservés aux PNJ */
+.pnj-state:not([value="1"]) ~ .pnj-only,
+.pnj-state:not([value="1"]) ~ .panel-parametres .pnj-only-param {
+  display: none !important;
+}
+
+/* Lorsque le mode PNJ est actif (pnj="1") */
+.pnj-state[value="1"] {
+  /* Masque les onglets Capacités et Équipement dans la barre de navigation */
+}
+.pnj-state[value="1"] ~ .tabs-nav .btn-capacites,
+.pnj-state[value="1"] ~ .tabs-nav .btn-equipement {
+  display: none !important;
+}
+.pnj-state[value="1"] {
+  /* Masque les panneaux PJ et paramètres exclusifs aux PJ */
+}
+.pnj-state[value="1"] ~ .pj-only,
+.pnj-state[value="1"] ~ .panel-parametres .pj-only-param {
+  display: none !important;
 }
