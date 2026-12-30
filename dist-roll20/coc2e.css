@@ -3381,7 +3381,7 @@ label.pnj-switch-label input[type=checkbox]:checked ~ .pnj-switch-text {
 
 /* Par défaut (PJ : pnj="0"), on masque les éléments réservés aux PNJ */
 .pnj-state:not([value="1"]) ~ .pnj-only,
-.pnj-state:not([value="1"]) ~ .panel-parametres .pnj-only-param {
+.pnj-state:not([value="1"]) ~ .panel-parametres .pnj-only {
   display: none !important;
 }
 
@@ -3397,6 +3397,6 @@ label.pnj-switch-label input[type=checkbox]:checked ~ .pnj-switch-text {
   /* Masque les panneaux PJ et paramètres exclusifs aux PJ */
 }
 .pnj-state[value="1"] ~ .pj-only,
-.pnj-state[value="1"] ~ .panel-parametres .pj-only-param {
+.pnj-state[value="1"] ~ .panel-parametres .pj-only {
   display: none !important;
 }

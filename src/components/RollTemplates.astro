@@ -24,13 +24,13 @@
         </div>
       {{/roll}}
 
-      {{#rollGreater() computed::roll 0}}
+      {{#rollTotal() computed::crit 1}}
         <div class="sheet-tpl-crit-banner">
           {{#degats}}COUP{{/degats}}
           {{^degats}}SUCCÈS{{/degats}}
           <span> CRITIQUE !</span>
         </div>
-      {{/rollGreater() computed::roll 0}}
+      {{/rollTotal() computed::crit 1}}
 
       {{#degats}}
         <div class="sheet-tpl-row">

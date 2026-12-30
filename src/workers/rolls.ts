@@ -1,5 +1,6 @@
 // src/workers/rolls.ts
 
+import { isNoSubstitutionTemplateLiteral } from 'typescript';
 import type { ModeDeValue } from '../data/coc2e';
 import { inLineRolls, toBool, toInt, toStr } from './utils';
 
@@ -93,6 +94,7 @@ export function rollDice(options: RollOptions): void {
   
   const attrs = [
     'character_name',
+    'pnj',
     'mode_de',
     'malus_sante',
     'malus_etats_tests',
@@ -100,6 +102,7 @@ export function rollDice(options: RollOptions): void {
     'prm_whisper_mode',
     'prm_reset_mode_de',
     'prm_3d6',
+    'prm_pnj_crit',
   ];
 
   if (conditionModAttr) {
@@ -154,7 +157,10 @@ export function rollDice(options: RollOptions): void {
             : '1d20';
     }
 
-    // Apply Roll20 critical fail (1) and critical success threshold (cs>X)
+    if (toBool(values.pnj) && !toBool(values.prm_pnj_crit))
+      effectiveCritSuccess = 99;
+
+    // Apply Roll20 critical fail and critical success threshold
     const diceWithCrit = `${rollDiceExpr}cf<${effectiveCritFail}cs>${effectiveCritSuccess}`;
 
     const blocks: string[] = [
@@ -237,16 +243,16 @@ export function rollDice(options: RollOptions): void {
               : rollMode === 'malus'
                 ? Math.min(...rollData.dice)
                 : rollData.dice[0];
-          isCrit = keptDie >= critThreshold;
+          isCrit = keptDie >= effectiveCritSuccess;
         }
       }
 
-      const computed: Record<string, number> = {
-        roll: isCrit ? 1 : 0,
+      const computed: Record<string, string> = {
+        crit: isCrit ? '[[1]]' : '[[0]]',
       };
 
       if (damage && critDamageBonus > 0) {
-        computed.critbonus = isCrit ? critDamageBonus : 0;
+        computed.critbonus = isCrit ? `[[${critDamageBonus}]]` : '[[0]]';
       }
 
       finishRoll(results.rollId, computed);

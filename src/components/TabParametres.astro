@@ -54,7 +54,7 @@ import { CHANGELOG } from '../data/coc2e';
           </label>
         </div>
 
-        <div class="setting-row">
+        <div class="setting-row pj-only">
           <div class="setting-info">
             <span class="setting-title">Réinitialiser la manœuvre après chaque attaque</span>
             <span class="setting-desc">Repasse automatiquement sur « Aucune manœuvre » après avoir lancé une attaque</span>
@@ -64,21 +64,35 @@ import { CHANGELOG } from '../data/coc2e';
             <span class="toggle-slider"></span>
           </label>
         </div>
+        
+        <div class="setting-row pj-only">
+          <div class="setting-info">
+            <span class="setting-title">Nom de l'échelle d'évolution</span>
+            <span class="setting-desc"></span>
+          </div>
+          <input
+            type="text"
+            name="attr_prm_echelle_nom"
+            value="du Héros"
+            placeholder="du Héros"
+            class="setting-text-input"
+          />
+        </div>
+  
+        <div class="setting-row pnj-only">
+          <div class="setting-info">
+            <span class="setting-title">Réussite critique autorisée</span>
+            <span class="setting-desc">
+              Permet au PNJ d'obtenir des réussites critiques (désactiver pour les adversaires mineurs).
+            </span>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" name="attr_prm_pnj_crit" value="1" />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
       </div>
 
-      <div class="setting-row">
-        <div class="setting-info">
-          <span class="setting-title">Nom de l'échelle d'évolution</span>
-          <span class="setting-desc"></span>
-        </div>
-        <input
-          type="text"
-          name="attr_prm_echelle_nom"
-          value="du Héros"
-          placeholder="du Héros"
-          class="setting-text-input"
-        />
-      </div>
     </div>
   </div>
 

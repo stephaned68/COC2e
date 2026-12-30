@@ -461,7 +461,7 @@ import RollTemplate from '../components/RollTemplates.astro';
 
   /* Par défaut (PJ : pnj="0"), on masque les éléments réservés aux PNJ */
   .pnj-state:not([value="1"]) ~ .pnj-only,
-  .pnj-state:not([value="1"]) ~ .panel-parametres .pnj-only-param {
+  .pnj-state:not([value="1"]) ~ .panel-parametres .pnj-only {
     display: none !important;
   }
 
@@ -475,7 +475,7 @@ import RollTemplate from '../components/RollTemplates.astro';
 
     /* Masque les panneaux PJ et paramètres exclusifs aux PJ */
     ~ .pj-only,
-    ~ .panel-parametres .pj-only-param {
+    ~ .panel-parametres .pj-only {
       display: none !important;
     }
   }

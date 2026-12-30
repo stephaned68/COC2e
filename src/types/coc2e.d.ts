@@ -192,6 +192,7 @@ export interface COC2NpcAttributes {
   pnj_subtab: 'attaques' | 'capacites';
   tai: Roll20Number;
   sante_etat_label: string;
+  prm_pnj_crit: '0' | '1';
 }
 
 export interface COC2NpcAttackRow {
