@@ -514,42 +514,39 @@
   
   <div class="panel full-width">
     <div class="panel-header-with-stats">
-      <h3>Avantages & D&#xe9;savantages</h3>
+      <h3>Traits distinctifs</h3>
 
-      <input type="hidden" class="av-status-tracker" name="attr_av_equilibre" value="ok">
+      <input type="hidden" class="av-status-tracker" name="attr_traits_equilibre" value="ok">
       <div class="av-summary-badges">
         <span class="av-badge" title="Total des points d&#xe9;pens&#xe9;s en avantages (maximum 5)">
-          Avantages : <span name="attr_av_points_positifs"></span> / 5
+          Avantages : <span name="attr_traits_points_positifs"></span> / 5
         </span>
         <span class="av-badge av-balance-badge" title="La somme des avantages (+) et d&#xe9;savantages (-) doit &#xea;tre &#xe9;gale &#xe0; 0">
           Solde :
           <input type="hidden" class="signed-val" name="attr_av_solde" value="0">
-          <span name="attr_av_solde" class="av-solde-val"></span>
+          <span name="attr_traits_solde" class="av-solde-val"></span>
         </span>
       </div>
     </div>
 
-    <fieldset class="repeating_avantages">
-      <div class="rep-line av-row">
-        <input type="text" name="attr_av-nom" placeholder="Nom du trait..." class="input-med">
+    <fieldset class="repeating_traits">
+      <div class="av-item">
+        <div class="av-main-row">
+          <input type="text" name="attr_trait-nom" placeholder="Nom de l'avantage ou du d&#xe9;savantage" class="av-nom-input">
+          <input type="number" name="attr_trait-cout" value="0" min="-3" max="3" class="av-cout-input" title="Co&#xfb;t en points (-3 &#xe0; +3)">
+        </div>
 
-        <select name="attr_av-cout" class="av-cost-select" title="Co&#xfb;t : positif (+1 &#xe0; +3) pour un avantage, n&#xe9;gatif (-1 &#xe0; -3) pour un d&#xe9;savantage">
-          <option value="3">+3 (Avantage)</option>
-          <option value="2">+2 (Avantage)</option>
-          <option value="1" selected>+1 (Avantage)</option>
-          <option value="-1">-1 (D&#xe9;savantage)</option>
-          <option value="-2">-2 (D&#xe9;savantage)</option>
-          <option value="-3">-3 (D&#xe9;savantage)</option>
-        </select>
+        <div class="av-sub-row">
+          <textarea name="attr_trait-effet" rows="1" placeholder="Effet du trait..." class="av-expandable-textarea av-effet-textarea"></textarea>
 
-        <input type="text" name="attr_av-effet" placeholder="Effet m&#xe9;canique et roleplay en jeu..." class="grow">
+          <textarea name="attr_trait-stats" rows="1" placeholder="Bonus de caracs (ex: FOR +1, AGI -1)" class="av-expandable-textarea av-stats-textarea"></textarea>
+        </div>
 
-        <button type="action" name="act_avantage-btn" class="chat-icon-btn" title="Afficher ce trait dans le chat">
-          <span class="material-icons">chat</span>
-        </button>
       </div>
     </fieldset>
+
   </div>
+
   
   <div class="panel full-width">
     <div class="panel-header-with-stats">
@@ -214001,48 +213998,48 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
   });
 
   // src/workers/traits.ts
-  var MAX_ADVANTAGE_POINTS = 5;
+  var MAX_TRAITS_POINTS = 5;
   async function updateTraitsBalance() {
-    const rows = await getRepeatingRowsAsync("avantages", ["av-cout"]);
+    const rows = await getRepeatingRowsAsync("traits", ["trait-cout"]);
     let positivePoints = 0;
     let netBalance = 0;
     for (const row of rows) {
-      const cost = toInt(row["av-cout"], 0);
+      const cost = toInt(row["trait-cout"], 0);
       if (cost > 0) {
         positivePoints += cost;
       }
       netBalance += cost;
     }
     let balanceStatus = "ok";
-    if (positivePoints > MAX_ADVANTAGE_POINTS) {
+    if (positivePoints > MAX_TRAITS_POINTS) {
       balanceStatus = "depassement";
     } else if (netBalance !== 0) {
       balanceStatus = "desequilibre";
     }
     setAttrs({
-      av_points_positifs: positivePoints,
-      av_solde: netBalance,
-      av_equilibre: balanceStatus
+      traits_points_positifs: positivePoints,
+      traits_solde: netBalance,
+      traits_equilibre: balanceStatus
     });
   }
-  on(repeatEvents("avantages", ["av-cout"], true), () => {
+  on(repeatEvents("avantages", ["trait-cout"], true), () => {
     void updateTraitsBalance();
   });
   on("sheet:opened", () => {
     void updateTraitsBalance();
   });
-  on("clicked:repeating_avantages:avantage-btn", async (eventInfo) => {
-    const rowPrefix = eventInfo.sourceAttribute.replace(/_avantage-btn$/, "");
+  on(clickedEvent(["trait-btn"], "traits"), async (eventInfo) => {
+    const rowPrefix = eventInfo.sourceAttribute.replace(/_trait-btn$/, "");
     const values = await getAttrsAsync2([
       "character_name",
-      `${rowPrefix}_av-nom`,
-      `${rowPrefix}_av-cout`,
-      `${rowPrefix}_av-effet`
+      `${rowPrefix}_trait-nom`,
+      `${rowPrefix}_trait-cout`,
+      `${rowPrefix}_trait-effet`
     ]);
     const charName = values.character_name || "Personnage";
-    const traitName = values[`${rowPrefix}_av-nom`] || "Trait distinctif";
-    const cost = toInt(values[`${rowPrefix}_av-cout`], 0);
-    const effect = values[`${rowPrefix}_av-effet`] || "";
+    const traitName = values[`${rowPrefix}_trait-nom`] || "Trait distinctif";
+    const cost = toInt(values[`${rowPrefix}_trait-cout`], 0);
+    const effect = values[`${rowPrefix}_trait-effet`] || "";
     const formattedCost = cost > 0 ? `+${cost}` : `${cost}`;
     const kindLabel = cost > 0 ? "Avantage" : "D\xE9savantage";
     const rollFormula = `&{template:coc2} {{title=${charName} }} {{subtitle=${kindLabel} (${formattedCost} pt) : ${traitName} }} {{desc=${inLineRolls(effect)} }}`;
@@ -214067,6 +214064,39 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
       return result;
     }, /* @__PURE__ */ new Map());
     setAttrs(Object.fromEntries(ranksAttained));
+  }
+  async function getApplicableTraitBonuses(statKey) {
+    const targetStat = normalize(statKey).slice(0, 3);
+    if (!targetStat || targetStat === "-")
+      return [];
+    const rows = await getRepeatingRowsAsync("traits", ["trait-nom", "trait-stats"]);
+    const results = [];
+    for (const row of rows) {
+      const rawStats = toStr(row["trait-stats"]).trim();
+      if (!rawStats)
+        continue;
+      const traitName = toStr(row["trait-nom"]).trim() || "Trait";
+      const entries = rawStats.split(/[\n,;]+/);
+      for (const entry of entries) {
+        const match = entry.trim().match(/^([a-zA-ZÀ-ÿ]+)\s*:?\s*([+-]?\d+)([ ]+\(.*\))?$/);
+        if (!match)
+          continue;
+        const parsedStat = normalize(match[1]).slice(0, 3);
+        const bonus = toInt(match[2]);
+        let circumstance = "";
+        if (match.length > 2)
+          circumstance = " " + match[3].trim().replace(/[()]/g, "");
+        if (parsedStat === targetStat && bonus !== 0) {
+          const formattedBonus = bonus > 0 ? `+${bonus}` : `${bonus}`;
+          results.push({
+            traitName: traitName + circumstance,
+            bonus,
+            label: `${traitName} (${formattedBonus}${circumstance})`
+          });
+        }
+      }
+    }
+    return results;
   }
   VOIES_INDICES.forEach((voieIdx) => {
     RANGS_INDICES.forEach((rangIdx) => {
@@ -214134,7 +214164,8 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
   });
   on(clickedEvent(["roll-btn"], "rolls"), async (eventInfo) => {
     const { section, rowId } = rptParse(eventInfo.sourceAttribute);
-    if (!section || !rowId) return;
+    if (!section || !rowId)
+      return;
     const nameAttr = rptAttr(section, "roll-nom", rowId);
     const caracAttr = rptAttr(section, "roll-carac", rowId);
     const modeAttr = rptAttr(section, "roll-mode", rowId);
@@ -214189,10 +214220,25 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
       const signedBonus = totalBonus >= 0 ? `+${totalBonus}` : `${totalBonus}`;
       subtitle = `${rollName} (${signedBonus})`;
     }
+    let traitBonus = 0;
+    let traitLabel = "";
+    const applicableTraits = await getApplicableTraitBonuses(selectedCarac);
+    if (applicableTraits.length > 0) {
+      const choices = [
+        "Aucun,0",
+        ...applicableTraits.map((t, idx) => `${t.label.replace(/[|,?}]/g, "")},${idx + 1}`)
+      ];
+      const { selected } = await askAsync(["Trait ?", ...choices]);
+      if (selected > 0 && applicableTraits[selected - 1]) {
+        const chosen = applicableTraits[selected - 1];
+        traitBonus = chosen.bonus;
+        traitLabel = chosen.label;
+      }
+    }
     rollDice({
-      subtitle: rollName,
-      baseBonus: hasCharacteristic ? totalBonus : null,
-      bonusLabel,
+      subtitle,
+      baseBonus: hasCharacteristic ? totalBonus + traitBonus : null,
+      bonusLabel: traitLabel ? `${bonusLabel} + ${traitLabel}` : bonusLabel,
       diceModeOverride: diceMode,
       applyHealthPenalty: isPhysical,
       specialText: descText

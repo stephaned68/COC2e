@@ -10,9 +10,12 @@ import {
 } from '../data/coc2e';
 
 import {
+  askAsync,
   clickedEvent,
   getAttrsAsync,
+  getRepeatingRowsAsync,
   inLineRolls,
+  normalize,
   rptAttr,
   rptParse,
   toBool,
@@ -21,6 +24,12 @@ import {
 } from './utils';
 
 import { rollDice } from './rolls';
+
+interface ApplicableTraitBonus {
+  traitName: string;
+  bonus: number;
+  label: string;
+}
 
 async function updateRanks(voieIdx?: number): Promise<void> {
   const rankAttrs: string[] = [];
@@ -37,6 +46,57 @@ async function updateRanks(voieIdx?: number): Promise<void> {
     return result;
   }, new Map<string, number>());
   setAttrs(Object.fromEntries(ranksAttained));
+}
+
+interface ApplicableTraitBonus {
+  traitName: string;
+  bonus: number;
+  label: string;
+}
+
+/**
+ * Reads repeating_traits and returns traits whose `trait-stats` mentions `statKey`
+ */
+async function getApplicableTraitBonuses(statKey: string): Promise<ApplicableTraitBonus[]> {
+  const targetStat = normalize(statKey).slice(0, 3);
+  if (!targetStat || targetStat === '-')
+    return [];
+
+  const rows = await getRepeatingRowsAsync('traits', ['trait-nom', 'trait-stats']);
+  const results: ApplicableTraitBonus[] = [];
+
+  for (const row of rows) {
+    const rawStats = toStr(row['trait-stats']).trim();
+    if (!rawStats)
+      continue;
+
+    const traitName = toStr(row['trait-nom']).trim() || 'Trait';
+    const entries = rawStats.split(/[\n,;]+/);
+
+    for (const entry of entries) {
+      // Matches "FOR +1", "agi -1", "Perception: +2", "int 1", etc.
+      const match = entry.trim().match(/^([a-zA-ZÀ-ÿ]+)\s*:?\s*([+-]?\d+)([ ]+\(.*\))?$/);
+      if (!match)
+        continue;
+
+      const parsedStat = normalize(match[1]).slice(0, 3);
+      const bonus = toInt(match[2]);
+      let circumstance = '';
+      if (match.length > 2)
+        circumstance = ' ' + match[3].trim().replace(/[()]/g, '');
+
+      if (parsedStat === targetStat && bonus !== 0) {
+        const formattedBonus = bonus > 0 ? `+${bonus}` : `${bonus}`;
+        results.push({
+          traitName: traitName + circumstance,
+          bonus,
+          label: `${traitName} (${formattedBonus}${circumstance})`,
+        });
+      }
+    }
+  }
+
+  return results;
 }
 
 VOIES_INDICES.forEach((voieIdx) => {
@@ -121,7 +181,8 @@ on(clickedEvent(['roll-toggle-btn'], 'rolls') as string, async (eventInfo) => {
 // Execute custom ability roll
 on(clickedEvent(['roll-btn'], 'rolls') as string, async (eventInfo) => {
   const { section, rowId } = rptParse(eventInfo.sourceAttribute);
-  if (!section || !rowId) return;
+  if (!section || !rowId)
+    return;
 
   const nameAttr = rptAttr(section, 'roll-nom', rowId);
   const caracAttr = rptAttr(section, 'roll-carac', rowId);
@@ -191,11 +252,27 @@ on(clickedEvent(['roll-btn'], 'rolls') as string, async (eventInfo) => {
     const signedBonus = totalBonus >= 0 ? `+${totalBonus}` : `${totalBonus}`;
     subtitle = `${rollName} (${signedBonus})`;
   }
-  
+
+  let traitBonus = 0;
+  let traitLabel = '';
+  const applicableTraits = await getApplicableTraitBonuses(selectedCarac);
+  if (applicableTraits.length > 0) {
+    const choices = [
+      'Aucun,0',
+      ...applicableTraits.map((t, idx) => `${t.label.replace(/[|,?}]/g, '')},${idx + 1}`),
+    ];
+    const { selected } = await askAsync([ 'Trait ?', ...choices ]);
+    if (selected > 0 && applicableTraits[selected - 1]) {
+      const chosen = applicableTraits[selected - 1];
+      traitBonus = chosen.bonus;
+      traitLabel = chosen.label;
+    }
+  }
+
   rollDice({
-    subtitle: rollName,
-    baseBonus: hasCharacteristic ? totalBonus : null,
-    bonusLabel,
+    subtitle,
+    baseBonus: hasCharacteristic ? totalBonus + traitBonus : null,
+    bonusLabel: traitLabel ? `${bonusLabel} + ${traitLabel}` : bonusLabel,
     diceModeOverride: diceMode,
     applyHealthPenalty: isPhysical,
     specialText: descText,

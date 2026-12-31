@@ -44,7 +44,7 @@ export const CARACS_PHYSIQUES: readonly CaracteristiqueKey[] = ['for', 'agi', 'c
 export const VOIES_INDICES = [1, 2, 3, 4, 5, 6] as const;
 export const RANGS_INDICES = [1, 2, 3, 4, 5] as const;
 export const REPEATING_SECTIONS = [
-  'avantages',
+  'traits',
   'armes',
   'rolls',
   'buffs',

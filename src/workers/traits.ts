@@ -1,6 +1,7 @@
 // src/workers/traits.ts
 
 import {
+  clickedEvent,
   getAttrsAsync,
   getRepeatingRowsAsync,
   inLineRolls,
@@ -8,19 +9,19 @@ import {
   toInt
 } from './utils';
 
-const MAX_ADVANTAGE_POINTS = 5;
+const MAX_TRAITS_POINTS = 5;
 
 /**
  * Recalculates total positive advantage points (max 5) and overall balance (must equal 0).
  */
 async function updateTraitsBalance(): Promise<void> {
-  const rows = await getRepeatingRowsAsync('avantages', ['av-cout']);
+  const rows = await getRepeatingRowsAsync('traits', ['trait-cout']);
 
   let positivePoints = 0;
   let netBalance = 0;
 
   for (const row of rows) {
-    const cost = toInt(row['av-cout'], 0);
+    const cost = toInt(row['trait-cout'], 0);
     if (cost > 0) {
       positivePoints += cost;
     }
@@ -28,20 +29,20 @@ async function updateTraitsBalance(): Promise<void> {
   }
 
   let balanceStatus: 'ok' | 'desequilibre' | 'depassement' = 'ok';
-  if (positivePoints > MAX_ADVANTAGE_POINTS) {
+  if (positivePoints > MAX_TRAITS_POINTS) {
     balanceStatus = 'depassement';
   } else if (netBalance !== 0) {
     balanceStatus = 'desequilibre';
   }
 
   setAttrs({
-    av_points_positifs: positivePoints,
-    av_solde: netBalance,
-    av_equilibre: balanceStatus,
+    traits_points_positifs: positivePoints,
+    traits_solde: netBalance,
+    traits_equilibre: balanceStatus,
   });
 }
 
-on(repeatEvents('avantages', [ 'av-cout' ], true), () => {
+on(repeatEvents('avantages', [ 'trait-cout' ], true), () => {
   void updateTraitsBalance();
 });
 
@@ -52,19 +53,19 @@ on('sheet:opened', () => {
 /* ==========================================================================
    CHAT DISPLAY FOR A TRAIT
    ========================================================================== */
-on('clicked:repeating_avantages:avantage-btn', async (eventInfo) => {
-  const rowPrefix = eventInfo.sourceAttribute.replace(/_avantage-btn$/, '');
+on(clickedEvent(['trait-btn'], 'traits') as string, async (eventInfo) => {
+  const rowPrefix = eventInfo.sourceAttribute.replace(/_trait-btn$/, '');
   const values = await getAttrsAsync([
     'character_name',
-    `${rowPrefix}_av-nom`,
-    `${rowPrefix}_av-cout`,
-    `${rowPrefix}_av-effet`,
+    `${rowPrefix}_trait-nom`,
+    `${rowPrefix}_trait-cout`,
+    `${rowPrefix}_trait-effet`,
   ]);
 
   const charName = values.character_name || 'Personnage';
-  const traitName = values[`${rowPrefix}_av-nom`] || 'Trait distinctif';
-  const cost = toInt(values[`${rowPrefix}_av-cout`], 0);
-  const effect = values[`${rowPrefix}_av-effet`] || '';
+  const traitName = values[`${rowPrefix}_trait-nom`] || 'Trait distinctif';
+  const cost = toInt(values[`${rowPrefix}_trait-cout`], 0);
+  const effect = values[`${rowPrefix}_trait-effet`] || '';
 
   const formattedCost = cost > 0 ? `+${cost}` : `${cost}`;
   const kindLabel = cost > 0 ? 'Avantage' : 'Désavantage';

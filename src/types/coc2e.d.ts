@@ -95,9 +95,9 @@ export interface COC2StaticAttributes extends COC2CaracAttributes {
   manoeuvre_active: ManoeuvreKey;
   manoeuvre_desc: string;
 
-  av_points_positifs: Roll20Number; // Somme des coûts > 0 (max 5)
-  av_solde: Roll20Number;           // Somme algébrique totale (doit être = 0)
-  av_equilibre: 'ok' | 'desequilibre' | 'depassement';
+  traits_points_positifs: Roll20Number; // Somme des coûts > 0 (max 5)
+  traits_solde: Roll20Number;           // Somme algébrique totale (doit être = 0)
+  traits_equilibre: 'ok' | 'desequilibre' | 'depassement';
 
   mod_conditions_att: Roll20Number;
   mod_conditions_man: Roll20Number;
@@ -125,11 +125,12 @@ export interface COC2StaticAttributes extends COC2CaracAttributes {
   version_fiche: string;
 }
 
-// Structure d'une ligne de repeating_avantages
-export interface COC2AvantageRow {
-  'av-nom': string;
-  'av-cout': Roll20Number; // -3 à +3 (non nul)
-  'av-effet': string;
+// Structure d'une ligne de repeating_traits
+export interface COC2TraitRow {
+  'trait-nom': string;
+  'trait-cout': Roll20Number; // -3 à +3 (non nul)
+  'trait-effet': string;
+  'trait-stats': string;
 }
 
 // Structure d'une ligne de repeating_armes
@@ -215,7 +216,7 @@ export type COC2Attributes = COC2StaticAttributes &
   COC2NpcAttributes;
 
 export const REPEATING_SECTIONS = [
-  'avantages',
+  'traits',
   'armes',
   'rolls',
   'buffs',

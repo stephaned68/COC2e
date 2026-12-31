@@ -188,57 +188,62 @@ import {
   <!-- 3. Section répétable : Avantages & Désavantages -->
   <div class="panel full-width">
     <div class="panel-header-with-stats">
-      <h3>Avantages & Désavantages</h3>
+      <h3>Traits distinctifs</h3>
 
-      <input type="hidden" class="av-status-tracker" name="attr_av_equilibre" value="ok" />
+      <input type="hidden" class="av-status-tracker" name="attr_traits_equilibre" value="ok" />
       <div class="av-summary-badges">
         <span class="av-badge" title="Total des points dépensés en avantages (maximum 5)">
-          Avantages : <span name="attr_av_points_positifs"></span> / 5
+          Avantages : <span name="attr_traits_points_positifs"></span> / 5
         </span>
         <span class="av-badge av-balance-badge" title="La somme des avantages (+) et désavantages (-) doit être égale à 0">
           Solde :
           <input type="hidden" class="signed-val" name="attr_av_solde" value="0" />
-          <span name="attr_av_solde" class="av-solde-val"></span>
+          <span name="attr_traits_solde" class="av-solde-val"></span>
         </span>
       </div>
     </div>
 
-    <fieldset class="repeating_avantages">
-      <div class="rep-line av-row">
-        <input
-          type="text"
-          name="attr_av-nom"
-          placeholder="Nom du trait..."
-          class="input-med"
-        />
+    <fieldset class="repeating_traits">
+      <div class="av-item">
+        <div class="av-main-row">
+          <input
+            type="text"
+            name="attr_trait-nom"
+            placeholder="Nom de l'avantage ou du désavantage"
+            class="av-nom-input"
+          />
+          <input
+            type="number"
+            name="attr_trait-cout"
+            value="0"
+            min="-3"
+            max="3"
+            class="av-cout-input"
+            title="Coût en points (-3 à +3)"
+          />
+        </div>
 
-        <select name="attr_av-cout" class="av-cost-select" title="Coût : positif (+1 à +3) pour un avantage, négatif (-1 à -3) pour un désavantage">
-          <option value="3">+3 (Avantage)</option>
-          <option value="2">+2 (Avantage)</option>
-          <option value="1" selected>+1 (Avantage)</option>
-          <option value="-1">-1 (Désavantage)</option>
-          <option value="-2">-2 (Désavantage)</option>
-          <option value="-3">-3 (Désavantage)</option>
-        </select>
+        <div class="av-sub-row">
+          <textarea
+            name="attr_trait-effet"
+            rows="1"
+            placeholder="Effet du trait..."
+            class="av-expandable-textarea av-effet-textarea"
+          ></textarea>
 
-        <input
-          type="text"
-          name="attr_av-effet"
-          placeholder="Effet mécanique et roleplay en jeu..."
-          class="grow"
-        />
+          <textarea
+            name="attr_trait-stats"
+            rows="1"
+            placeholder="Bonus de caracs (ex: FOR +1, AGI -1)"
+            class="av-expandable-textarea av-stats-textarea"
+          ></textarea>
+        </div>
 
-        <button
-          type="action"
-          name="act_avantage-btn"
-          class="chat-icon-btn"
-          title="Afficher ce trait dans le chat"
-        >
-          <span class="material-icons">chat</span>
-        </button>
       </div>
     </fieldset>
+
   </div>
+
   <!-- 4. Section répétable : Armes & Attaques -->
   <div class="panel full-width">
     <div class="panel-header-with-stats">
@@ -903,12 +908,95 @@ import {
     color: var(--color-bg-card);
   }
 
-  .av-cost-select {
+  /*.av-cost-select {
     width: 145px;
     font-weight: 700;
     border: 1px solid var(--color-border);
     border-radius: 3px;
     padding: 3px 4px;
+  }*/
+  .av-item {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: 6px 8px;
+    margin-bottom: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .av-main-row {
+    display: grid;
+    grid-template-columns: 1fr 56px;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .av-nom-input {
+    width: 100% !important;
+    height: 28px !important;
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    background: var(--color-bg-subtle);
+    color: var(--color-text);
+    font-weight: 700;
+    font-size: 0.9em;
+    padding: 0 8px;
+  }
+
+  .av-cout-input {
+    width: 100% !important;
+    height: 28px !important;
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    background: var(--color-bg-subtle);
+    color: var(--color-text);
+    font-weight: 700;
+    text-align: center;
+    padding: 0 4px;
+  }
+
+  .av-sub-row {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 6px;
+    width: 100%;
+    align-items: start;
+  }
+
+  textarea.av-expandable-textarea {
+    display: block;
+    width: 100% !important;
+    min-width: 0; /* Empêche le débordement dans une colonne CSS Grid */
+    min-height: 24px !important;
+    height: 24px;
+    resize: vertical;
+    border: 1px dashed var(--color-border);
+    border-radius: 3px;
+    background: transparent;
+    color: var(--color-text);
+    font-size: 0.85em;
+    line-height: 1.35;
+    padding: 3px 6px;
+    margin: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    transition: height 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+
+    &:focus {
+      height: 60px;
+      overflow-y: auto;
+      background: var(--color-bg-subtle);
+      border-style: solid;
+      border-color: var(--color-primary);
+    }
+  }
+
+  /* Légère distinction visuelle sur la ligne des bonus de caractéristiques */
+  textarea.av-stats-textarea {
+    font-weight: 600;
+    color: var(--color-primary-dark);
   }
 
   button[type="action"].chat-icon-btn {
