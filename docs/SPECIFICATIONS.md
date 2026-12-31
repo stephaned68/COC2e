@@ -28,12 +28,12 @@
 - **Contrôles répétables :** Bouton `+` à gauche (`&` en Pictos), cadenas fermé `(` / ouvert `)` à droite, bouton `+` masqué en mode édition (`.editmode`).
 - **Workers & Helpers (`src/workers/utils/`) :**
   - Code et commentaires en anglais ; enregistrement direct des listeners `on(...)` au niveau racine des modules importés par `src/workers/index.ts`.
-  - Utilisation systématique des helpers centralisés :
+  - Utilisation systématique des helpers centralisés exportés par `utils/index.ts` :
     - `async.ts` : `getAttrsAsync`, `getSectionIDsAsync`, `getSectionIDsOrderedAsync`, `getRepeatingRowsAsync` (préservation de `activeCharacterId`).
     - `cast.ts` : `toInt`, `toNum`, `toBool`, `toStr`.
-    - `chat.ts` : `sendChatCmd`, `sendChatCmdAsync`, `ask`, `askAsync(askParams: string | string[]): Promise<askResult>` (retourne `{ selected: number; choices: string[] }`).
-    - `events.ts` : `eventList`, `changeEvent`, `clickedEvent` (ex. `clickedEvent(['pnjarme-btn'], 'pnjarmes') as string`), `repeatEvents`.
-    - `repeat.ts` : `rptAttr(section, attrName, rowId?)`, `rptParse(triggerName)` (retourne `{ section, rowId, ... }`), `getSectionIDsOrdered`, `removeRepeatingAll`.
+    - `chat.ts` : `sendChatCmd`, `sendChatCmdAsync`, `askask(askParams: string | string[], callback: GenericCallback)`, `askAsync(askParams: string | string[]): Promise<askResult>` (retourne `{ selected: number; choices: string[] }`).
+    - `events.ts` : `eventList(eventName: string, attributes: string[], joinChar: string = ''): string | string[]`, `changeEvent(attributes: string[], section: string = ''): string`, `clickedEvent(buttons: string[], section: string = ''): string`, `repeatEvents(section: string, attributes: string[] = [], withRemove: boolean = true, withReorder: boolean = false): string`.
+    - `repeat.ts` : `rptAttr(section, attrName, rowId?)`, `function rptParse(fullRepeating: string): ParsedRepeatingAttribute` (retourne `{ section, rowId, attribute }`), `getSectionIDsOrdered(sectionName: COC2RepeatingSection, callback: GenericCallback)`, `removeRepeatingAll(sectionName: COC2RepeatingSection)`.
     - `text.ts` : `inLineRolls` (sur toutes les descriptions envoyées au chat), `normalize`, `contains`, `toKebabCase`, `capitalize`.
 - **Moteur de jets (`src/workers/rolls.ts`) :**
   - Fonction synchrone centralisée `rollDice(options: RollOptions)` (ne nécessite pas `await`) et utilitaire `convertMod3d6(mod)` gérant `mode_de`, `prm_3d6` (`use3d6`), `malus_sante`, `malus_etats_tests`, `conditionModAttr`, `demander_mod`, `prm_whisper_mode`, `prm_reset_mode_de`, `prm_pnj_crit_autorise`, seuils critiques (`critThreshold` / `critFailThreshold`) et dégâts.

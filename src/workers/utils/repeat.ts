@@ -2,7 +2,6 @@
 
 import type { GenericCallback } from '.';
 import type { COC2RepeatingSection } from '../../data/coc2e';
-import { getAttrsAsync, getSectionIDsAsync } from './async';
 import { toStr } from './cast';
 
 export interface ParsedRepeatingAttribute {
@@ -45,9 +44,7 @@ export function rptParse(fullRepeating: string): ParsedRepeatingAttribute {
   };
 }
 
-//type GenericCallback = <T>(item: T) => T;
-
-export function getSectionIDsOrdered(sectionName: COC2RepeatingSection, callback: GenericCallback) {
+export function getSectionIDsOrdered(sectionName: COC2RepeatingSection, callback: GenericCallback): void {
   getAttrs([`_reporder_${sectionName}`], function (v) {
     getSectionIDs(sectionName, function (idArray) {
       let reporderArray = v[`_reporder_${sectionName}`]

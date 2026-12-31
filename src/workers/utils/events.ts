@@ -11,10 +11,10 @@ export function changeEvent(attributes: string[], section: string = ''): string 
   return eventList('change', attributes, ' ') as string;
 }
 
-export function clickedEvent(buttons: string[], section: string = '') {
+export function clickedEvent(buttons: string[], section: string = ''): string {
   if (section !== '')
     buttons = buttons.map(attr => `repeating_${section}:${attr}`);
-  return eventList('clicked', buttons, ' ');
+  return eventList('clicked', buttons, ' ') as string;
 }
 
 export function repeatEvents(
@@ -22,7 +22,7 @@ export function repeatEvents(
   attributes: string[] = [],
   withRemove: boolean = true,
   withReorder: boolean = false
-) {
+): string {
   let change = '';
   if (attributes.length > 0)
     change = changeEvent(attributes, section);
