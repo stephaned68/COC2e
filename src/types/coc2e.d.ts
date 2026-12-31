@@ -113,13 +113,14 @@ export interface COC2StaticAttributes extends COC2CaracAttributes {
   rd_totale: Roll20Number;
   equipement_malus: Roll20Number;
   
-  param_subtab: 'parametres' | 'version';
+  param_subtab: 'parametres' | 'univers' | 'version';
   prm_3d6: Roll20Number;
   prm_whisper_mode: '' | '/w gm ';
   prm_reset_mode_de: '0' | '1';
   prm_echelle_nom: string; // Ex: "du Héros", "du Blues"...
   echelle_evolution: Roll20Number; // 0 à 20
   prm_reset_manoeuvre: '0' | '1';
+  prm_dm_explosifs: '0' | '1';
 
   version: string;
   version_fiche: string;

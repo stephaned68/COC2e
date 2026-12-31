@@ -2891,12 +2891,14 @@ button[type=action].veh-impact-btn .material-icons {
 }
 /* Pilotage de l'état actif et de l'affichage des sous-onglets Paramètres / Version */
 .param-subtab-state[value=parametres] ~ .subtabs-nav .btn-sub-parametres,
+.param-subtab-state[value=univers] ~ .subtabs-nav .btn-sub-univers,
 .param-subtab-state[value=version] ~ .subtabs-nav .btn-sub-version {
   background: var(--color-primary);
   color: var(--color-bg-card);
 }
 
 .param-subtab-state[value=parametres] ~ .panel-sub-parametres,
+.param-subtab-state[value=univers] ~ .panel-sub-univers,
 .param-subtab-state[value=version] ~ .panel-sub-version {
   display: block;
 }

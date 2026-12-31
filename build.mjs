@@ -65,4 +65,28 @@ fs.mkdirSync(OUT_DIR, { recursive: true });
 fs.writeFileSync(path.join(OUT_DIR, `${SHEET_NAME}.html`), toUnixLF(finalHtml), 'utf-8');
 fs.writeFileSync(path.join(OUT_DIR, `${SHEET_NAME}.css`), toUnixLF(finalCss), 'utf-8');
 
+import { CHANGELOG } from './src/data/coc2e.ts';
+const version = CHANGELOG[0].version;
+const date = CHANGELOG[0].date;
+
+const sheetJsonPath = path.resolve('dist-roll20/sheet.json');
+
+if (fs.existsSync(sheetJsonPath)) {
+  const sheetJson = JSON.parse(fs.readFileSync(sheetJsonPath, 'utf-8'));
+  const footerLine = `Version ${version} (${date})`;
+
+  // Supprime l'ancienne mention si elle existe déjà pour éviter les doublons
+  const cleanInstructions = (sheetJson.instructions || '').replace(
+    /Version\s*[^\n]+$/i,
+    ''
+  );
+
+  sheetJson.instructions = `${cleanInstructions} ${footerLine}`;
+
+  // Écriture en UTF-8 avec fins de ligne LF (\n)
+  const output = JSON.stringify(sheetJson, null, 2).replace(/\r\n/g, '\n') + '\n';
+  fs.writeFileSync(sheetJsonPath, output, 'utf-8');
+  console.log(`✅ sheet.json mis à jour : Version ${version} (${date})`);
+}
+
 console.log(`✅ Build terminé : ${OUT_DIR}/${SHEET_NAME}.html et ${OUT_DIR}/${SHEET_NAME}.css`);

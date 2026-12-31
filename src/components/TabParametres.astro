@@ -10,12 +10,15 @@ import { CHANGELOG } from '../data/coc2e';
     <button type="action" name="act_param_subtab_parametres" class="subtab-btn btn-sub-parametres">
       Paramètres
     </button>
+    <button type="action" name="act_param_subtab_univers" class="subtab-btn btn-sub-univers">
+      Univers
+    </button>
     <button type="action" name="act_param_subtab_version" class="subtab-btn btn-sub-version">
       Version
     </button>
   </nav>
 
-  <!-- Sous-onglet 1 : PARAMÈTRES -->
+  <!-- Sous-onglet PARAMÈTRES -->
   <div class="subtab-panel panel-sub-parametres">
     <div class="panel">
       <h3>Configuration générale de la fiche</h3>
@@ -64,20 +67,6 @@ import { CHANGELOG } from '../data/coc2e';
             <span class="toggle-slider"></span>
           </label>
         </div>
-        
-        <div class="setting-row pj-only">
-          <div class="setting-info">
-            <span class="setting-title">Nom de l'échelle d'évolution</span>
-            <span class="setting-desc"></span>
-          </div>
-          <input
-            type="text"
-            name="attr_prm_echelle_nom"
-            value="du Héros"
-            placeholder="du Héros"
-            class="setting-text-input"
-          />
-        </div>
   
         <div class="setting-row pnj-only">
           <div class="setting-info">
@@ -96,7 +85,41 @@ import { CHANGELOG } from '../data/coc2e';
     </div>
   </div>
 
-  <!-- Sous-onglet 2 : VERSION -->
+  <!-- Sous-onglet UNIVERS -->
+  <div class="subtab-panel panel-sub-univers">
+    <div class="panel">
+      <h3>Univers & Règles optionnelles</h3>
+
+      <div class="settings-list">
+                
+        <div class="setting-row pj-only">
+          <div class="setting-info">
+            <span class="setting-title">Nom de l'échelle d'évolution</span>
+            <span class="setting-desc"></span>
+          </div>
+          <input
+            type="text"
+            name="attr_prm_echelle_nom"
+            value="du Héros"
+            placeholder="du Héros"
+            class="setting-text-input"
+          />
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">Dégâts explosifs</span>
+            <span class="setting-desc">Relance le dé et ajoute tant que la valeur maximum est obtenue</span>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" name="attr_prm_dm_explosifs" value="1" />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Sous-onglet VERSION -->
   <div class="subtab-panel panel-sub-version">
     <div class="panel">
       <h3>Notes de version</h3>
@@ -123,12 +146,14 @@ import { CHANGELOG } from '../data/coc2e';
 <style is:global lang="scss">
   /* Pilotage de l'état actif et de l'affichage des sous-onglets Paramètres / Version */
   .param-subtab-state[value="parametres"] ~ .subtabs-nav .btn-sub-parametres,
+  .param-subtab-state[value="univers"] ~ .subtabs-nav .btn-sub-univers,
   .param-subtab-state[value="version"] ~ .subtabs-nav .btn-sub-version {
     background: var(--color-primary);
     color: var(--color-bg-card);
   }
 
   .param-subtab-state[value="parametres"] ~ .panel-sub-parametres,
+  .param-subtab-state[value="univers"] ~ .panel-sub-univers,
   .param-subtab-state[value="version"] ~ .panel-sub-version {
     display: block;
   }

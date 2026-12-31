@@ -367,7 +367,7 @@ export const PNJ_HEALTH_TIERS = [
 export const CHANGELOG = [
   {
     version: '1.0.0',
-    date: 'Décembre 2026',
+    date: '04/01/2027',
     changes: [
       'Création de la fiche Chroniques Oubliées Contemporain 2e édition.',
       'Gestion des caractéristiques (Base + Buff), valeurs de combat (Initiative, ATC, ATD, Défense) et échelle de santé (0–20) avec malus automatiques.',
@@ -376,6 +376,7 @@ export const CHANGELOG = [
       'Liste des équipements avec gestion des protections et des propriétés des objets.',
       'Liste des véhicules avec jets de manoeuvre et de collision.',
       'Moteur de résolution des jets avec d20 ou 3d6.',
+      'Fiche de PNJ simplifiée.',
     ],
   },
 ] as const;

@@ -103,6 +103,7 @@ export function rollDice(options: RollOptions): void {
     'prm_reset_mode_de',
     'prm_3d6',
     'prm_pnj_crit',
+    'prm_dm_explosifs',
   ];
 
   if (conditionModAttr) {
@@ -112,6 +113,7 @@ export function rollDice(options: RollOptions): void {
   getAttrs(attrs, (values) => {
     const charName = values.character_name || 'Personnage';
     const use3d6 = toBool(values.prm_3d6);
+    const explode = toBool(values.prm_dm_explosifs) ? '!' : '';
     const rawMode = diceModeOverride ?? (values.mode_de || '1d20');
     const shouldAskMod = askModifier && toBool(values.demander_mod);
     const whisperPrefix = toStr(values.prm_whisper_mode);
@@ -209,7 +211,10 @@ export function rollDice(options: RollOptions): void {
     }
 
     if (damage) {
-      blocks.push(`{{degats=[[${damage}]]}}`);
+      let dmExpr = damage;
+      if (explode !== '')
+        dmExpr = dmExpr.includes('+') ? dmExpr.replace('+', '!+') : dmExpr + '!';
+      blocks.push(`{{degats=[[${dmExpr}]]}}`);
       if (critDamageBonus > 0) {
         blocks.push(`{{critbonus=[[0]]}}`);
       }

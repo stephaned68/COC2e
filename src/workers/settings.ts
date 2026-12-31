@@ -10,6 +10,10 @@ on('clicked:param_subtab_parametres', () => {
   setAttrs({ param_subtab: 'parametres' });
 });
 
+on('clicked:param_subtab_univers', () => {
+  setAttrs({ param_subtab: 'univers' });
+});
+
 on('clicked:param_subtab_version', () => {
   setAttrs({ param_subtab: 'version' });
 });

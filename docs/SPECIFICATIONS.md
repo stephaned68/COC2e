@@ -116,6 +116,9 @@
 ## 6. Onglet Paramètres (`TabParametres.astro`, `settings.ts`)
 - **Sous-onglet *Paramètres* (`.settings-list` contenant des `.setting-row`) :**
   - **Communs (PJ & PNJ) :** `prm_3d6` (*Utilisation des 3d6*), `prm_whisper_mode` (*Visibilité des jets*), `prm_reset_mode_de` (*Réinitialiser le mode de dés après un jet*).
-  - **PJ uniquement (`.pj-only`) :** `prm_reset_manoeuvre`, `prm_echelle_nom`.
+  - **PJ uniquement (`.pj-only`) :** `prm_reset_manoeuvre`.
   - **PNJ uniquement (`.pnj-only`) :** `prm_pnj_crit_autorise` (*Réussite critique autorisée*, coché par défaut ; neutralise le seuil critique dans `rolls.ts` si décoché en mode PNJ).
+- **Sous-onglet *Univers* (`.settings-list` contenant des `.setting-row`) :**
+  - **PJ uniquement (`.pj-only`) :** `prm_echelle_nom`
+  - **Communs (PJ & PNJ) :** `prm_dm_explosifs` (jets de dégâts explosifs, ajoute ! dans la formule de dés de dégâts pour relancer et ajouter en cas de maximum au dé ex: 1d8!)
 - **Sous-onglet *Version* :** `CHANGELOG` + routine de migration automatique au `sheet:opened` comparant `version` et `version_fiche`.

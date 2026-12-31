@@ -35,7 +35,7 @@
   <header class="header">
   
   <div class="header-logo-box">
-    <img src="https://raw.githubusercontent.com/stephaned68/COC2e/master/assets/logo_coc.webp" alt="Chroniques Oubli&#xe9;es Contemporain 2e &#xe9;dition" class="game-logo" title="Version 1.0.0 D&#xe9;cembre 2026">
+    <img src="https://raw.githubusercontent.com/stephaned68/COC2e/master/assets/logo_coc.webp" alt="Chroniques Oubli&#xe9;es Contemporain 2e &#xe9;dition" class="game-logo" title="Version 1.0.0 04/01/2027">
   </div>
 
   
@@ -2000,6 +2000,9 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     <button type="action" name="act_param_subtab_parametres" class="subtab-btn btn-sub-parametres">
       Param&#xe8;tres
     </button>
+    <button type="action" name="act_param_subtab_univers" class="subtab-btn btn-sub-univers">
+      Univers
+    </button>
     <button type="action" name="act_param_subtab_version" class="subtab-btn btn-sub-version">
       Version
     </button>
@@ -2054,14 +2057,6 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
             <span class="toggle-slider"></span>
           </label>
         </div>
-        
-        <div class="setting-row pj-only">
-          <div class="setting-info">
-            <span class="setting-title">Nom de l'&#xe9;chelle d'&#xe9;volution</span>
-            <span class="setting-desc"></span>
-          </div>
-          <input type="text" name="attr_prm_echelle_nom" value="du H&#xe9;ros" placeholder="du H&#xe9;ros" class="setting-text-input">
-        </div>
   
         <div class="setting-row pnj-only">
           <div class="setting-info">
@@ -2081,6 +2076,34 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
   </div>
 
   
+  <div class="subtab-panel panel-sub-univers">
+    <div class="panel">
+      <h3>Univers & R&#xe8;gles optionnelles</h3>
+
+      <div class="settings-list">
+                
+        <div class="setting-row pj-only">
+          <div class="setting-info">
+            <span class="setting-title">Nom de l'&#xe9;chelle d'&#xe9;volution</span>
+            <span class="setting-desc"></span>
+          </div>
+          <input type="text" name="attr_prm_echelle_nom" value="du H&#xe9;ros" placeholder="du H&#xe9;ros" class="setting-text-input">
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">D&#xe9;g&#xe2;ts explosifs</span>
+            <span class="setting-desc">Relance le d&#xe9; et ajoute tant que la valeur maximum est obtenue</span>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" name="attr_prm_dm_explosifs" value="1">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+  
   <div class="subtab-panel panel-sub-version">
     <div class="panel">
       <h3>Notes de version</h3>
@@ -2089,10 +2112,10 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
         <div class="release-card">
             <div class="release-header">
               <span class="release-version">Version 1.0.0</span>
-              <span class="release-date">D&#xe9;cembre 2026</span>
+              <span class="release-date">04/01/2027</span>
             </div>
             <ul class="release-changes">
-              <li>Cr&#xe9;ation de la fiche Chroniques Oubli&#xe9;es Contemporain 2e &#xe9;dition.</li><li>Gestion des caract&#xe9;ristiques (Base + Buff), valeurs de combat (Initiative, ATC, ATD, D&#xe9;fense) et &#xe9;chelle de sant&#xe9; (0&#x2013;20) avec malus automatiques.</li><li>Support des jets normaux, avec d&#xe9; bonus ou d&#xe9; malus et modificateur circonstanciel optionnel.</li><li>Grille de 6 Voies, jets de capacit&#xe9;s personnalisables et syst&#xe8;me de buffs dynamiques.</li><li>Liste des &#xe9;quipements avec gestion des protections et des propri&#xe9;t&#xe9;s des objets.</li><li>Liste des v&#xe9;hicules avec jets de manoeuvre et de collision.</li><li>Moteur de r&#xe9;solution des jets avec d20 ou 3d6.</li>
+              <li>Cr&#xe9;ation de la fiche Chroniques Oubli&#xe9;es Contemporain 2e &#xe9;dition.</li><li>Gestion des caract&#xe9;ristiques (Base + Buff), valeurs de combat (Initiative, ATC, ATD, D&#xe9;fense) et &#xe9;chelle de sant&#xe9; (0&#x2013;20) avec malus automatiques.</li><li>Support des jets normaux, avec d&#xe9; bonus ou d&#xe9; malus et modificateur circonstanciel optionnel.</li><li>Grille de 6 Voies, jets de capacit&#xe9;s personnalisables et syst&#xe8;me de buffs dynamiques.</li><li>Liste des &#xe9;quipements avec gestion des protections et des propri&#xe9;t&#xe9;s des objets.</li><li>Liste des v&#xe9;hicules avec jets de manoeuvre et de collision.</li><li>Moteur de r&#xe9;solution des jets avec d20 ou 3d6.</li><li>Fiche de PNJ simplifi&#xe9;e.</li>
             </ul>
           </div>
       </div>
@@ -213245,7 +213268,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
   var CHANGELOG = [
     {
       version: "1.0.0",
-      date: "D\xE9cembre 2026",
+      date: "04/01/2027",
       changes: [
         "Cr\xE9ation de la fiche Chroniques Oubli\xE9es Contemporain 2e \xE9dition.",
         "Gestion des caract\xE9ristiques (Base + Buff), valeurs de combat (Initiative, ATC, ATD, D\xE9fense) et \xE9chelle de sant\xE9 (0\u201320) avec malus automatiques.",
@@ -213253,7 +213276,8 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
         "Grille de 6 Voies, jets de capacit\xE9s personnalisables et syst\xE8me de buffs dynamiques.",
         "Liste des \xE9quipements avec gestion des protections et des propri\xE9t\xE9s des objets.",
         "Liste des v\xE9hicules avec jets de manoeuvre et de collision.",
-        "Moteur de r\xE9solution des jets avec d20 ou 3d6."
+        "Moteur de r\xE9solution des jets avec d20 ou 3d6.",
+        "Fiche de PNJ simplifi\xE9e."
       ]
     }
   ];
@@ -213309,7 +213333,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
     }
     return previousId;
   }
-  function getAttrsAsync2(keys) {
+  function getAttrsAsync(keys) {
     const charId = getActiveCharacterId();
     let priorId = "";
     return new Promise((resolve, reject) => {
@@ -213321,7 +213345,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
       }
     }).finally(() => restoreCharId(priorId));
   }
-  function getSectionIDsAsync2(sectionName) {
+  function getSectionIDsAsync(sectionName) {
     const charId = getActiveCharacterId();
     let priorId = "";
     return new Promise((resolve, reject) => {
@@ -213334,12 +213358,12 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
     }).finally(() => restoreCharId(priorId));
   }
   async function getRepeatingRowsAsync(sectionName, fieldNames) {
-    const rowIds = await getSectionIDsAsync2(sectionName);
+    const rowIds = await getSectionIDsAsync(sectionName);
     if (rowIds.length === 0) return [];
     const allAttrs = rowIds.flatMap(
       (id) => fieldNames.map((field) => rptAttr(sectionName, field, id))
     );
-    const values = await getAttrsAsync2(allAttrs);
+    const values = await getAttrsAsync(allAttrs);
     return rowIds.map((rowId) => {
       const fieldsData = {};
       fieldNames.forEach((field) => {
@@ -213498,7 +213522,8 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
       "prm_whisper_mode",
       "prm_reset_mode_de",
       "prm_3d6",
-      "prm_pnj_crit"
+      "prm_pnj_crit",
+      "prm_dm_explosifs"
     ];
     if (conditionModAttr) {
       attrs.push(conditionModAttr);
@@ -213506,6 +213531,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
     getAttrs(attrs, (values) => {
       const charName = values.character_name || "Personnage";
       const use3d6 = toBool(values.prm_3d6);
+      const explode = toBool(values.prm_dm_explosifs) ? "!" : "";
       const rawMode = diceModeOverride ?? (values.mode_de || "1d20");
       const shouldAskMod = askModifier && toBool(values.demander_mod);
       const whisperPrefix = toStr(values.prm_whisper_mode);
@@ -213565,7 +213591,10 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
         blocks.push(`{{roll=[[${terms.join(" + ")}${trackerSuffix}]]}}`);
       }
       if (damage) {
-        blocks.push(`{{degats=[[${damage}]]}}`);
+        let dmExpr = damage;
+        if (explode !== "")
+          dmExpr = dmExpr.includes("+") ? dmExpr.replace("+", "!+") : dmExpr + "!";
+        blocks.push(`{{degats=[[${dmExpr}]]}}`);
         if (critDamageBonus > 0) {
           blocks.push(`{{critbonus=[[0]]}}`);
         }
@@ -213605,9 +213634,9 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
   // src/workers/actbtns.ts
   async function syncAllMacros() {
     const [charValues, weaponIds, rollIds] = await Promise.all([
-      getAttrsAsync2(["character_name"]),
-      getSectionIDsAsync2("armes"),
-      getSectionIDsAsync2("rolls")
+      getAttrsAsync(["character_name"]),
+      getSectionIDsAsync("armes"),
+      getSectionIDsAsync("rolls")
     ]);
     const charName = toStr(charValues.character_name, "Personnage");
     const updates = {};
@@ -213626,7 +213655,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
     const { section, rowId } = rptParse(eventInfo.sourceAttribute);
     if (!section || !rowId) return;
     const macroAttr = rptAttr("armes", "arme-action", rowId);
-    const values = await getAttrsAsync2(["character_name", macroAttr]);
+    const values = await getAttrsAsync(["character_name", macroAttr]);
     if (toStr(values[macroAttr]) !== "") return;
     const charName = toStr(values.character_name, "Personnage");
     setAttrs({
@@ -213637,7 +213666,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
     const { section, rowId } = rptParse(eventInfo.sourceAttribute);
     if (!section || !rowId) return;
     const macroAttr = rptAttr("rolls", "roll-macro", rowId);
-    const values = await getAttrsAsync2(["character_name", macroAttr]);
+    const values = await getAttrsAsync(["character_name", macroAttr]);
     if (toStr(values[macroAttr]) !== "") return;
     const charName = toStr(values.character_name, "Personnage");
     setAttrs({
@@ -213653,7 +213682,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
     const defAttrs = [`${base}-def-1`, `${base}-def-2`, `${base}-def-3`];
     const allPipAttrs = [...favAttrs, ...defAttrs];
     on(changeEvent(allPipAttrs), async () => {
-      const attrs = await getAttrsAsync2(allPipAttrs);
+      const attrs = await getAttrsAsync(allPipAttrs);
       const favCount = favAttrs.reduce((sum, attr) => sum + toInt(attrs[attr]), 0);
       const defCount = defAttrs.reduce((sum, attr) => sum + toInt(attrs[attr]), 0);
       const balance = Math.max(-3, Math.min(3, favCount - defCount));
@@ -213693,7 +213722,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
 
   // src/workers/combat.ts
   async function updateCombatStats() {
-    const values = await getAttrsAsync2([
+    const values = await getAttrsAsync([
       "pnj",
       "for",
       "agi",
@@ -213756,7 +213785,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
     void updateCombatStats();
   });
   on(clickedEvent(["roll_init", "pnj_roll_init"]), async () => {
-    const values = await getAttrsAsync2(["character_name", "init", "pnj", "prm_3d6"]);
+    const values = await getAttrsAsync(["character_name", "init", "pnj", "prm_3d6"]);
     const charName = values.character_name || (toBool(values.pnj) ? "PNJ" : "Personnage");
     const initVal = toInt(values.init, toBool(values.prm_3d6) ? 8 : 10);
     const rollFormula = `&{template:coc2} {{title=${charName}}} {{subtitle=Initiative}} {{roll=[[${initVal}[Initiative] &{tracker}]]}}`;
@@ -213765,7 +213794,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
     });
   });
   on("clicked:roll_atc", async () => {
-    const values = await getAttrsAsync2(["atc"]);
+    const values = await getAttrsAsync(["atc"]);
     rollDice({
       subtitle: "Attaque au contact (ATC)",
       baseBonus: toInt(values.atc),
@@ -213774,7 +213803,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
     });
   });
   on("clicked:roll_atd", async () => {
-    const values = await getAttrsAsync2(["atd"]);
+    const values = await getAttrsAsync(["atd"]);
     rollDice({
       subtitle: "Attaque \xE0 distance (ATD)",
       baseBonus: toInt(values.atd),
@@ -213786,7 +213815,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
     const { section, rowId } = rptParse(eventInfo.sourceAttribute);
     if (!section || !rowId) return;
     const toggleAttr = rptAttr(section, "arme-options-open", rowId);
-    const values = await getAttrsAsync2([toggleAttr]);
+    const values = await getAttrsAsync([toggleAttr]);
     const isOpen = toInt(values[toggleAttr], 0) === 1;
     setAttrs({
       [toggleAttr]: isOpen ? "0" : "1"
@@ -213798,7 +213827,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
     if (!section || !rowId) return;
     const dmgAttr = rptAttr(section, "arme-dm", rowId);
     const critBonusAttr = rptAttr(section, "arme-crit-bonus", rowId);
-    const values = await getAttrsAsync2([dmgAttr]);
+    const values = await getAttrsAsync([dmgAttr]);
     const formula = toStr(values[dmgAttr]).trim();
     const match = formula.match(/^(\d+)d(\d+)([ ]*\+[ ]*\d+)?/i);
     if (match) {
@@ -213811,7 +213840,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
     }
   });
   async function updateManeuverDescription() {
-    const { manoeuvre_active } = await getAttrsAsync2(["manoeuvre_active"]);
+    const { manoeuvre_active } = await getAttrsAsync(["manoeuvre_active"]);
     const key = toStr(manoeuvre_active, "none") || "none";
     const maneuver = MANOEUVRES_COMBAT.find((m) => m.key === key) ?? MANOEUVRES_COMBAT[0];
     setAttrs({
@@ -213840,7 +213869,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
     const critBonusAttr = rptAttr(section, "arme-crit-bonus", rowId);
     const rangeAttr = rptAttr(section, "arme-portee", rowId);
     const specialAttr = rptAttr(section, "arme-special", rowId);
-    const values = await getAttrsAsync2([
+    const values = await getAttrsAsync([
       nameAttr,
       typeAttr,
       modeAttr,
@@ -213941,7 +213970,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
 
   // src/workers/health.ts
   async function syncHealthState(forcedWounds) {
-    const wounds = forcedWounds !== void 0 ? forcedWounds : Math.max(0, Math.min(20, toInt((await getAttrsAsync2(["blessures"])).blessures, 0)));
+    const wounds = forcedWounds !== void 0 ? forcedWounds : Math.max(0, Math.min(20, toInt((await getAttrsAsync(["blessures"])).blessures, 0)));
     let activeTier = PALIERS_SANTE[0];
     for (const tier of PALIERS_SANTE) {
       if (wounds >= tier.threshold) {
@@ -213970,14 +213999,14 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
     });
   });
   async function updateHealingCapacity() {
-    const values = await getAttrsAsync2(["con"]);
+    const values = await getAttrsAsync(["con"]);
     const conVal = toInt(values.con, 0);
     setAttrs({
       cg: 3 + conVal
     });
   }
   on("change:sante change:sante_max change:pnj", async () => {
-    const attrs = await getAttrsAsync2(["pnj", "sante", "sante_max"]);
+    const attrs = await getAttrsAsync(["pnj", "sante", "sante_max"]);
     if (toInt(attrs.pnj) !== 1) return;
     const santeMax = Math.max(1, toInt(attrs.sante_max) || 20);
     const sante = Math.max(0, toInt(attrs.sante));
@@ -214030,7 +214059,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
   });
   on(clickedEvent(["trait-btn"], "traits"), async (eventInfo) => {
     const rowPrefix = eventInfo.sourceAttribute.replace(/_trait-btn$/, "");
-    const values = await getAttrsAsync2([
+    const values = await getAttrsAsync([
       "character_name",
       `${rowPrefix}_trait-nom`,
       `${rowPrefix}_trait-cout`,
@@ -214055,7 +214084,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
       if (toInt(voieIdx, 0) === 0 || vi === voieIdx)
         rankAttrs.push(...RANGS_INDICES.map((ri) => `voie_${vi}_rang_${ri}`));
     });
-    const values = await getAttrsAsync2(rankAttrs);
+    const values = await getAttrsAsync(rankAttrs);
     const ranksAttained = Object.keys(values).reduce((result, ownedAttr) => {
       const [v] = ownedAttr.split("_").slice(1);
       const rankPathAttr = `rang_voie_${v}`;
@@ -214104,7 +214133,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
         const voieNameAttr = `voie_${voieIdx}_nom`;
         const titleAttr = `voie_${voieIdx}_titre_${rangIdx}`;
         const descAttr = `voie_${voieIdx}_desc_${rangIdx}`;
-        const values = await getAttrsAsync2([
+        const values = await getAttrsAsync([
           "character_name",
           voieNameAttr,
           titleAttr,
@@ -214156,7 +214185,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
     const { section, rowId } = rptParse(eventInfo.sourceAttribute);
     if (!section || !rowId) return;
     const toggleAttr = rptAttr(section, "roll-options-open", rowId);
-    const values = await getAttrsAsync2([toggleAttr]);
+    const values = await getAttrsAsync([toggleAttr]);
     const isOpen = toBool(values[toggleAttr]);
     setAttrs({
       [toggleAttr]: isOpen ? "0" : "1"
@@ -214174,7 +214203,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
     const voieCheckAttrs = VOIES_INDICES.map((v) => rptAttr(section, `roll-voie-${v}`, rowId));
     const voieRankAttrs = VOIES_INDICES.map((v) => `rang_voie_${v}`);
     const caracKeys = CARACTERISTIQUES.map((c) => c.key);
-    const values = await getAttrsAsync2([
+    const values = await getAttrsAsync([
       "prm_3d6",
       nameAttr,
       caracAttr,
@@ -214265,8 +214294,8 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
         "buff-cible",
         "buff-valeur"
       ]),
-      getAttrsAsync2(conditionAttrs),
-      getAttrsAsync2(["equipement_malus"])
+      getAttrsAsync(conditionAttrs),
+      getAttrsAsync(["equipement_malus"])
     ]);
     const targetsToUpdate = specificTargets && specificTargets.length > 0 ? specificTargets : BUFF_TARGETS.map((t) => t.key);
     const listsByTarget = {};
@@ -214327,7 +214356,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
       const condKey = eventInfo.sourceAttribute.replace(/^etat_/, "");
       const condDef = ETATS_PREJUDICIABLES.find((e) => e.key === condKey);
       if (!condDef) return;
-      const { character_name } = await getAttrsAsync2(["character_name"]);
+      const { character_name } = await getAttrsAsync(["character_name"]);
       const charName = toStr(character_name, "Personnage");
       const whisperFormula = `/w "${charName}" &{template:coc2} {{title=${charName}}} {{subtitle=\xC9tat pr\xE9judiciable : ${condDef.label}}} {{desc=${condDef.description}}}`;
       startRoll(whisperFormula, (roll) => finishRoll(roll.rollId));
@@ -214339,7 +214368,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
       const { section, rowId } = rptParse(eventInfo.sourceAttribute);
       if (!section || !rowId) return;
       const targetAttr = `repeating_${section}_${rowId}_buff-cible`;
-      const values = await getAttrsAsync2([targetAttr]);
+      const values = await getAttrsAsync([targetAttr]);
       const target = toStr(values[targetAttr]).trim();
       if (VALID_TARGETS.has(target)) {
         await rebuildBuffLists([target]);
@@ -214357,7 +214386,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
   });
   async function evaluateBuffList(target) {
     const listAttr = `${target}_buff_list`;
-    const listValues = await getAttrsAsync2([listAttr]);
+    const listValues = await getAttrsAsync([listAttr]);
     const rawList = toStr(listValues[listAttr]).trim();
     if (rawList === "") {
       const emptyUpdate = {
@@ -214368,7 +214397,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
     }
     const refMatches = [...rawList.matchAll(/\[([a-z0-9_-]+)\]/gi)];
     const referencedAttrs = Array.from(new Set(refMatches.map((m) => m[1])));
-    const refValues = referencedAttrs.length > 0 ? await getAttrsAsync2(referencedAttrs) : {};
+    const refValues = referencedAttrs.length > 0 ? await getAttrsAsync(referencedAttrs) : {};
     const entries = rawList.split("\n").map((entry) => entry.trim()).filter((entry) => entry !== "");
     let totalBuff = 0;
     for (const entry of entries) {
@@ -214402,7 +214431,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
   ].join(" ");
   on(DYNAMIC_SOURCE_EVENTS, async () => {
     const listKeys = BUFF_TARGETS.map((t) => `${t.key}_buff_list`);
-    const values = await getAttrsAsync2(listKeys);
+    const values = await getAttrsAsync(listKeys);
     for (const { key } of BUFF_TARGETS) {
       const listStr = toStr(values[`${key}_buff_list`]);
       if (listStr.includes("[")) {
@@ -214469,7 +214498,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
     const { section, rowId } = rptParse(eventInfo.sourceAttribute);
     if (!section || !rowId) return;
     const toggleAttr = rptAttr(section, "eq-options-open", rowId);
-    const values = await getAttrsAsync2([toggleAttr]);
+    const values = await getAttrsAsync([toggleAttr]);
     const isOpen = toBool(values[toggleAttr]);
     setAttrs({
       [toggleAttr]: isOpen ? "0" : "1"
@@ -214482,7 +214511,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
     const nameAttr = rptAttr(section, "eq-nom", rowId);
     const descAttr = rptAttr(section, "eq-desc", rowId);
     const propsAttr = rptAttr(section, "eq-props", rowId);
-    const values = await getAttrsAsync2(["character_name", qtyAttr, nameAttr, descAttr, propsAttr]);
+    const values = await getAttrsAsync(["character_name", qtyAttr, nameAttr, descAttr, propsAttr]);
     const charName = toStr(values.character_name, "Personnage");
     const qty = toInt(values[qtyAttr], 1);
     const itemName = toStr(values[nameAttr], "\xC9quipement");
@@ -214511,7 +214540,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
     if (!rowId) return;
     const strAttr = rptAttr("vehicules", "veh-str", rowId);
     const strMaxAttr = rptAttr("vehicules", "veh-strmax", rowId);
-    const attrs = await getAttrsAsync2([strAttr, strMaxAttr]);
+    const attrs = await getAttrsAsync([strAttr, strMaxAttr]);
     const str = toInt(attrs[strAttr]);
     const strMax = toInt(attrs[strMaxAttr]);
     const isDamaged = strMax > 0 && str >= Math.ceil(strMax / 2) ? "1" : "0";
@@ -214561,7 +214590,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
       "mod_conditions_man_defav",
       "prm_3d6"
     ];
-    const values = await getAttrsAsync2([...rowAttrs, ...charAttrs]);
+    const values = await getAttrsAsync([...rowAttrs, ...charAttrs]);
     const use3d6 = toBool(values.prm_3d6);
     const vehName = toStr(values[rptAttr("vehicules", "veh-nom", rowId)], "V\xE9hicule");
     const statKey = toStr(values[rptAttr("vehicules", "veh-stat", rowId)], "agi");
@@ -214631,7 +214660,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
     const taiAttr = rptAttr("vehicules", "veh-tai", rowId);
     const vitAttr = rptAttr("vehicules", "veh-vit", rowId);
     const rdAttr = rptAttr("vehicules", "veh-rd", rowId);
-    const values = await getAttrsAsync2([nomAttr, taiAttr, vitAttr, rdAttr]);
+    const values = await getAttrsAsync([nomAttr, taiAttr, vitAttr, rdAttr]);
     const vehName = toStr(values[nomAttr], "V\xE9hicule");
     const vehTai = toInt(values[taiAttr], 1);
     const vehVit = toInt(values[vitAttr], 1);
@@ -214669,7 +214698,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
     const nomAttr = rptAttr("vehicules", "veh-nom", rowId);
     const vitAttr = rptAttr("vehicules", "veh-vit", rowId);
     const rdAttr = rptAttr("vehicules", "veh-rd", rowId);
-    const values = await getAttrsAsync2([nomAttr, vitAttr, rdAttr]);
+    const values = await getAttrsAsync([nomAttr, vitAttr, rdAttr]);
     const vehName = toStr(values[nomAttr], "V\xE9hicule");
     const vehVit = toInt(values[vitAttr], 1);
     const vehRd = toInt(values[rdAttr], 0);
@@ -214746,7 +214775,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
     });
   });
   on("clicked:import_voie_btn", async () => {
-    const values = await getAttrsAsync2(["import_voie_cible", "import_voie_texte"]);
+    const values = await getAttrsAsync(["import_voie_cible", "import_voie_texte"]);
     const targetVoie = toInt(values.import_voie_cible, 1) || 1;
     const rawText = toStr(values.import_voie_texte);
     if (!VOIES_INDICES.includes(targetVoie)) return;
@@ -214776,11 +214805,14 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
   on("clicked:param_subtab_parametres", () => {
     setAttrs({ param_subtab: "parametres" });
   });
+  on("clicked:param_subtab_univers", () => {
+    setAttrs({ param_subtab: "univers" });
+  });
   on("clicked:param_subtab_version", () => {
     setAttrs({ param_subtab: "version" });
   });
   async function checkAndMigrateSheet() {
-    const values = await getAttrsAsync2(["version_fiche"]);
+    const values = await getAttrsAsync(["version_fiche"]);
     const sheetVersion = toStr(values.version_fiche).trim();
     if (sheetVersion === CURRENT_SHEET_VERSION) {
       return;
@@ -214811,7 +214843,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
     const attrDm = rptAttr(section, "pnjarme-dm", rowId);
     const attrCritDm = rptAttr(section, "pnjarme-critdm", rowId);
     const attrSpecial = rptAttr(section, "pnjarme-special", rowId);
-    const attrs = await getAttrsAsync2([
+    const attrs = await getAttrsAsync([
       attrNom,
       attrAtt,
       attrDm,
@@ -214839,7 +214871,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
       return;
     const attrNom = rptAttr(section, "pnjroll-nom", rowId);
     const attrSpecial = rptAttr(section, "pnjroll-special", rowId);
-    const attrs = await getAttrsAsync2([attrNom, attrSpecial]);
+    const attrs = await getAttrsAsync([attrNom, attrSpecial]);
     const abilityName = toStr(attrs[attrNom]).trim() || "Capacit\xE9 sp\xE9ciale";
     const specialText = toStr(attrs[attrSpecial]).trim();
     rollDice({
@@ -214868,7 +214900,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
     });
   });
   on("change:pnj", async () => {
-    const attrs = await getAttrsAsync2(["pnj", "tab"]);
+    const attrs = await getAttrsAsync(["pnj", "tab"]);
     if (toBool(attrs.pnj) && (attrs.tab === "capacites" || attrs.tab === "equipement")) {
       setAttrs({ tab: "caracteristiques" });
     }
@@ -214876,7 +214908,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
   CARACTERISTIQUES.forEach(({ key, abbr, name }) => {
     on(clickedEvent([`roll_${key}`]), async () => {
       const [charValues, rollRows] = await Promise.all([
-        getAttrsAsync2(["character_name", key]),
+        getAttrsAsync(["character_name", key]),
         getRepeatingRowsAsync("rolls", ["roll-nom", "roll-carac"])
       ]);
       const charName = toStr(charValues.character_name, "Personnage");
@@ -214914,7 +214946,7 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
       }
     });
     on(clickedEvent([`pnj_roll_${key}`]), async () => {
-      const attrs = await getAttrsAsync2([key, "malus_sante"]);
+      const attrs = await getAttrsAsync([key, "malus_sante"]);
       const caracScore = toInt(attrs[key], 0);
       const isPhysical = CARACS_PHYSIQUES.includes(key);
       rollDice({
