@@ -11,6 +11,7 @@
   - `--color-bg-card: #ffffff;` | `--color-bg-subtle: #f5eff4;` | `--color-border: #c8b5c5;`
   - `--color-text: #2a1126;` | `--color-text-muted: #6b4c66;`
   - `--color-success: #15803d;` | `--color-danger: #b91c1c;` | `--color-danger-bg: #fee2e2;`
+- Régénération de `dist-roll20/sheet.json` et de `README.md` à partir de `src/README.md` et de CHANGELOG importé de `src/data/coc2e.ts`.
 
 ## 2. Conventions Roll20 & TypeScript
 - **Spans dynamiques :** `<span name="attr_xxx"></span>` toujours **vides** à l'intérieur. Signe `+` visuel géré en CSS via `.signed-val:not([value="0"]):not([value^="0"]):not([value^="-"]) + span::before { content: "+"; }`.
@@ -121,4 +122,4 @@
 - **Sous-onglet *Univers* (`.settings-list` contenant des `.setting-row`) :**
   - **PJ uniquement (`.pj-only`) :** `prm_echelle_nom`
   - **Communs (PJ & PNJ) :** `prm_dm_explosifs` (jets de dégâts explosifs, ajoute ! dans la formule de dés de dégâts pour relancer et ajouter en cas de maximum au dé ex: 1d8!)
-- **Sous-onglet *Version* :** `CHANGELOG` + routine de migration automatique au `sheet:opened` comparant `version` et `version_fiche`.
+- **Sous-onglet *Version* :** `CHANGELOG` (différenciation fiches PJ & PNJ + fonctionnalités communes) + routine de migration automatique au `sheet:opened` comparant `version` et `version_fiche`.

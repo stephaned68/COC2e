@@ -124,7 +124,7 @@ import { CHANGELOG } from '../data/coc2e';
     <div class="panel">
       <h3>Notes de version</h3>
 
-      <div class="changelog-list">
+      <div class="changelog-list pj-only">
         {CHANGELOG.map((release) => (
           <div class="release-card">
             <div class="release-header">
@@ -132,7 +132,29 @@ import { CHANGELOG } from '../data/coc2e';
               <span class="release-date">{release.date}</span>
             </div>
             <ul class="release-changes">
-              {release.changes.map((item) => (
+              {release.changes.pc.map((item) => (
+                <li>{item}</li>
+              ))}
+              {release.changes.all.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <div class="changelog-list pnj-only">
+        {CHANGELOG.map((release) => (
+          <div class="release-card">
+            <div class="release-header">
+              <span class="release-version">Version {release.version}</span>
+              <span class="release-date">{release.date}</span>
+            </div>
+            <ul class="release-changes">
+              {release.changes.npc.map((item) => (
+                <li>{item}</li>
+              ))}
+              {release.changes.all.map((item) => (
                 <li>{item}</li>
               ))}
             </ul>

@@ -2108,14 +2108,28 @@ portee: 20m" class="weapon-special-textarea eq-props-textarea"></textarea>
     <div class="panel">
       <h3>Notes de version</h3>
 
-      <div class="changelog-list">
+      <div class="changelog-list pj-only">
         <div class="release-card">
             <div class="release-header">
               <span class="release-version">Version 1.0.0</span>
               <span class="release-date">04/01/2027</span>
             </div>
             <ul class="release-changes">
-              <li>Cr&#xe9;ation de la fiche Chroniques Oubli&#xe9;es Contemporain 2e &#xe9;dition.</li><li>Gestion des caract&#xe9;ristiques (Base + Buff), valeurs de combat (Initiative, ATC, ATD, D&#xe9;fense) et &#xe9;chelle de sant&#xe9; (0&#x2013;20) avec malus automatiques.</li><li>Support des jets normaux, avec d&#xe9; bonus ou d&#xe9; malus et modificateur circonstanciel optionnel.</li><li>Grille de 6 Voies, jets de capacit&#xe9;s personnalisables et syst&#xe8;me de buffs dynamiques.</li><li>Liste des &#xe9;quipements avec gestion des protections et des propri&#xe9;t&#xe9;s des objets.</li><li>Liste des v&#xe9;hicules avec jets de manoeuvre et de collision.</li><li>Moteur de r&#xe9;solution des jets avec d20 ou 3d6.</li><li>Fiche de PNJ simplifi&#xe9;e.</li>
+              <li>Cr&#xe9;ation de la fiche Chroniques Oubli&#xe9;es Contemporain 2e &#xe9;dition.</li><li>Gestion des caract&#xe9;ristiques (Base + Buff), valeurs de combat (Initiative, ATC, ATD, D&#xe9;fense) et &#xe9;chelle de sant&#xe9; (0-20) avec malus automatiques.</li><li>Support des jets normaux, avec d&#xe9; bonus ou d&#xe9; malus et modificateur circonstanciel optionnel.</li><li>Grille de 6 Voies, jets de capacit&#xe9;s personnalisables et syst&#xe8;me de buffs dynamiques.</li><li>Liste des &#xe9;quipements avec gestion des protections et des propri&#xe9;t&#xe9;s des objets.</li><li>Liste des v&#xe9;hicules avec jets de manoeuvre et de collision.</li>
+              <li>Moteur de r&#xe9;solution des jets avec d20 ou 3d6.</li>
+            </ul>
+          </div>
+      </div>
+
+      <div class="changelog-list pnj-only">
+        <div class="release-card">
+            <div class="release-header">
+              <span class="release-version">Version 1.0.0</span>
+              <span class="release-date">04/01/2027</span>
+            </div>
+            <ul class="release-changes">
+              <li>Cr&#xe9;ation d&#x2019;une fiche simplifi&#xe9;e.</li><li>Caract&#xe9;ristiques avec jets, Initiative, D&#xe9;fense et Sant&#xe9;</li><li>Jets d&#x2019;attaques et de capacit&#xe9;s simplifi&#xe9;s</li>
+              <li>Moteur de r&#xe9;solution des jets avec d20 ou 3d6.</li>
             </ul>
           </div>
       </div>
@@ -213269,16 +213283,24 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
     {
       version: "1.0.0",
       date: "04/01/2027",
-      changes: [
-        "Cr\xE9ation de la fiche Chroniques Oubli\xE9es Contemporain 2e \xE9dition.",
-        "Gestion des caract\xE9ristiques (Base + Buff), valeurs de combat (Initiative, ATC, ATD, D\xE9fense) et \xE9chelle de sant\xE9 (0\u201320) avec malus automatiques.",
-        "Support des jets normaux, avec d\xE9 bonus ou d\xE9 malus et modificateur circonstanciel optionnel.",
-        "Grille de 6 Voies, jets de capacit\xE9s personnalisables et syst\xE8me de buffs dynamiques.",
-        "Liste des \xE9quipements avec gestion des protections et des propri\xE9t\xE9s des objets.",
-        "Liste des v\xE9hicules avec jets de manoeuvre et de collision.",
-        "Moteur de r\xE9solution des jets avec d20 ou 3d6.",
-        "Fiche de PNJ simplifi\xE9e."
-      ]
+      changes: {
+        all: [
+          "Moteur de r\xE9solution des jets avec d20 ou 3d6."
+        ],
+        pc: [
+          "Cr\xE9ation de la fiche Chroniques Oubli\xE9es Contemporain 2e \xE9dition.",
+          "Gestion des caract\xE9ristiques (Base + Buff), valeurs de combat (Initiative, ATC, ATD, D\xE9fense) et \xE9chelle de sant\xE9 (0-20) avec malus automatiques.",
+          "Support des jets normaux, avec d\xE9 bonus ou d\xE9 malus et modificateur circonstanciel optionnel.",
+          "Grille de 6 Voies, jets de capacit\xE9s personnalisables et syst\xE8me de buffs dynamiques.",
+          "Liste des \xE9quipements avec gestion des protections et des propri\xE9t\xE9s des objets.",
+          "Liste des v\xE9hicules avec jets de manoeuvre et de collision."
+        ],
+        npc: [
+          "Cr\xE9ation d\u2019une fiche simplifi\xE9e.",
+          "Caract\xE9ristiques avec jets, Initiative, D\xE9fense et Sant\xE9",
+          "Jets d\u2019attaques et de capacit\xE9s simplifi\xE9s"
+        ]
+      }
     }
   ];
   var CURRENT_SHEET_VERSION = CHANGELOG[0].version;
@@ -214802,14 +214824,10 @@ Additional information: BADCLIENT: Bad error code, ${badCode} not found in range
   });
 
   // src/workers/settings.ts
-  on("clicked:param_subtab_parametres", () => {
-    setAttrs({ param_subtab: "parametres" });
-  });
-  on("clicked:param_subtab_univers", () => {
-    setAttrs({ param_subtab: "univers" });
-  });
-  on("clicked:param_subtab_version", () => {
-    setAttrs({ param_subtab: "version" });
+  ["parametres", "univers", "version"].forEach((subtab) => {
+    on(clickedEvent([`param_subtab_${subtab}`]), () => {
+      setAttrs({ param_subtab: subtab });
+    });
   });
   async function checkAndMigrateSheet() {
     const values = await getAttrsAsync(["version_fiche"]);

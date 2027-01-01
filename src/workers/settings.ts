@@ -1,21 +1,15 @@
 // src/workers/settings.ts
 
 import { CURRENT_SHEET_VERSION } from '../data/coc2e';
-import { getAttrsAsync, toStr } from './utils';
+import { clickedEvent, getAttrsAsync, toStr } from './utils';
 
 /* ==========================================================================
-   1. SUB-TABS NAVIGATION (PARAMÈTRES / VERSION)
+   1. SUB-TABS NAVIGATION
    ========================================================================== */
-on('clicked:param_subtab_parametres', () => {
-  setAttrs({ param_subtab: 'parametres' });
-});
-
-on('clicked:param_subtab_univers', () => {
-  setAttrs({ param_subtab: 'univers' });
-});
-
-on('clicked:param_subtab_version', () => {
-  setAttrs({ param_subtab: 'version' });
+[ 'parametres', 'univers', 'version' ].forEach((subtab) => {
+  on(clickedEvent([`param_subtab_${subtab}`]), () => {
+    setAttrs({ param_subtab: subtab });
+  });
 });
 
 /* ==========================================================================

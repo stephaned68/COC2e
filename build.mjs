@@ -65,6 +65,7 @@ fs.mkdirSync(OUT_DIR, { recursive: true });
 fs.writeFileSync(path.join(OUT_DIR, `${SHEET_NAME}.html`), toUnixLF(finalHtml), 'utf-8');
 fs.writeFileSync(path.join(OUT_DIR, `${SHEET_NAME}.css`), toUnixLF(finalCss), 'utf-8');
 
+// sheet.json
 import { CHANGELOG } from './src/data/coc2e.ts';
 const version = CHANGELOG[0].version;
 const date = CHANGELOG[0].date;
@@ -88,5 +89,24 @@ if (fs.existsSync(sheetJsonPath)) {
   fs.writeFileSync(sheetJsonPath, output, 'utf-8');
   console.log(`✅ sheet.json mis à jour : Version ${version} (${date})`);
 }
+
+// README.md
+const README = 'README.md';
+const readme = fs.readFileSync('src/' + README, 'utf-8').split('\n');
+readme[readme.length - 1] = `v${version}` + readme[readme.length - 1];
+readme.push('');
+readme.push('## Notes de version');
+CHANGELOG.forEach((change) => {
+  readme.push('');
+  readme.push(`### Version _${change.version}_ (${change.date})`);
+  readme.push('');
+  ['pc', 'npc'].forEach((sheet) => {
+    readme.push(`- Fiche de ${({ pc: 'PJ', npc: 'PNJ' })[sheet]}`);
+    change.changes[sheet].forEach((cl) => readme.push('  - ' + cl));
+  });
+  change.changes.all.forEach((cl) => readme.push('- ' + cl));
+});
+fs.writeFileSync(README, readme.join('\n'), 'utf-8');
+console.log(`✅ ${README} mis à jour`);
 
 console.log(`✅ Build terminé : ${OUT_DIR}/${SHEET_NAME}.html et ${OUT_DIR}/${SHEET_NAME}.css`);
