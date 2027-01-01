@@ -80,7 +80,7 @@ if (fs.existsSync(sheetJsonPath)) {
   const cleanInstructions = (sheetJson.instructions || '').replace(
     /Version\s*[^\n]+$/i,
     ''
-  );
+  ).trim();
 
   sheetJson.instructions = `${cleanInstructions} ${footerLine}`;
 
